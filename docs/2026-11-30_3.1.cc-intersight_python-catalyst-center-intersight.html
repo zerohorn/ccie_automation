@@ -1,0 +1,513 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Catalyst Center &amp; Intersight</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work, study page in a 49-unit series (unit 37)
+   IDEA two controllers, two contracts: a session token plus async tasks vs a signed request against an object model
+   PICTURE 3.1 fit map, Catalyst Center request sequence, Intersight signing pipeline
+   COLOUR series tokens: near-white ground, blue accent, green ok, amber warn
+   TYPE system UI stack (no external fonts per spec)
+   LAYOUT single 860px column, sticky mini TOC, tables in scroll wrappers */
+:root{--bg:#fbfbfa;--fg:#1c1f23;--mut:#5b636d;--card:#fff;--bd:#d9dde2;--ac:#0b6bcb;--ac2:#0f8a5f;--wn:#b45309;--bad:#b42318;--code:#f1f3f5;--sv1:#dbeafe;--sv2:#dcfce7;--sv3:#fef3c7;--sv4:#fee2e2;--svs:#334155}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171a;--fg:#e6e8ea;--mut:#9aa3ad;--card:#1b1f24;--bd:#333a42;--ac:#6cb2ff;--ac2:#4ade9b;--wn:#fbbf24;--bad:#f87171;--code:#23282e;--sv1:#1e3a5f;--sv2:#14532d;--sv3:#5a4310;--sv4:#5b1d1d;--svs:#aab4c0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171a;--fg:#e6e8ea;--mut:#9aa3ad;--card:#1b1f24;--bd:#333a42;--ac:#6cb2ff;--ac2:#4ade9b;--wn:#fbbf24;--bad:#f87171;--code:#23282e;--sv1:#1e3a5f;--sv2:#14532d;--sv3:#5a4310;--sv4:#5b1d1d;--svs:#aab4c0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--bd);padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));z-index:5;display:flex;gap:12px;overflow-x:auto;white-space:nowrap;font-size:14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+h1,h2,h3{text-wrap:balance}
+nav a{color:var(--ac);text-decoration:none}
+h1{font-size:26px;margin:20px 0 4px}h2{font-size:21px;margin:32px 0 8px;border-bottom:1px solid var(--bd);padding-bottom:4px}h3{font-size:17px;margin:20px 0 6px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin:12px 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mut);font-size:14px}
+.meta b{color:var(--fg)}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+caption{text-align:left;padding-bottom:4px}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:13px;line-height:1.45;margin:10px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+p code,li code,td code{background:var(--code);padding:1px 4px;border-radius:4px}
+.svgw{max-width:580px;margin:12px auto}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--fg);font:13px system-ui,sans-serif}
+svg .sm{font-size:12px}
+svg .s{stroke:var(--svs);stroke-width:1.3}
+svg .m{fill:var(--mut)}
+svg .w{fill:var(--wn)}
+svg .hl{stroke:var(--ac);stroke-width:2}
+svg .ar{stroke:var(--svs);stroke-width:1.3;fill:none;marker-end:url(#ah)}
+svg .ar2{stroke:var(--svs);stroke-width:1.3;fill:none;marker-end:url(#ah2)}
+svg .aw{stroke:var(--wn);stroke-width:1.5;fill:none;marker-end:url(#ah2)}
+svg .ll{stroke:var(--svs);stroke-width:1;stroke-dasharray:4 4}
+a{color:var(--ac)}
+.b{display:inline-block;font-size:12px;border:1px solid var(--bd);border-radius:10px;padding:0 6px;margin-left:4px;white-space:nowrap}
+.ok{color:var(--ac2)}.wn{color:var(--wn)}
+details{border:1px solid var(--bd);border-radius:8px;padding:6px 10px;margin:8px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:600}
+ul,ol{padding-left:22px}li{margin:3px 0}
+.tag{font-size:12px;color:var(--wn);white-space:nowrap}
+.small{font-size:14px;color:var(--mut)}
+.q{margin:14px 0 4px;font-weight:600}
+footer{margin-top:36px;border-top:1px solid var(--bd);padding-top:12px;font-size:14px;color:var(--mut)}
+@media (max-width:600px){table{font-size:13px}th,td{padding:5px 6px}}
+</style>
+
+<nav><a href="#top">Top</a><a href="#snap">Snapshot</a><a href="#fit">Fit</a><a href="#l1">L1</a><a href="#l2">L2</a><a href="#l3">L3</a><a href="#anat">Anatomy</a><a href="#bf">Break/fix</a><a href="#speed">Speed</a><a href="#drill">Drill</a><a href="#recall">Recall</a><a href="#deeper">Go deeper</a></nav>
+<main id="top">
+<h1>Catalyst Center &amp; Intersight in Python</h1>
+<div class="card meta">
+<span><b>Date</b> Mon 2026-11-30</span>
+<span><b>Blueprint</b> 3.1: Create, modify, and troubleshoot scripts by using Python libraries and SDK documentation to automate against APIs (today: Catalyst Center, Intersight)</span>
+<span><b>Domain</b> 3.0 Network Programmability and Automation (25%)</span>
+<span><b>Tier</b> T2</span>
+<span><b>Read</b> ~18 min (+ drill ~15 min)</span>
+<span><b>Unit</b> 37 of 49</span>
+</div>
+<p class="small">Wording and weight are from the <a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/CCIE_Automation_V1.1_BP.pdf" target="_blank" rel="noopener">CCIE Automation v1.1 – Lab Exam Topics</a><span class="b ok">✅</span> PDF, read today. The verb names "SDK documentation", so this page treats reading SDK docs and SDK source as a skill in its own right.</p>
+
+<h2 id="snap">Mental snapshot</h2>
+<ul>
+<li><b>Two opposite auth models.</b> Catalyst Center gives you a session token: Basic auth once, then <code>X-Auth-Token</code> on every call. Intersight has no session at all. Every request is signed with your private key and carries an <code>Authorization: Signature …</code> header.</li>
+<li><b>Catalyst Center writes are asynchronous.</b> POST, PUT and DELETE return a <code>taskId</code>. A 2xx on submit only means "accepted". You poll the task to learn whether it worked.</li>
+<li><b>Intersight is an object model.</b> Every object has an opaque <code>Moid</code> and an <code>ObjectType</code> such as <code>compute.PhysicalSummary</code>. A reference to another object is a small object carrying its type and Moid.</li>
+<li><b>The paging rules differ.</b> Catalyst Center uses <code>offset</code> (1-based) and <code>limit</code> (max 500 on device and task lists). Intersight uses OData: <code>$top</code> defaults to 100 and maxes at 1000, with <code>$skip</code> and <code>$inlinecount=allpages</code> for the total.</li>
+<li><b>The SDKs hide the hard parts.</b> <code>catalystcentersdk</code> fetches and refreshes the token and waits out rate limits. <code>intersight</code> builds the signature for you, as long as you configure the key type and signed headers correctly.</li>
+<li><b>Neither platform is on the v1.1 Equipment and Software List.</b> Its "Cloud" section names only AppDynamics and ThousandEyes. Expect to be handed a script, its docs, and some endpoint to run it against, rather than a GUI to explore. <span class="tag">⚠ inference</span></li>
+</ul>
+
+<h2 id="fit">Where this fits</h2>
+<div class="svgw">
+<svg viewBox="0 0 460 330" role="img" aria-label="Left: the five 3.1 units, with today's Catalyst Center and Intersight unit highlighted between the finished ACI and IOS XE units and the upcoming Meraki/FDM and AppDynamics/Webex/NSO units. Right: the tool chain from a Python script through requests or an SDK and an auth layer to the controller API and the devices it manages.">
+<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--svs)"/></marker></defs>
+<text x="10" y="18" class="m sm">3.1 units (first pass)</text>
+<rect x="10" y="28" width="190" height="36" rx="6" fill="var(--sv2)" class="s"/><text x="20" y="51">ACI · done 11-19</text>
+<rect x="10" y="72" width="190" height="36" rx="6" fill="var(--sv2)" class="s"/><text x="20" y="95">IOS XE · done 11-25</text>
+<rect x="10" y="116" width="190" height="44" rx="6" fill="var(--sv3)" class="hl"/><text x="20" y="135">Catalyst Center +</text><text x="20" y="152">Intersight · today</text>
+<rect x="10" y="168" width="190" height="36" rx="6" fill="var(--sv1)" class="s"/><text x="20" y="191">Meraki + FDM · Tue</text>
+<rect x="10" y="212" width="190" height="36" rx="6" fill="var(--sv1)" class="s"/><text x="20" y="235">AppD + Webex + NSO</text>
+<text x="10" y="276" class="m sm">Reuses: 2.3 consume an API from docs ·</text>
+<text x="10" y="292" class="m sm">2.2 Python CLI app · 5.3 OAuth tokens ·</text>
+<text x="10" y="308" class="m sm">5.5 tokens, headers, secrets</text>
+<text x="250" y="18" class="m sm">Tool chain</text>
+<rect x="250" y="28" width="200" height="34" rx="6" fill="var(--sv1)" class="s"/><text x="260" y="50">your script (Python 3.13)</text>
+<rect x="250" y="80" width="200" height="34" rx="6" fill="var(--sv1)" class="s"/><text x="260" y="102">requests.Session or SDK</text>
+<rect x="250" y="132" width="200" height="52" rx="6" fill="var(--sv3)" class="s"/><text x="260" y="152">auth layer</text><text x="260" y="170" class="sm">token header | signature</text>
+<rect x="250" y="202" width="200" height="52" rx="6" fill="var(--sv2)" class="s"/><text x="260" y="222">Intent API /dna/…</text><text x="260" y="240" class="sm">Intersight /api/v1/…</text>
+<rect x="250" y="272" width="200" height="34" rx="6" fill="var(--sv4)" class="s"/><text x="260" y="294">switches · UCS servers</text>
+<line x1="350" y1="62" x2="350" y2="78" class="ar"/><line x1="350" y1="114" x2="350" y2="130" class="ar"/><line x1="350" y1="184" x2="350" y2="200" class="ar"/><line x1="350" y1="254" x2="350" y2="270" class="ar"/>
+<line x1="200" y1="138" x2="248" y2="156" class="ar"/>
+</svg>
+</div>
+<p>Same pattern as the ACI and IOS XE pages: a <code>requests.Session</code> or an SDK client wrapped in a small helper that owns auth, timeouts and retries. What is new today is the middle box. One controller wants a token header and the other wants a cryptographic signature on every request.</p>
+
+<h2 id="l1">L1 · Concept: two controllers, two contracts</h2>
+<p><b>Catalyst Center</b> is an on-prem controller for campus and branch. Its northbound <i>Intent API</i> is REST over HTTPS with JSON bodies; the 2.3.7 platform guide describes REST endpoints that "accept and return HTTPS messages" containing JSON (<a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/Catalyst-Center-Platform-Documentation/2-3-7/user-guide/b-cisco-catalyst-center-platform-ug-2-3-7/b-dnac-platform-ug-2-3-7-chapter-01.html" target="_blank" rel="noopener">Platform User Guide 2.3.7.x – About Catalyst Center Platform</a><span class="b ok">✅</span>). You ask it for things like "the device list", "run these show commands" or "provision this site". Long jobs become tasks that you poll.</p>
+<p><b>Intersight</b> is Cisco's SaaS (or appliance) manager for UCS, HyperFlex and related gear. Its API is a <i>managed-object</i> model much like ACI's MIT. Every resource is an object with a type and a unique Moid, and you operate on collections under <code>/api/v1/&lt;package&gt;/&lt;Class&gt;s</code>. The information-model page describes the Moid as opaque and set at creation, and shows a reference to another object as a relationship carrying <code>ObjectType</code>, <code>Moid</code> and a <code>link</code> (<a href="https://developer.cisco.com/docs/intersight/management-information-model/" target="_blank" rel="noopener">Management Information Model</a><span class="b ok">✅</span>).</p>
+<div class="tw"><table>
+<caption>Catalyst Center vs Intersight (ACI from 11-19 for reference)</caption>
+<tr><th>Concern</th><th>Catalyst Center (API 3.1.6)</th><th>Intersight</th><th>ACI (reference)</th></tr>
+<tr><td>Auth handshake</td><td>POST <code>/dna/system/api/v1/auth/token</code> with Basic → <code>{"Token": …}</code></td><td>None: API key ID + private key; sign each request</td><td>POST <code>aaaLogin</code> → <code>APIC-cookie</code></td></tr>
+<tr><td>On every call</td><td><code>X-Auth-Token: &lt;token&gt;</code></td><td><code>Host</code>, <code>Date</code>, <code>Digest</code>, <code>Authorization: Signature …</code></td><td>Cookie</td></tr>
+<tr><td>Lifetime</td><td>1 hour (TAC 222190)</td><td>Per request (nothing to refresh)</td><td>600 s default, <code>aaaRefresh</code></td></tr>
+<tr><td>Writes</td><td>Async: <code>taskId</code>, poll task</td><td>Synchronous object create/update/delete</td><td>Synchronous POST to the MIT</td></tr>
+<tr><td>Identity</td><td>UUID <code>id</code> per device/site</td><td><code>Moid</code> + <code>ObjectType</code></td><td>DN</td></tr>
+<tr><td>Paging</td><td><code>offset</code> ≥ 1, <code>limit</code> ≤ 500</td><td><code>$top</code> (100 default, 1000 max), <code>$skip</code></td><td><code>page</code> from 0, <code>page-size</code></td></tr>
+<tr><td>Filtering</td><td>Per-endpoint query params (<code>family</code>, <code>hostname</code>…)</td><td>OData <code>$filter</code>, <code>$select</code>, <code>$orderby</code></td><td><code>query-target-filter</code></td></tr>
+<tr><td>Python SDK</td><td><code>catalystcentersdk</code> (was <code>dnacentersdk</code>)</td><td><code>intersight</code></td><td>Cobra / plain requests</td></tr>
+</table></div>
+
+<h2 id="l2">L2 · Mechanics</h2>
+<h3>Catalyst Center: token, call, task</h3>
+<p>The <a href="https://developer.cisco.com/docs/catalyst-center/api-quick-start/" target="_blank" rel="noopener">API Quick Start</a><span class="b ok">✅</span> (API 3.1.6) shows the whole loop. You log in with <code>HTTPBasicAuth</code> against <code>/dna/system/api/v1/auth/token</code>, read <code>Token</code> from the JSON, and send it as <code>X-Auth-Token</code>. It also states that every PUT, POST and DELETE gets a task-based response, and that you GET the task URL and read <code>isError</code>. The Cisco TAC article <a href="https://www.cisco.com/c/en/us/support/docs/software/dna-switching/222190-use-catalyst-center-apis-with-python.html" target="_blank" rel="noopener">Use Catalyst Center APIs with Python</a><span class="b ok">✅</span> (written on 2.3.5.x) adds the lifetime: the token is valid for 1 hour. It also shows <code>verify=False</code> as the fix for a self-signed-certificate error.</p>
+<div class="svgw">
+<svg viewBox="0 0 460 400" role="img" aria-label="Sequence between a script and Catalyst Center: token POST with Basic auth, device list GET with offset and limit, Command Runner POST that returns a taskId (with a 429 Retry-After branch), a polling loop on the task until endTime or isError, the file download by fileId, and a 401 branch that triggers a fresh token.">
+<defs><marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--svs)"/></marker></defs>
+<rect x="20" y="8" width="110" height="30" rx="6" fill="var(--sv1)" class="s"/><text x="45" y="28">script</text>
+<rect x="320" y="8" width="130" height="30" rx="6" fill="var(--sv2)" class="s"/><text x="330" y="28">Catalyst Center</text>
+<line x1="75" y1="38" x2="75" y2="392" class="ll"/><line x1="385" y1="38" x2="385" y2="392" class="ll"/>
+<text x="84" y="60" class="sm">1 POST /dna/system/api/v1/auth/token (Basic)</text><line x1="75" y1="66" x2="383" y2="66" class="ar2"/>
+<text x="200" y="84" class="sm m">200 {"Token": "…"}</text><line x1="385" y1="90" x2="77" y2="90" class="ar2"/>
+<text x="84" y="112" class="sm">2 GET …/network-device?offset=1&amp;limit=500</text><line x1="75" y1="118" x2="383" y2="118" class="ar2"/>
+<text x="200" y="136" class="sm m">200 {"response": [ … ]}</text><line x1="385" y1="142" x2="77" y2="142" class="ar2"/>
+<text x="84" y="164" class="sm">3 POST …/read-request {commands, deviceUuids}</text><line x1="75" y1="170" x2="383" y2="170" class="ar2"/>
+<text x="150" y="188" class="sm w">429 + Retry-After → sleep, resend</text>
+<text x="150" y="204" class="sm m">{"response": {"taskId", "url"}}</text><line x1="385" y1="210" x2="77" y2="210" class="ar2"/>
+<rect x="90" y="222" width="280" height="88" rx="6" fill="none" class="s"/><text x="96" y="238" class="sm m">loop every few seconds</text>
+<text x="100" y="258" class="sm">4 GET /dna/intent/api/v1/task/{taskId}</text><line x1="75" y1="264" x2="383" y2="264" class="ar2"/>
+<text x="100" y="284" class="sm m">isError? endTime? progress</text><line x1="385" y1="292" x2="77" y2="292" class="ar2"/>
+<text x="84" y="334" class="sm">5 GET /dna/intent/api/v1/file/{fileId}</text><line x1="75" y1="340" x2="383" y2="340" class="ar2"/>
+<text x="150" y="358" class="sm m">per-device output</text><line x1="385" y1="364" x2="77" y2="364" class="ar2"/>
+<text x="84" y="386" class="sm w">any 401 (token aged out) → step 1 again, retry once</text>
+</svg>
+</div>
+<p><b>Paging.</b> <a href="https://developer.cisco.com/docs/catalyst-center/get-device-list/" target="_blank" rel="noopener">Get Device list</a><span class="b ok">✅</span> is <code>GET /dna/intent/api/v1/network-device</code>. <code>offset</code> is 1-based and <code>limit</code> runs from 1 to 500. A separate <code>/network-device/count</code> endpoint gives the total. <code>family</code> is a query parameter, and every row carries <code>id</code>, <code>hostname</code>, <code>managementIpAddress</code>, <code>family</code>, <code>upTime</code> and <code>reachabilityStatus</code> inside a <code>response</code> array.</p>
+<p><b>Command Runner.</b> <a href="https://developer.cisco.com/docs/catalyst-center/run-read-only-commands-on-devices-to-get-their-real-time-configuration/" target="_blank" rel="noopener">Run read-only commands on devices</a><span class="b ok">✅</span> is <code>POST /dna/intent/api/v1/network-device-poller/cli/read-request</code>. Only <code>commands</code> and <code>deviceUuids</code> are required; <code>name</code>, <code>description</code> and <code>timeout</code> (seconds, 300 if omitted) are optional. It returns <code>response.taskId</code> and <code>response.url</code>. The output then comes from the file service by <code>fileId</code>. The ID is usually read from the finished task's <code>progress</code> JSON string. <span class="tag">⚠ not on the fetched pages</span></p>
+
+<h3>Two task APIs</h3>
+<p><a href="https://developer.cisco.com/docs/catalyst-center/get-task-by-id/" target="_blank" rel="noopener">Get task by Id</a><span class="b ok">✅</span> (<code>GET /dna/intent/api/v1/task/{taskId}</code>) returns the classic fields: <code>isError</code>, <code>progress</code>, <code>failureReason</code>, <code>startTime</code>, <code>endTime</code>, <code>data</code>. In the 3.1.6 spec it carries a "Sunset" banner but is not marked deprecated. <a href="https://developer.cisco.com/docs/catalyst-center/get-tasks/" target="_blank" rel="noopener">Get tasks</a><span class="b ok">✅</span> (<code>GET /dna/intent/api/v1/tasks</code>) is the newer style. It has an explicit <code>status</code> of PENDING, FAILURE or SUCCESS, plus <code>resultLocation</code>, a server-relative URL for task-specific details. The catalystcentersdk also exposes <code>/dna/intent/api/v1/tasks/{id}</code> as <code>task.get_tasks_by_id</code> (SDK source, offline). The exam's Catalyst Center release is unknown, so write the completion check to understand both shapes.</p>
+
+<h3>Intersight: sign every request</h3>
+<p>The <a href="https://developer.cisco.com/docs/intersight/authentication/" target="_blank" rel="noopener">Intersight Authentication</a><span class="b ok">✅</span> page lists four methods: API keys with HTTP signature, OAuth2 client credentials, OAuth2 authorization code, and browser session cookies. It explains the signature as a digital signature over headers and body, with the body digest Base64-encoded into a <code>Digest</code> header. RSA keys can be 2048 to 4096 bits, and keys are PEM. The wire format is the IETF draft <a href="https://datatracker.ietf.org/doc/html/draft-cavage-http-signatures-12" target="_blank" rel="noopener">Signing HTTP Messages (draft-cavage-http-signatures-12)</a><span class="b ok">✅</span>: <code>keyId</code>, <code>algorithm="hs2019"</code>, a <code>headers</code> list whose order fixes the signing string, and <code>signature</code>. <code>Digest</code> itself comes from <a href="https://www.rfc-editor.org/info/rfc3230/" target="_blank" rel="noopener">RFC 3230: Instance Digests in HTTP</a><span class="b ok">✅</span> (now obsoleted by RFC 9530).</p>
+<div class="svgw">
+<svg viewBox="0 0 460 360" role="img" aria-label="Signing pipeline: the body bytes are hashed with SHA-256 into the Digest header; method plus path and query become the request-target; with Host and Date these four lines form the signing string in the order of the headers list; the private key signs it (RSA PKCS1 v1.5 for a v2 key, ECDSA for a v3 key); the Base64 signature goes into the Authorization header; Intersight rebuilds the same string and verifies it with the stored public key.">
+<defs><marker id="ah3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--svs)"/></marker></defs>
+<rect x="10" y="10" width="140" height="44" rx="6" fill="var(--sv1)" class="s"/><text x="18" y="29" class="sm">body bytes as sent</text><text x="18" y="46" class="sm">→ SHA-256 → b64</text>
+<rect x="160" y="10" width="140" height="44" rx="6" fill="var(--sv1)" class="s"/><text x="168" y="29" class="sm">method + path?query</text><text x="168" y="46" class="sm">lower-case method</text>
+<rect x="310" y="10" width="140" height="44" rx="6" fill="var(--sv1)" class="s"/><text x="318" y="29" class="sm">Host, Date</text><text x="318" y="46" class="sm">(HTTP-date, GMT)</text>
+<line x1="80" y1="54" x2="150" y2="84" class="ar" style="marker-end:url(#ah3)"/><line x1="230" y1="54" x2="230" y2="82" class="ar" style="marker-end:url(#ah3)"/><line x1="380" y1="54" x2="310" y2="84" class="ar" style="marker-end:url(#ah3)"/>
+<rect x="60" y="86" width="340" height="88" rx="6" fill="var(--sv3)" class="hl"/>
+<text x="70" y="104" class="sm">signing string (order = headers list):</text>
+<text x="70" y="122" class="sm">(request-target): get /api/v1/compute/…?%24top=5</text>
+<text x="70" y="138" class="sm">host: intersight.com</text>
+<text x="70" y="154" class="sm">date: Mon, 30 Nov 2026 11:00:00 GMT</text>
+<text x="70" y="170" class="sm">digest: SHA-256=47DEQpj8HBSa…</text>
+<line x1="230" y1="174" x2="230" y2="196" class="ar" style="marker-end:url(#ah3)"/>
+<rect x="20" y="198" width="200" height="44" rx="6" fill="var(--sv2)" class="s"/><text x="28" y="216" class="sm">v2 key: BEGIN RSA PRIVATE KEY</text><text x="28" y="233" class="sm">RSASSA-PKCS1-v1_5 + SHA-256</text>
+<rect x="240" y="198" width="200" height="44" rx="6" fill="var(--sv2)" class="s"/><text x="248" y="216" class="sm">v3 key: BEGIN EC PRIVATE KEY</text><text x="248" y="233" class="sm">ECDSA + SHA-256</text>
+<line x1="120" y1="242" x2="200" y2="262" class="ar" style="marker-end:url(#ah3)"/><line x1="340" y1="242" x2="260" y2="262" class="ar" style="marker-end:url(#ah3)"/>
+<rect x="20" y="264" width="420" height="44" rx="6" fill="var(--sv1)" class="s"/><text x="28" y="282" class="sm">Authorization: Signature keyId="…",algorithm="hs2019",</text><text x="28" y="299" class="sm">headers="(request-target) host date digest",signature="b64…"</text>
+<line x1="230" y1="308" x2="230" y2="326" class="ar" style="marker-end:url(#ah3)"/>
+<rect x="60" y="328" width="340" height="28" rx="6" fill="var(--sv4)" class="s"/><text x="70" y="347" class="sm">Intersight rebuilds the string, verifies with public key</text>
+</svg>
+</div>
+<p><b>Query side.</b> <a href="https://developer.cisco.com/docs/intersight/query-syntax/" target="_blank" rel="noopener">Query Syntax</a><span class="b ok">✅</span> documents <code>$filter</code>, <code>$select</code>, <code>$top</code>, <code>$skip</code>, <code>$orderby</code>, <code>$count</code>, <code>$inlinecount</code>, <code>$expand</code> and <code>$apply</code>. Filters use OData operators (<code>eq</code>, <code>ne</code>, <code>gt</code>, <code>in</code>, <code>contains</code>, <code>startswith</code>, lambda <code>any</code> for tags). <code>$top</code> is 100 when you leave it out, and 1000 at most. <code>$inlinecount=allpages</code> adds a <code>Count</code> of every match next to <code>Results</code>, ignoring <code>$top</code>. Note that the query string is part of <code>(request-target)</code>, so a client that signs one encoding of <code>$filter</code> and sends another gets a 401.</p>
+
+<h2 id="l3">L3 · Exam detail</h2>
+<ul>
+<li><b>Submit ≠ success.</b> A Catalyst Center write that returns 2xx with a <code>taskId</code> has only been queued. Treat <code>isError: true</code> or <code>status: "FAILURE"</code> as failure and print <code>failureReason</code>. Treat <code>endTime</code> or <code>status: "SUCCESS"</code> as done, and anything else as "keep polling, up to a deadline". Whether the submit is a 200 or a 202 varies; the 3.1.6 pages only show a 200 schema. <span class="tag">⚠</span></li>
+<li><b>Header name.</b> Catalyst Center reads <code>X-Auth-Token</code>, not <code>Authorization: Bearer</code>. A script carried over from the Meraki or Webex pages fails here with 401.</li>
+<li><b>Rate limits are fuzzy, so handle 429 generically.</b> The 2.3.7 platform guide gives a default intent-API limit of "50 requests" with no time window. The Get tasks 3.1.6 spec metadata says <code>1000~MINUTE</code>. Don't hard-code either. On a 429 (<a href="https://www.rfc-editor.org/info/rfc6585/" target="_blank" rel="noopener">RFC 6585</a><span class="b ok">✅</span> §4: <code>Retry-After</code> MAY be present), sleep and retry. If the header is absent, the catalystcentersdk waits 15 s (SDK source, offline).</li>
+<li><b>SDK defaults worth knowing</b> (<a href="https://catalystcentersdk.readthedocs.io/en/stable/api/quickstart.html" target="_blank" rel="noopener">catalystcentersdk Quickstart</a><span class="b ok">✅</span>, docs 3.1.6.0.0): <code>DEFAULT_VERSION = '3.1.6.0'</code>, <code>DEFAULT_BASE_URL</code> is the DevNet sandbox, <code>single_request_timeout</code> is 60 s, <code>wait_on_rate_limit</code> and <code>verify</code> are both True, and credentials come from <code>CATALYST_CENTER_USERNAME</code> / <code>_PASSWORD</code> / <code>_ENCODED_AUTH</code> / <code>_VERSION</code>. Errors from the controller raise <code>ApiError</code>. The <code>version</code> you pass selects which method set you get, so match it to the controller.</li>
+<li><b>Basic auth is just Base64.</b> The TAC article builds the header by hand as <code>'Basic ' + b64(user:pass)</code>, following <a href="https://www.rfc-editor.org/info/rfc7617/" target="_blank" rel="noopener">RFC 7617</a><span class="b ok">✅</span>. <code>HTTPBasicAuth(u, p)</code> produces the same header. Only the token call needs it.</li>
+<li><b>Intersight key versions.</b> The <a href="https://github.com/CiscoDevNet/intersight-python" target="_blank" rel="noopener">intersight-python README</a><span class="b ok">✅</span> branches on the PEM header: <code>BEGIN RSA PRIVATE KEY</code> is a v2 key (<code>ALGORITHM_RSASSA_PKCS1v15</code>) and <code>BEGIN EC PRIVATE KEY</code> is a v3 key (<code>ALGORITHM_ECDSA_MODE_DETERMINISTIC_RFC6979</code>). It always uses <code>SCHEME_HS2019</code>, <code>HASH_SHA256</code> and four signed headers: request-target, host, date, digest. If you leave <code>signed_headers</code> out, the SDK default is just <code>(created)</code> (SDK source), so copy the README list.</li>
+<li><b>Older helper code.</b> CiscoDevNet's <a href="https://github.com/CiscoDevNet/intersight-rest-api/blob/main/intersight_auth.py" target="_blank" rel="noopener">intersight_auth.py</a><span class="b ok">✅</span> is a <code>requests.auth.AuthBase</code> that hard-codes <code>algorithm="rsa-sha256"</code> and PKCS1v15. It only fits v2 RSA keys. That makes it a likely "modify this script for a v3 key" starting point.</li>
+<li><b>SDK query kwargs drop the <code>$</code>.</b> <code>get_compute_physical_summary_list(filter="…", top=1000, skip=0, select="Name,Model", inlinecount="allpages")</code> maps to <code>$filter</code>, <code>$top</code> and so on (SDK attribute map, offline). Updates exist both as <code>update_*</code> (POST to <code>/{Moid}</code>) and <code>patch_*</code> (PATCH). Errors raise <code>intersight.ApiException</code> with <code>.status</code>.</li>
+<li><b>References, not names.</b> To attach a policy to an organization, send the org as a relationship object (README: <code>class_id="mo.MoRef"</code>, <code>object_type="organization.Organization"</code>, <code>moid=…</code>), not the org's name. Get the Moid with a filtered GET first.</li>
+</ul>
+
+<h2 id="anat">Anatomy</h2>
+<p class="small">Pinned to Python 3.13, Requests 2.34.2, Catalyst Center API 3.1.6, catalystcentersdk docs 3.1.6.0.0 (snippets run on 3.2.3.0.4) and intersight 1.0.11.2026111504. Everything below was executed offline today against local mock servers, not against a real controller.</p>
+<h3>A · Catalyst Center with plain requests: token, paging, task check</h3>
+<pre><code>import os, requests
+from requests.auth import HTTPBasicAuth
+
+BASE = os.environ["CC_URL"].rstrip("/")             # https://&lt;catalyst-center&gt;
+s = requests.Session()
+s.verify = os.environ.get("CC_CA", True)             # CA bundle path; False only in a lab
+r = s.post(f"{BASE}/dna/system/api/v1/auth/token",
+           auth=HTTPBasicAuth(os.environ["CC_USER"], os.environ["CC_PASS"]), timeout=15)
+r.raise_for_status()
+s.headers["X-Auth-Token"] = r.json()["Token"]        # ← note json() with parentheses
+
+def all_devices(page=500):                           # offset is 1-based, limit ≤ 500
+    out, offset = [], 1
+    while True:
+        r = s.get(f"{BASE}/dna/intent/api/v1/network-device",
+                  params={"offset": offset, "limit": page}, timeout=30)
+        r.raise_for_status()
+        batch = r.json()["response"]
+        out += batch
+        if len(batch) &lt; page:
+            return out
+        offset += page
+
+def task_state(t: dict) -&gt; str:                     # works for /task/{id} and /tasks/{id}
+    if t.get("isError") or t.get("status") == "FAILURE":
+        return "failed"
+    if t.get("status") == "SUCCESS" or t.get("endTime"):
+        return "done"
+    return "running"</code></pre>
+<h3>B · The same with catalystcentersdk</h3>
+<pre><code>from catalystcentersdk import CatalystCenterAPI, ApiError
+
+api = CatalystCenterAPI(base_url=BASE, version="3.1.6.0",   # or CATALYST_CENTER_* env vars
+                        username=USER, password=PASS, verify=False)
+devs = api.devices.get_device_list(offset=1, limit=500)     # MyDict: dot or [] access
+ids = [d.id for d in devs.response if d.reachabilityStatus == "Reachable"]
+try:
+    t = api.task.get_task_by_id(task_id=some_task_id).response
+    print(t.isError, t.progress)
+except ApiError as e:                                       # e.status_code, message from CC
+    print(e.status_code, e)</code></pre>
+<h3>C · Intersight signer as a requests auth class (v2 or v3 key)</h3>
+<pre><code>import base64, hashlib
+from email.utils import formatdate
+from urllib.parse import urlsplit
+import requests
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import ec, padding, rsa
+
+class IntersightAuth(requests.auth.AuthBase):
+    def __init__(self, key_id: str, pem: str):
+        self.key_id = key_id
+        self.key = serialization.load_pem_private_key(pem.encode(), password=None)
+
+    def __call__(self, r):                            # r = PreparedRequest: sign what is SENT
+        body = r.body or b""
+        body = body.encode() if isinstance(body, str) else body
+        host = urlsplit(r.url).netloc
+        digest = "SHA-256=" + base64.b64encode(hashlib.sha256(body).digest()).decode()
+        date = formatdate(usegmt=True)
+        signed = [("(request-target)", f"{r.method.lower()} {r.path_url}"),   # path + ?query
+                  ("host", host), ("date", date), ("digest", digest)]
+        msg = "\n".join(f"{k}: {v}" for k, v in signed).encode()
+        if isinstance(self.key, rsa.RSAPrivateKey):              # v2 key
+            sig = self.key.sign(msg, padding.PKCS1v15(), hashes.SHA256())
+        elif isinstance(self.key, ec.EllipticCurvePrivateKey):   # v3 key
+            sig = self.key.sign(msg, ec.ECDSA(hashes.SHA256()))
+        else:
+            raise TypeError("unsupported key type")
+        r.headers.update({"Host": host, "Date": date, "Digest": digest,
+            "Authorization": (f'Signature keyId="{self.key_id}",algorithm="hs2019",'
+                              f'headers="{" ".join(k for k, _ in signed)}",'
+                              f'signature="{base64.b64encode(sig).decode()}"')})
+        return r
+
+s = requests.Session(); s.auth = IntersightAuth(KEY_ID, open("SecretKey.txt").read())
+r = s.get("https://intersight.com/api/v1/compute/PhysicalSummaries",
+          params={"$select": "Name,Model,Serial", "$top": 1000, "$inlinecount": "allpages"})
+print(r.json()["Count"], len(r.json()["Results"]))</code></pre>
+<p class="small">Offline check: with a v2 RSA key and a fixed clock, this class produced exactly the same <code>Date</code>, <code>Digest</code>, <code>Host</code> and <code>Authorization</code> as the SDK's <code>HttpSigningConfiguration</code>. ECDSA signatures differ every time by design (the SDK uses deterministic RFC 6979, this uses random k), but both verified over the same signing string. A local verifier rejected a request whose body changed after signing. Not tested against intersight.com. <span class="tag">⚠</span> The <code>cryptography</code> package on the workstation is also unconfirmed.</p>
+<h3>D · Intersight SDK: filtered list, then a reference</h3>
+<pre><code>import intersight, intersight.signing as sg
+from intersight.api import compute_api
+
+pem = open("SecretKey.txt").read()
+alg = (sg.ALGORITHM_RSASSA_PKCS1v15 if "BEGIN RSA PRIVATE KEY" in pem
+       else sg.ALGORITHM_ECDSA_MODE_DETERMINISTIC_RFC6979)
+cfg = intersight.Configuration(host="https://intersight.com",
+      signing_info=sg.HttpSigningConfiguration(key_id=KEY_ID, private_key_string=pem,
+          signing_scheme=sg.SCHEME_HS2019, signing_algorithm=alg, hash_algorithm=sg.HASH_SHA256,
+          signed_headers=[sg.HEADER_REQUEST_TARGET, sg.HEADER_HOST, sg.HEADER_DATE, sg.HEADER_DIGEST]))
+with intersight.ApiClient(cfg) as client:
+    page = compute_api.ComputeApi(client).get_compute_physical_summary_list(
+        filter="contains(Model,'C240')", select="Name,Model,Serial", top=100, skip=0)
+    for mo in page.results:
+        print(mo.moid, mo.name, mo.model)</code></pre>
+
+<h2 id="bf">Break/fix</h2>
+<div class="tw"><table>
+<tr><th>Symptom</th><th>Cause</th><th>Verify</th><th>Fix</th></tr>
+<tr><td><code>TypeError: 'method' object is not subscriptable</code> on <code>response.json['response']</code></td><td>Copied the native-Python sample on the <a href="https://catalystcentersdk.readthedocs.io/en/stable/api/intro.html" target="_blank" rel="noopener">catalystcentersdk Introduction</a><span class="b ok">✅</span> page, which leaves off the parentheses</td><td><code>print(type(r.json))</code> shows a bound method</td><td><code>r.json()["response"]</code></td></tr>
+<tr><td>Script prints "done", but the config never appears or the output is empty</td><td>Treated the 2xx submit as completion. The work is a task.</td><td>Print the submit body: it holds <code>taskId</code>. GET the task: no <code>endTime</code> yet.</td><td>Poll until done, failed, or a deadline. Fail on <code>isError</code> / FAILURE and show <code>failureReason</code>.</td></tr>
+<tr><td>Long run: Catalyst Center calls start returning 401 partway through</td><td>Token aged out (1 hour per TAC 222190)</td><td><code>r.status_code == 401</code>; a fresh token POST works</td><td>On a 401, get a new token and retry once. The SDK refreshes on its own.</td></tr>
+<tr><td>Intersight inventory always shows exactly 100 servers</td><td><code>$top</code> defaults to 100 (max 1000)</td><td>Add <code>$inlinecount=allpages</code> and compare <code>Count</code> with <code>len(Results)</code></td><td>Loop <code>$skip</code> += <code>$top</code> until <code>Count</code> is reached, or set <code>$top</code> ≤ 1000</td></tr>
+<tr><td>Intersight 401 with a new v3 key; the old v2 key works with the same code</td><td>Code hard-wired for RSA (<code>rsa-sha256</code>/PKCS1v15, as in <code>intersight_auth.py</code>), or the body was re-serialized after the digest was computed</td><td><code>head -1</code> of the PEM file; print the <code>headers=</code> list in <code>Authorization</code></td><td>Choose the algorithm by key type (README pattern). Sign inside an <code>AuthBase</code> using <code>r.body</code> and <code>r.path_url</code>.</td></tr>
+</table></div>
+<p class="small">Also seen: <code>SSLError … CERTIFICATE_VERIFY_FAILED</code> against a lab Catalyst Center. The SDK Quickstart's fix is <code>verify=False</code>, which then raises an <code>InsecureRequestWarning</code>. A CA bundle path is the better fix.</p>
+
+<h2 id="speed">Speed notes (offline on the workstation)</h2>
+<ul>
+<li><b>Is the SDK even there?</b> The v1.1 list says the Python environment comes from <code>pyproject.toml</code> + <code>uv.lock</code> via <code>uv sync --frozen</code>. Run <code>grep -i -E 'catalyst|dnac|intersight|cryptography' pyproject.toml</code> first. If the SDK is missing, write plain requests. <span class="tag">⚠ package list not checked</span></li>
+<li><b>Docstrings carry the API docs.</b> <code>python -m pydoc catalystcentersdk.api.v3_1_6_0.command_runner.CommandRunner</code> lists the methods. Each docstring gives the body fields, the <code>timeout</code> default and a "Documentation Link".</li>
+<li><b>Find the endpoint behind a method.</b> <code>grep -rn 'cli/read-' "$(python -c 'import catalystcentersdk,os;print(os.path.dirname(catalystcentersdk.__file__))')/api/v3_1_6_0/"</code>. The SDK splits some paths across string literals, so grep a fragment.</li>
+<li><b>Intersight signing constants.</b> <code>python -c "import intersight.signing as s; print([n for n in dir(s) if n[:4] in ('SCHE','ALGO','HASH','HEAD')])"</code></li>
+<li><b>Intersight query kwargs.</b> <code>python -c "import intersight.api.compute_api as c; help(c.ComputeApi.get_compute_physical_summary_list)"</code> shows <code>filter</code>/<code>top</code>/<code>skip</code>/<code>select</code>, with <code>top</code>'s default of 100.</li>
+<li><b>Raw probing.</b> Bruno 2.13, cURL 8.5 and jq 1.7 are on the equipment list. For example: <code>curl -sk -u user:pass -X POST https://$CC/dna/system/api/v1/auth/token | jq -r .Token</code></li>
+</ul>
+
+<h2 id="drill">Micro-drill (~15 min): Command Runner uptime audit</h2>
+<div class="card">
+<p><b>Requirement.</b> Write <code>cc_cmdrun.py</code>. It reads <code>CC_URL</code>, <code>CC_USER</code> and <code>CC_PASS</code>, takes <code>--cmd</code> (default <code>show version | include uptime</code>) and runs that one read-only command on every <i>Reachable</i> device through Command Runner. Print <code>hostname OK|FAIL</code> per device. Exit 0 if all succeed, 2 if any device failed, and 1 on any API error. It must survive one 429 (honour <code>Retry-After</code>) and one token expiry mid-run (401 → new token, retry once). Every request needs a timeout, and the task wait gives up after 90 s.</p>
+<p><b>Reference fields.</b> <code>POST /dna/system/api/v1/auth/token</code> → <code>Token</code> · <code>GET /dna/intent/api/v1/network-device</code> (<code>offset</code>, <code>limit</code>) → <code>response[].id/hostname/reachabilityStatus</code> · <code>POST /dna/intent/api/v1/network-device-poller/cli/read-request</code> {<code>commands</code>, <code>deviceUuids</code>, <code>timeout</code>} → <code>response.taskId</code> · <code>GET /dna/intent/api/v1/task/{taskId}</code> → <code>isError</code>, <code>endTime</code>, <code>progress</code> (JSON string with <code>fileId</code>) · <code>GET /dna/intent/api/v1/file/{fileId}</code> → list of {<code>deviceUuid</code>, <code>commandResponses.SUCCESS|FAILURE</code>}.</p>
+<p><b>Target.</b> The mock below on the Candidate Workstation (<code>python cc_mock.py 8080</code>, then <code>CC_URL=http://127.0.0.1:8080 CC_USER=lab CC_PASS=lab123</code>). The real file and task shapes are ⚠ unverified, and the mock copies the common shape. The DevNet always-on sandbox is the SDK's default base URL, but its availability and credentials were not checked today.</p>
+<p><b>Verify.</b> (1) The mock prints edge-1…7, minus edge-5 (Unreachable). edge-3 shows FAIL, and the exit code is 2. (2) <code>CC_PASS=wrong</code> → exit 1, with the 401 on stderr. (3) <code>CC_URL=http://127.0.0.1:1</code> → exit 1, connection refused. (4) Total runtime is a few seconds, which includes one 1 s Retry-After sleep.</p>
+</div>
+<details><summary>Setup: cc_mock.py (offline Catalyst Center look-alike)</summary>
+<pre><code>"""Tiny Catalyst Center look-alike for offline drills (plain HTTP, localhost only)."""
+import base64, json, sys, uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlsplit, parse_qs
+
+USER, PWD = "lab", "lab123"
+DEVICES = [{"id": str(uuid.UUID(int=i)), "hostname": f"edge-{i}", "family": "Switches and Hubs",
+            "managementIpAddress": f"10.0.0.{10+i}",
+            "reachabilityStatus": "Unreachable" if i == 5 else "Reachable"} for i in range(1, 8)]
+S = {"tokens": {}, "tasks": {}, "files": {}, "throttled": False}
+
+class H(BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def send(self, code, obj=None, hdrs=None):
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        for k, v in (hdrs or {}).items(): self.send_header(k, v)
+        self.end_headers()
+        if obj is not None: self.wfile.write(json.dumps(obj).encode())
+    def authed(self):
+        t = self.headers.get("X-Auth-Token")
+        if t not in S["tokens"]: return False
+        S["tokens"][t] -= 1                      # each token is good for N calls
+        if S["tokens"][t] &lt; 0: del S["tokens"][t]; return False
+        return True
+    def do_POST(self):
+        u = urlsplit(self.path); body = self.rfile.read(int(self.headers.get("Content-Length", 0)) or 0)
+        if u.path == "/dna/system/api/v1/auth/token":
+            want = "Basic " + base64.b64encode(f"{USER}:{PWD}".encode()).decode()
+            if self.headers.get("Authorization") != want: return self.send(401, {"error": "bad credentials"})
+            tok = uuid.uuid4().hex; S["tokens"][tok] = 4; return self.send(200, {"Token": tok})
+        if not self.authed(): return self.send(401, {"error": "token expired"})
+        if u.path == "/dna/intent/api/v1/network-device-poller/cli/read-request":
+            if not S["throttled"]:
+                S["throttled"] = True; return self.send(429, {"error": "slow down"}, {"Retry-After": "1"})
+            req = json.loads(body or b"{}")
+            if not req.get("commands") or not req.get("deviceUuids"):
+                return self.send(400, {"response": {"errorCode": "INVALID", "message": "commands and deviceUuids required"}})
+            tid, fid = str(uuid.uuid4()), str(uuid.uuid4())
+            S["tasks"][tid] = {"polls": 0, "fileId": fid}
+            S["files"][fid] = [{"deviceUuid": d, "commandResponses": {
+                "SUCCESS": {} if d.endswith("3") else {c: f"{c}\nuptime is 4 weeks" for c in req["commands"]},
+                "FAILURE": {c: "Timeout" for c in req["commands"]} if d.endswith("3") else {},
+                "BLACKLISTED": {}}} for d in req["deviceUuids"]]
+            return self.send(202, {"response": {"taskId": tid, "url": f"/api/v1/task/{tid}"}, "version": "1.0"})
+        self.send(404, {"error": "no such path"})
+    def do_GET(self):
+        u = urlsplit(self.path); q = parse_qs(u.query)
+        if not self.authed(): return self.send(401, {"error": "token expired"})
+        if u.path == "/dna/intent/api/v1/network-device":
+            off, lim = int(q.get("offset", ["1"])[0]), int(q.get("limit", ["500"])[0])
+            if off &lt; 1 or not 1 &lt;= lim &lt;= 500: return self.send(400, {"response": {"message": "offset&gt;=1, 1&lt;=limit&lt;=500"}})
+            return self.send(200, {"response": DEVICES[off-1: off-1+lim], "version": "1.0"})
+        if u.path.startswith("/dna/intent/api/v1/task/"):
+            t = S["tasks"].get(u.path.rsplit("/", 1)[1])
+            if not t: return self.send(404, {"error": "no task"})
+            t["polls"] += 1; done = t["polls"] &gt;= 3
+            r = {"id": "x", "isError": False, "startTime": 1, "progress": "CLI Runner request creation"}
+            if done: r.update(progress=json.dumps({"fileId": t["fileId"]}), endTime=2)
+            return self.send(200, {"response": r, "version": "1.0"})
+        if u.path.startswith("/dna/intent/api/v1/file/"):
+            f = S["files"].get(u.path.rsplit("/", 1)[1])
+            return self.send(200, f) if f else self.send(404, {"error": "no file"})
+        self.send(404, {"error": "no such path"})
+
+if __name__ == "__main__":
+    port = int(sys.argv[1]) if len(sys.argv) &gt; 1 else 8080
+    print(f"mock Catalyst Center on http://127.0.0.1:{port}  user={USER} pass={PWD}")
+    ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()</code></pre>
+</details>
+<details><summary>Hint</summary>
+<p>Build one <code>call(method, path, **kw)</code> helper that owns timeouts, the single 401 re-login and the 429 sleep. Everything else is four calls through it: devices, submit, poll, file. Each token in the mock lasts four calls, so the 401 lands during polling. <code>json.loads(task["progress"])["fileId"]</code> gives the file ID once <code>endTime</code> appears. Key the hostnames by device <code>id</code> so you can label the file rows.</p>
+</details>
+<details><summary>Solution (tested today against the mock: paging, 429, 401 re-login, exit codes 2/1/1)</summary>
+<pre><code>"""Run one read-only command on every reachable device via Command Runner."""
+import argparse, json, os, sys, time
+import requests
+from requests.auth import HTTPBasicAuth
+
+class CC:
+    def __init__(self, base, user, pwd, verify=True):
+        self.base, self.auth = base.rstrip("/"), HTTPBasicAuth(user, pwd)
+        self.s = requests.Session(); self.s.verify = verify
+        self.login()
+
+    def login(self):
+        r = self.s.post(f"{self.base}/dna/system/api/v1/auth/token", auth=self.auth, timeout=15)
+        r.raise_for_status()
+        self.s.headers["X-Auth-Token"] = r.json()["Token"]
+
+    def call(self, method, path, **kw):
+        relogged = False
+        for attempt in range(5):
+            r = self.s.request(method, self.base + path, timeout=30, **kw)
+            if r.status_code == 401 and not relogged:      # token expired: once
+                self.login(); relogged = True; continue
+            if r.status_code in (429, 503):                 # throttled: honour Retry-After
+                ra = r.headers.get("Retry-After", "")
+                time.sleep(int(ra) if ra.isdigit() else min(2 ** attempt, 30)); continue
+            r.raise_for_status()
+            return r.json()
+        raise RuntimeError(f"{method} {path}: gave up after retries ({r.status_code})")
+
+    def devices(self, page=500):
+        out, offset = [], 1                                  # offset is 1-based
+        while True:
+            batch = self.call("GET", "/dna/intent/api/v1/network-device",
+                              params={"offset": offset, "limit": page})["response"]
+            out += batch
+            if len(batch) &lt; page: return out
+            offset += page
+
+    def wait_task(self, task_id, timeout=90, every=2):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() &lt; deadline:
+            t = self.call("GET", f"/dna/intent/api/v1/task/{task_id}")["response"]
+            if t.get("isError"):
+                raise RuntimeError(f"task failed: {t.get('failureReason') or t.get('progress')}")
+            if t.get("endTime"):
+                return t
+            time.sleep(every)
+        raise TimeoutError(f"task {task_id} not finished after {timeout}s")
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cmd", default="show version | include uptime")
+    ap.add_argument("--insecure", action="store_true")
+    a = ap.parse_args()
+    try:
+        cc = CC(os.environ["CC_URL"], os.environ["CC_USER"], os.environ["CC_PASS"], verify=not a.insecure)
+        devs = {d["id"]: d["hostname"] for d in cc.devices() if d.get("reachabilityStatus") == "Reachable"}
+        sub = cc.call("POST", "/dna/intent/api/v1/network-device-poller/cli/read-request",
+                      json={"name": "uptime-audit", "commands": [a.cmd],
+                            "deviceUuids": list(devs), "timeout": 60})
+        task = cc.wait_task(sub["response"]["taskId"])
+        file_id = json.loads(task["progress"])["fileId"]
+        results = cc.call("GET", f"/dna/intent/api/v1/file/{file_id}")
+    except (KeyError, RuntimeError, TimeoutError, requests.RequestException, ValueError) as e:
+        print(f"ERROR: {e}", file=sys.stderr); return 1
+    bad = 0
+    for item in results:
+        ok = a.cmd in item["commandResponses"].get("SUCCESS", {})
+        bad += not ok
+        print(f"{devs.get(item['deviceUuid'], item['deviceUuid']):12} {'OK' if ok else 'FAIL'}")
+    return 2 if bad else 0
+
+if __name__ == "__main__":
+    sys.exit(main())</code></pre>
+<p class="small">The SDK version of the same flow (<code>run_read_only_commands_on_devices</code> → <code>get_task_by_id</code> → <code>file.download_a_file_by_file_id(file_id=…, save_file=False)</code>) also ran against the mock today. It logged a <code>RateLimitWarning</code>, waited 1 s, refreshed the token on its own, and returned a <code>DownloadResponse</code> whose <code>.data</code> holds the bytes.</p>
+</details>
+
+<h2 id="recall">Recall check</h2>
+<p class="q">1. A Catalyst Center POST returns a <code>taskId</code> and your script prints "done". What should it do instead, and which fields decide the outcome on <code>/task/{taskId}</code> and on <code>/tasks</code>?</p>
+<details><summary>Answer</summary><p>Poll the task up to a deadline. On <code>/dna/intent/api/v1/task/{taskId}</code>, <code>isError</code> true means failure (read <code>failureReason</code>) and <code>endTime</code> means finished. <code>progress</code> holds status text, or the result such as a <code>fileId</code>. On <code>/dna/intent/api/v1/tasks</code>, <code>status</code> is PENDING, FAILURE or SUCCESS, and <code>resultLocation</code> points to the details.</p></details>
+<p class="q">2. An Intersight GET of <code>compute/PhysicalSummaries</code> returns exactly 100 objects. Why, what is the ceiling, and how do you get everything and know the total?</p>
+<details><summary>Answer</summary><p><code>$top</code> defaults to 100 and the maximum is 1000. Add <code>$inlinecount=allpages</code> to get <code>Count</code> (all matches, ignoring <code>$top</code>), then page with <code>$skip</code> += <code>$top</code> until you reach <code>Count</code>. In the SDK the kwargs are <code>top=</code>, <code>skip=</code>, <code>inlinecount=</code>, with no <code>$</code>.</p></details>
+<p class="q">3. Your Intersight script works with a v2 key and gets 401 with a v3 key. Give two causes in the signing pipeline and the fix.</p>
+<details><summary>Answer</summary><p>(a) The algorithm is hard-wired for RSA: <code>rsa-sha256</code> with PKCS1v15, as in CiscoDevNet's <code>intersight_auth.py</code>. A v3 key is EC (<code>BEGIN EC PRIVATE KEY</code>) and needs ECDSA. The README pairs it with <code>ALGORITHM_ECDSA_MODE_DETERMINISTIC_RFC6979</code> and <code>SCHEME_HS2019</code>. (b) The signing string doesn't match the request: wrong or reordered <code>headers=</code> list, a digest over different bytes than were sent, or the query string left out of <code>(request-target)</code>. Fix: choose the algorithm by key type and sign inside an <code>AuthBase</code> from <code>r.body</code> and <code>r.path_url</code>.</p></details>
+<p class="q">4. Compare what each platform sends on every call and what happens after an hour of runtime.</p>
+<details><summary>Answer</summary><p>Catalyst Center sends <code>X-Auth-Token</code>, obtained once with Basic auth from <code>/dna/system/api/v1/auth/token</code>. The token is valid for 1 hour (TAC 222190), so expect a 401, then re-authenticate and retry; the SDK does this for you. Intersight has no session. Each request carries <code>Host</code>, <code>Date</code>, <code>Digest</code> and <code>Authorization: Signature keyId=…,algorithm="hs2019",headers=…,signature=…</code>, so there is no token to expire.</p></details>
+<p class="q">5. (from 2026-11-26) Why can a <code>restconf_config</code> run, or its <code>--check</code>, report no change while the Cat8000V has extra loopbacks the SoT doesn't list?</p>
+<details><summary>Answer</summary><p>Restated from 11-26: ansible.netcommon 8.4.0 computes <code>dict_diff(running, candidate)</code>, which only returns keys present in the candidate. Config that exists only on the device is never reported or removed. Diff in both directions and delete the extras explicitly.</p></details>
+<p class="q">6. (from 2026-11-23) HPA: give the replica formula, the default loop interval, the tolerance and the scale-down stabilization window.</p>
+<details><summary>Answer</summary><p>Restated from 11-23: desired = ceil(current × currentMetric / desiredMetric). The loop runs every 15 s, the tolerance is 0.1, and scale-down stabilization is 5 min. It needs metrics.k8s.io (metrics-server).</p></details>
+
+<h2 id="deeper">Go deeper</h2>
+<h3>Cisco</h3>
+<ul>
+<li><a href="https://developer.cisco.com/docs/catalyst-center/get-tasks/" target="_blank" rel="noopener">Get tasks - Cisco Catalyst Center API 3.1.6 - Cisco DevNet</a><span class="b ok">✅</span> API 3.1.6 · verified 2026-11-30. The newer task API: <code>status</code> enum, <code>resultLocation</code>, paging limits.</li>
+<li><a href="https://developer.cisco.com/docs/catalyst-center/run-read-only-commands-on-devices-to-get-their-real-time-configuration/" target="_blank" rel="noopener">Run read-only commands on devices to get their real-time configuration - Cisco Catalyst Center API 3.1.6 - Cisco DevNet</a><span class="b ok">✅</span> API 3.1.6 · verified 2026-11-30. Command Runner body, required fields, 300 s timeout default.</li>
+<li><a href="https://developer.cisco.com/docs/catalyst-center/api-quick-start/" target="_blank" rel="noopener">API Quick Start - Cisco Catalyst Center API 3.1.6 - Cisco DevNet</a><span class="b ok">✅</span> API 3.1.6 · verified 2026-11-30. Token call, <code>X-Auth-Token</code>, the task-based response model.</li>
+<li><a href="https://catalystcentersdk.readthedocs.io/en/stable/api/quickstart.html" target="_blank" rel="noopener">Quickstart — catalystcentersdk 3.1.6.0.0 documentation</a><span class="b ok">✅</span> SDK 3.1.6.0.0 · verified 2026-11-30. Env vars, package constants, <code>verify</code>, <code>ApiError</code>.</li>
+<li><a href="https://developer.cisco.com/docs/intersight/query-syntax/" target="_blank" rel="noopener">Query Syntax - Intersight - Cisco DevNet</a><span class="b ok">✅</span> undated · verified 2026-11-30. Every OData option with examples, <code>$top</code> limits, <code>$inlinecount</code>.</li>
+<li><a href="https://github.com/CiscoDevNet/intersight-python" target="_blank" rel="noopener">GitHub - CiscoDevNet/intersight-python: Cisco Intersight Python · GitHub</a><span class="b ok">✅</span> README (SDK 1.0.11 on PyPI today) · verified 2026-11-30. v2/v3 key signing config, CRUD and filter examples.</li>
+</ul>
+<h3>Standards</h3>
+<ul>
+<li><a href="https://datatracker.ietf.org/doc/html/draft-cavage-http-signatures-12" target="_blank" rel="noopener">draft-cavage-http-signatures-12</a><span class="b ok">✅</span> expired IETF draft (Oct 2019) · verified 2026-11-30. The <code>Signature</code> header Intersight uses: <code>keyId</code>, <code>hs2019</code>, header ordering, worked examples.</li>
+</ul>
+<h3>Third-party</h3>
+<ul>
+<li><a href="https://requests.readthedocs.io/en/latest/user/authentication/" target="_blank" rel="noopener">Authentication — Requests 2.34.2 documentation</a><span class="b ok">✅</span> Requests 2.34.2 · verified 2026-11-30. <code>HTTPBasicAuth</code> and custom <code>AuthBase.__call__</code>, the hook used for the signer.</li>
+</ul>
+
+<footer>
+<p><b>Links:</b> 21 ✅ · 0 🔎 · 0 removed (21 distinct pages, 28 hrefs incl. repeats). Fetched but not linked: Catalyst Center "Command Runner" and "Download a file by fileId" pages (the fetch tool got the generic DevNet home page), dnacentersdk.readthedocs.io (older SDK name), Intersight API Overview (no base URL or SDK list on page). The equipment list was also read today: <a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/ccie-automation-1.1-Software-and-Equipment-list-24.04.pdf" target="_blank" rel="noopener">CCIE Automation (v1.1) Equipment and Software List</a><span class="b ok">✅</span>.</p>
+<p><b>⚠ Unverified claims:</b> how Catalyst Center and Intersight appear in the lab (inferred from their absence on the equipment list); whether catalystcentersdk/dnacentersdk, intersight and cryptography are in the workstation's <code>pyproject.toml</code>; Command Runner returning <code>fileId</code> inside the task's <code>progress</code>, and the file's <code>commandResponses</code> SUCCESS/FAILURE/BLACKLISTED shape (mock copies the common shape); 200 vs 202 on async submits; real Catalyst Center rate limits (50 with no window vs <code>1000~MINUTE</code>); behaviour for <code>offset=0</code>; what the "Sunset" banner on Get task by Id means for removal; Intersight accepting randomized-k ECDSA, its clock-skew tolerance, and behaviour with the SDK's default <code>signed_headers</code>; Intersight POST-vs-PATCH update semantics server-side (SDK source only); base URL <code>https://intersight.com</code> and regional hosts (SDK default only); DevNet sandbox availability and credentials; recall answers 5–6 restated from earlier pages.</p>
+<p><b>Next:</b> Tuesday 2026-12-01, unit 38: 3.1 Python scripts against APIs: Meraki + FDM.</p>
+</footer>
+</main>
+
+</body></html>
