@@ -1,0 +1,691 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Meraki &amp; FDM in Python</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work, study page in a 49-unit series (unit 38)
+   IDEA two change models: a cloud API where the write is the change vs an on-box API where writes are staged until a deploy job
+   PICTURE 3.1 fit map + tool chain, FDM change lifecycle sequence, Meraki read loop
+   COLOUR series tokens: near-white ground, blue accent, green ok, amber warn
+   TYPE system UI stack (no external fonts per spec)
+   LAYOUT single 860px column, sticky mini TOC, tables in scroll wrappers */
+:root{--bg:#fbfbfa;--fg:#1c1f23;--mut:#5b636d;--card:#fff;--bd:#d9dde2;--ac:#0b6bcb;--ac2:#0f8a5f;--wn:#b45309;--bad:#b42318;--code:#f1f3f5;--sv1:#dbeafe;--sv2:#dcfce7;--sv3:#fef3c7;--sv4:#fee2e2;--svs:#334155}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171a;--fg:#e6e8ea;--mut:#9aa3ad;--card:#1b1f24;--bd:#333a42;--ac:#6cb2ff;--ac2:#4ade9b;--wn:#fbbf24;--bad:#f87171;--code:#23282e;--sv1:#1e3a5f;--sv2:#14532d;--sv3:#5a4310;--sv4:#5b1d1d;--svs:#aab4c0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171a;--fg:#e6e8ea;--mut:#9aa3ad;--card:#1b1f24;--bd:#333a42;--ac:#6cb2ff;--ac2:#4ade9b;--wn:#fbbf24;--bad:#f87171;--code:#23282e;--sv1:#1e3a5f;--sv2:#14532d;--sv3:#5a4310;--sv4:#5b1d1d;--svs:#aab4c0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--bd);padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));z-index:5;display:flex;gap:12px;overflow-x:auto;white-space:nowrap;font-size:14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+h1,h2,h3{text-wrap:balance}
+nav a{color:var(--ac);text-decoration:none}
+h1{font-size:26px;margin:20px 0 4px}h2{font-size:21px;margin:32px 0 8px;border-bottom:1px solid var(--bd);padding-bottom:4px}h3{font-size:17px;margin:20px 0 6px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin:12px 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mut);font-size:14px}
+.meta b{color:var(--fg)}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+caption{text-align:left;padding-bottom:4px}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:13px;line-height:1.45;margin:10px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+p code,li code,td code{background:var(--code);padding:1px 4px;border-radius:4px}
+.svgw{max-width:580px;margin:12px auto}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--fg);font:13px system-ui,sans-serif}
+svg .sm{font-size:12px}
+svg .s{stroke:var(--svs);stroke-width:1.3}
+svg .m{fill:var(--mut)}
+svg .w{fill:var(--wn)}
+svg .hl{stroke:var(--ac);stroke-width:2}
+svg .ar{stroke:var(--svs);stroke-width:1.3;fill:none;marker-end:url(#ah)}
+svg .ar2{stroke:var(--svs);stroke-width:1.3;fill:none;marker-end:url(#ah2)}
+svg .aw{stroke:var(--wn);stroke-width:1.5;fill:none;marker-end:url(#ah3)}
+svg .ll{stroke:var(--svs);stroke-width:1;stroke-dasharray:4 4}
+a{color:var(--ac)}
+.b{display:inline-block;font-size:12px;border:1px solid var(--bd);border-radius:10px;padding:0 6px;margin-left:4px;white-space:nowrap}
+.ok{color:var(--ac2)}.wn{color:var(--wn)}
+details{border:1px solid var(--bd);border-radius:8px;padding:6px 10px;margin:8px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:600}
+ul,ol{padding-left:22px}li{margin:3px 0}
+.tag{font-size:12px;color:var(--wn);white-space:nowrap}
+.small{font-size:14px;color:var(--mut)}
+.q{margin:14px 0 4px;font-weight:600}
+footer{margin-top:36px;border-top:1px solid var(--bd);padding-top:12px;font-size:14px;color:var(--mut)}
+@media (max-width:600px){table{font-size:13px}th,td{padding:5px 6px}}
+</style>
+
+<nav><a href="#top">Top</a><a href="#snap">Snapshot</a><a href="#fit">Fit</a><a href="#l1">L1</a><a href="#l2">L2</a><a href="#l3">L3</a><a href="#anat">Anatomy</a><a href="#bf">Break/fix</a><a href="#speed">Speed</a><a href="#drill">Drill</a><a href="#recall">Recall</a><a href="#deeper">Go deeper</a></nav>
+<main id="top">
+<h1>Meraki &amp; FDM in Python</h1>
+<div class="card meta">
+<span><b>Date</b> Tue 2026-12-01</span>
+<span><b>Blueprint</b> 3.1: Create, modify, and troubleshoot scripts by using Python libraries and SDK documentation to automate against APIs (today: Meraki, FDM)</span>
+<span><b>Domain</b> 3.0 Network Programmability and Automation (25%)</span>
+<span><b>Tier</b> T2</span>
+<span><b>Read</b> ~18 min (+ drill ~12 min)</span>
+<span><b>Unit</b> 38 of 49</span>
+</div>
+<p class="small">The 3.1 wording and the 25% weight are from the <a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/CCIE_Automation_V1.1_BP.pdf" target="_blank" rel="noopener">CCIE Automation v1.1 – Lab Exam Topics</a><span class="b ok">✅</span> PDF, re-read today. FDM here means Secure Firewall Device Manager, the on-box manager for a Firewall Threat Defense (FTD) device, and its REST API.</p>
+
+<h2 id="snap">Mental snapshot</h2>
+<ul>
+<li><b>One blueprint line, two opposite designs.</b> Meraki is a cloud API: one endpoint covers every organization your key can see, and you never address a device directly. FDM's API runs on the firewall itself, at the device's own management address.</li>
+<li><b>Meraki auth is a static key.</b> Send <code>Authorization: Bearer &lt;key&gt;</code>. An admin can hold two keys at a time, and each key is permanent until revoked and has that admin's rights. <b>FDM auth is a token grant.</b> POST <code>/fdm/token</code> with <code>grant_type: password</code> and you get an access token valid for 1800 s plus a refresh token valid for 2400 s.</li>
+<li><b>Where a write lands.</b> The Meraki API has no deploy call: the PUT is the change. FDM writes are staged in its configuration database and change nothing on the data plane until a deploy job finishes. Think of it as a NETCONF candidate datastore with an asynchronous commit.</li>
+<li><b>Different PUT contracts.</b> Every body field on a Meraki PUT is optional, so you send only what changes. An FDM PUT replaces the whole object and must carry the object's current <code>version</code>.</li>
+<li><b>Different paging.</b> Meraki returns a <code>Link</code> header (RFC 8288) with opaque <code>startingAfter</code>/<code>endingBefore</code> tokens. FDM uses <code>offset</code>/<code>limit</code> (default 10, max 1000) plus a <code>paging</code> block.</li>
+<li><b>The limits differ in kind.</b> Meraki allows 10 requests/s per organization, shared by every app, plus 100/s per source IP, and answers excess with 429 and <code>Retry-After</code>. FDM caps you at 5 HTTPS sessions, and API tokens and GUI logins share those 5.</li>
+<li><b>Neither platform is on the v1.1 Equipment and Software List.</b> The list promises documentation for the Python dependencies in the exam's <code>pyproject.toml</code>. Expect a provided script and docs rather than a live dashboard. <span class="tag">⚠ inference</span></li>
+</ul>
+
+<h2 id="fit">Where this fits</h2>
+<div class="svgw">
+<svg viewBox="0 0 460 360" role="img" aria-label="Left: the five 3.1 units, with today's Meraki and FDM unit highlighted after the finished ACI, IOS XE and Catalyst Center plus Intersight units and before AppDynamics, Webex and NSO. Right: two tool chains. Meraki: script, meraki SDK or requests, Bearer API key, api.meraki.com organization, network and device, then the devices. FDM: script, requests, token from fdm/token, the FTD API, a staged configuration database, a deploy job, then the running policy. Bottom: neighbour topics 2.3, 5.3, 5.5 and 1.1.">
+<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--svs)"/></marker></defs>
+<text x="10" y="18" class="m sm">3.1 units (first pass)</text>
+<rect x="10" y="28" width="160" height="34" rx="6" fill="var(--sv2)" class="s"/><text x="20" y="50">ACI · 11-19</text>
+<rect x="10" y="70" width="160" height="34" rx="6" fill="var(--sv2)" class="s"/><text x="20" y="92">IOS XE · 11-25</text>
+<rect x="10" y="112" width="160" height="34" rx="6" fill="var(--sv2)" class="s"/><text x="20" y="134">CC + Intersight · 11-30</text>
+<rect x="10" y="154" width="160" height="34" rx="6" fill="var(--sv3)" class="hl"/><text x="20" y="176">Meraki + FDM · today</text>
+<rect x="10" y="196" width="160" height="34" rx="6" fill="var(--sv1)" class="s"/><text x="20" y="218" class="sm">AppD+Webex+NSO · Thu</text>
+<text x="190" y="18" class="m sm">Meraki chain (cloud)</text>
+<rect x="190" y="28" width="260" height="30" rx="6" fill="var(--sv1)" class="s"/><text x="200" y="48">script → meraki SDK | requests</text>
+<path d="M320 58V68" class="ar"/>
+<rect x="190" y="70" width="260" height="30" rx="6" fill="var(--sv1)" class="s"/><text x="200" y="90">Bearer API key → api.meraki.com/api/v1</text>
+<path d="M320 100V110" class="ar"/>
+<rect x="190" y="112" width="260" height="30" rx="6" fill="var(--sv2)" class="s"/><text x="200" y="132">org → network → device (serial)</text>
+<text x="190" y="168" class="m sm">FDM chain (on the firewall)</text>
+<rect x="190" y="178" width="260" height="30" rx="6" fill="var(--sv1)" class="s"/><text x="200" y="198">script → requests → /fdm/token</text>
+<path d="M320 208V218" class="ar"/>
+<rect x="190" y="220" width="125" height="30" rx="6" fill="var(--sv3)" class="s"/><text x="198" y="240" class="sm">config DB (staged)</text>
+<path d="M315 235H328" class="ar"/>
+<rect x="330" y="220" width="120" height="30" rx="6" fill="var(--sv2)" class="s"/><text x="338" y="240" class="sm">deploy → running</text>
+<path d="M170 165H178V43H186" class="ar"/>
+<path d="M170 177H178V193H186" class="ar"/>
+<line x1="10" y1="270" x2="450" y2="270" class="ll"/>
+<text x="10" y="292" class="m sm">Neighbours that feed this unit</text>
+<text x="10" y="314">2.3 consume an API from its docs · 5.3 OAuth tokens</text>
+<text x="10" y="334">5.5 tokens/headers/secrets · 1.1 rate-limit design (429)</text>
+</svg>
+</div>
+
+<h2 id="l1">L1 · Concept: two change models</h2>
+<p>Start from datastores, which you already know cold. A Meraki dashboard behaves like a device that only exposes <i>writable-running</i>. A successful PUT on a switch port <i>is</i> the new intent. There is no staging step and no deploy call, and the dashboard pushes the change to the hardware afterward. <span class="tag">⚠ push timing not covered by the docs read</span> The exception is the <b>action batch</b>: up to 100 writes in one all-or-nothing transaction, which can also sit unconfirmed as a preview. That is the closest Meraki gets to candidate + commit.</p>
+<p>FDM behaves like <i>candidate + commit</i>, where the commit is an asynchronous job. POST, PUT and DELETE edit objects in FDM's database. The Cisco guide states plainly that these changes are not active until you deploy them. <code>GET /operational/pendingchanges</code> plays the role of a candidate-vs-running diff. <code>POST /operational/deploy</code> is the commit: it returns a job id, and you poll the job until it reaches <code>DEPLOYED</code>. If a script "worked" but traffic is unchanged, the missing deploy is the first suspect.</p>
+<p>The auth models follow the same split. Meraki is a SaaS where an API key stands in for an admin identity. FDM is a box with a login session table. Each FDM token counts as one of only five HTTPS sessions shared with the GUI, so a script that logs in on every call churns sessions and can kick humans out of the GUI.</p>
+
+<h2 id="l2">L2 · Mechanics</h2>
+<h3>Meraki Dashboard API v1</h3>
+<ul>
+<li><b>Base URI.</b> Use <code>https://api.meraki.com/api/v1</code>. Canada, China, India and US FedRAMP dashboards have their own hosts (<code>api.meraki.ca</code>, <code>.cn</code>, <code>.in</code>, <code>api.gov-meraki.com</code>), per <a href="https://developer.cisco.com/meraki/api-v1/getting-started/" target="_blank" rel="noopener">Getting Started</a><span class="b ok">✅</span>.</li>
+<li><b>Navigation.</b> Work top-down. <code>GET /organizations</code> gives org ids, which are strings. <code>GET /organizations/{organizationId}/networks</code> gives network ids such as <code>L_…</code> or <code>N_…</code>. <code>GET /organizations/{organizationId}/devices</code> gives serials, and device-level calls such as <code>PUT /devices/{serial}/switch/ports/{portId}</code> take the serial.</li>
+<li><b>Paging.</b> Paginated GETs accept <code>perPage</code>, <code>startingAfter</code> and <code>endingBefore</code>. The response carries a <code>Link</code> header with up to four relations: first, prev, next and last. The spec says clients should not set <code>startingAfter</code> themselves; follow <code>rel=next</code> instead. Ranges vary by operation. <code>getOrganizationNetworks</code> takes perPage from 3 to 100000 (default 1000). <code>getOrganizationDevices</code> takes 3 to 5000 (default 1000). Source: <a href="https://developer.cisco.com/meraki/api-v1/pagination/" target="_blank" rel="noopener">Pagination</a><span class="b ok">✅</span> and the per-operation pages.</li>
+<li><b>Budgets.</b> The limit is 10 req/s per organization, with an extra 10 in the first second (30 in 2 s), shared across all applications. There is also a cap of 100 req/s per source IP. Excess calls get a 429 with <code>Retry-After</code> and the body <code>{"errors": ["API rate limit exceeded for organization"]}</code>.</li>
+<li><b>Errors.</b> Codes are standard: 400 for a bad request, 401 for a wrong key, 403 for missing rights, 404 for a missing resource, 429, and 5xx. The body is an <code>errors</code> array of strings (<a href="https://developer.cisco.com/meraki/api-v1/errors/" target="_blank" rel="noopener">Errors</a><span class="b ok">✅</span>).</li>
+<li><b>Action batches.</b> POST to <code>/organizations/{organizationId}/actionBatches</code> with <code>actions[]</code>, each holding <code>resource</code>, <code>operation</code> and <code>body</code>. A synchronous batch holds at most 20 actions and an asynchronous one at most 100. At most five batches run at once, and actions execute in order. The batch must be <code>confirmed</code> to run; once confirmed it cannot be deleted. An unconfirmed batch is purged after a week. Which resource and operation pairs are allowed is listed in <a href="https://developer.cisco.com/meraki/api-v1/supported-resources/" target="_blank" rel="noopener">Supported Resources</a><span class="b ok">✅</span>.</li>
+<li><b>The SDK.</b> <code>meraki.DashboardAPI()</code> is generated from the OpenAPI spec. Calls take the form <code>client.scope.operationId</code>, for example <code>dashboard.switch.updateDeviceSwitchPort(serial, portId, **kwargs)</code>. The SDK retries on 429 using <code>Retry-After</code>, follows pages when you pass <code>total_pages</code>, can simulate writes with <code>simulate=True</code>, and reads the key from <code>MERAKI_DASHBOARD_API_KEY</code>.</li>
+</ul>
+
+<h3>FDM (FTD REST API)</h3>
+<ul>
+<li><b>Version discovery.</b> <code>GET /api/versions</code> needs no auth and has no version element in the path. It returns e.g. <code>{"supportedVersions": ["v3", "latest"]}</code>. Base URLs look like <code>https://ftd/api/fdm/v2/</code>. The <code>latest</code> alias has worked since 6.4, and since 6.7 older-version calls are accepted when the model did not change (<a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/ftd-api/guide/ftd-rest-api/ftd-rest-api-intro.html" target="_blank" rel="noopener">About the REST API</a><span class="b ok">✅</span>).</li>
+<li><b>Tokens.</b> Each call to <code>POST /fdm/token</code> takes one <code>grant_type</code>:
+  <ul>
+  <li><code>password</code> gets the first token pair.</li>
+  <li><code>refresh_token</code> returns a <i>new</i> pair; it does not extend the old one.</li>
+  <li><code>custom_token</code> lets you choose the lifetimes, a subject and a refresh count. It is for local users only and does not work on the HA peer.</li>
+  <li><code>revoke_token</code> ends a token. It needs a password-granted <code>access_token</code> plus a <code>token_to_revoke</code>.</li>
+  </ul>
+  Every call then sends <code>Authorization: Bearer</code>.</li>
+<li><b>Methods.</b> GET, POST, PUT and DELETE are the only methods. PUT must send the entire object, at least the current <code>version</code> and the <code>id</code>, and every change mints a new <code>version</code>. A PUT identical to the current object returns <b>204</b> with no body. DELETE returns 204, and fails for system-defined objects or objects still in use (<a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/ftd-api/guide/ftd-rest-api/ftd-api-methods.html" target="_blank" rel="noopener">Using the Methods and Resources</a><span class="b ok">✅</span>).</li>
+<li><b>Reads.</b> <code>offset</code> defaults to 0 and <code>limit</code> to 10. The maximum limit is 1000, and invalid values are coerced to 1000. Sorting uses <code>sort=name</code>, or <code>sort=-name</code> for reverse. Filters take the form <code>filter=name:Canada</code> (equal), <code>name!x</code> (not equal) or <code>name~x</code> (similar), joined with <code>;</code>. <code>fts~</code> runs a full-text search, but new objects take 3–5 s to be indexed. The response's <code>paging</code> block gives <code>next</code>, <code>count</code>, <code>limit</code> and <code>offset</code>.</li>
+<li><b>Errors.</b> Validation failures come back as <b>422</b> with <code>error.messages[]</code>, each holding <code>description</code>, <code>code</code> and <code>location</code>. The guide's example has code <code>networkWithoutNetmask</code> for a <code>NETWORK</code> object without a mask. The full list is in the on-box API Explorer's Error Catalog (<a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/ftd-api/guide/ftd-rest-api/api-explorer.html" target="_blank" rel="noopener">The API Explorer</a><span class="b ok">✅</span>).</li>
+<li><b>Deploy.</b> <code>POST /operational/deploy</code> returns a job with <code>state: "QUEUED"</code> and <code>startTime</code>/<code>endTime</code> of -1. You then poll <code>GET /operational/deploy/{objId}</code> until <code>state: "DEPLOYED"</code> and <code>modifiedObjects</code> lists what changed. DevNet's <a href="https://developer.cisco.com/docs/firepower/threat-defense/deployment/" target="_blank" rel="noopener">Deployment</a><span class="b ok">✅</span> page adds a best practice: check <code>/operational/pendingchanges</code> <i>before</i> you edit, and deploy anything already staged, so unrelated edits don't ship with yours.</li>
+</ul>
+
+<h3>Side by side</h3>
+<div class="tw"><table>
+<caption class="small">Everything here is from pages verified today, except rows tagged ⚠.</caption>
+<tr><th></th><th>Meraki Dashboard API v1</th><th>FDM / FTD REST API</th></tr>
+<tr><td>Endpoint</td><td>cloud: <code>api.meraki.com/api/v1</code> (+ regional hosts)</td><td>the firewall: <code>https://&lt;ftd&gt;/api/fdm/latest/</code></td></tr>
+<tr><td>Credential</td><td>API key per admin (max 2), permanent until revoked</td><td>password grant → access 1800 s / refresh 2400 s</td></tr>
+<tr><td>Header</td><td><code>Authorization: Bearer &lt;key&gt;</code></td><td><code>Authorization: Bearer &lt;access_token&gt;</code></td></tr>
+<tr><td>Identity of a thing</td><td>org id (string) → network id → device serial</td><td>UUID <code>id</code> + <code>version</code> + <code>type</code>; <code>parentId</code> for children</td></tr>
+<tr><td>Paging</td><td><code>Link</code> rel=next; perPage range per operation</td><td><code>offset</code>/<code>limit</code> (10 / max 1000); <code>paging.next</code>, <code>count</code></td></tr>
+<tr><td>Update</td><td>PUT with only the fields you change (all optional in spec) <span class="tag">⚠ merge implied</span></td><td>PUT the whole object + current <code>version</code>; identical → 204</td></tr>
+<tr><td>Takes effect</td><td>on the call; no deploy API</td><td>after <code>/operational/deploy</code> job is <code>DEPLOYED</code></td></tr>
+<tr><td>Bulk / atomic</td><td>action batch: sync ≤ 20, async ≤ 100, ≤ 5 concurrent</td><td>one deploy activates every pending change together</td></tr>
+<tr><td>Limits</td><td>10 req/s/org (+burst), 100 req/s/IP → 429 + <code>Retry-After</code></td><td>5 HTTPS sessions (API + GUI), oldest expired</td></tr>
+<tr><td>Error body</td><td><code>{"errors": ["…"]}</code></td><td><code>{"error": {"severity", "key", "messages": [{"description", "code", "location"}]}}</code></td></tr>
+<tr><td>Python path</td><td>official <code>meraki</code> SDK, or requests</td><td>requests (DevNet samples); no SDK covered here</td></tr>
+</table></div>
+
+<h2 id="l3">L3 · Exam detail and doc traps</h2>
+<div class="svgw">
+<svg viewBox="0 0 460 440" role="img" aria-label="Sequence diagram with three lifelines: script, FDM API, and staged config database plus running policy. Steps: POST fdm/token with password grant returns access and refresh tokens; GET object/networks with a name filter returns id and version; PUT the whole object with that version returns a new version into the staged database; GET operational/pendingchanges returns one item; POST operational/deploy returns QUEUED with an id; the job applies staged changes to running; polling GET operational/deploy/id returns DEPLOYED with endTime set; POST fdm/token with revoke_token returns OK.">
+<defs><marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--svs)"/></marker><marker id="ah3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--wn)"/></marker></defs>
+<rect x="10" y="8" width="90" height="28" rx="6" fill="var(--sv1)" class="s"/><text x="30" y="27">script</text>
+<rect x="217" y="8" width="90" height="28" rx="6" fill="var(--sv1)" class="s"/><text x="230" y="27">FDM API</text>
+<rect x="345" y="8" width="105" height="28" rx="6" fill="var(--sv3)" class="s"/><text x="352" y="27">DB → running</text>
+<line x1="55" y1="36" x2="55" y2="430" class="ll"/><line x1="262" y1="36" x2="262" y2="430" class="ll"/><line x1="397" y1="36" x2="397" y2="430" class="ll"/>
+<path d="M55 60H258" class="ar2"/><text x="62" y="55" class="sm">1 POST /fdm/token (password)</text>
+<path d="M262 78H59" class="ar2"/><text x="62" y="92" class="sm m">access 1800 s · refresh 2400 s</text>
+<path d="M55 116H258" class="ar2"/><text x="62" y="111" class="sm">2 GET /object/networks?filter=name:X</text>
+<path d="M262 134H59" class="ar2"/><text x="62" y="148" class="sm m">items[]: id, version</text>
+<path d="M55 172H258" class="ar2"/><text x="62" y="167" class="sm">3 PUT whole object + version</text>
+<path d="M262 182H393" class="ar2"/><text x="272" y="177" class="sm">staged</text>
+<path d="M262 196H59" class="ar2"/><text x="62" y="210" class="sm m">200, new version (204 if identical)</text>
+<path d="M55 236H258" class="ar2"/><text x="62" y="231" class="sm">4 GET /operational/pendingchanges</text>
+<path d="M262 252H59" class="ar2"/><text x="62" y="266" class="sm m">items: [ your edit ]</text>
+<path d="M55 292H258" class="ar2"/><text x="62" y="287" class="sm">5 POST /operational/deploy</text>
+<path d="M262 306H59" class="ar2"/><text x="62" y="320" class="sm m">id, state QUEUED, endTime -1</text>
+<path d="M262 300H393" class="aw"/><text x="272" y="295" class="sm w">job applies</text>
+<path d="M55 346H258" class="ar2"/><text x="62" y="341" class="sm">6 GET /operational/deploy/{id} (poll)</text>
+<path d="M262 362H59" class="ar2"/><text x="62" y="376" class="sm m">state DEPLOYED, endTime set</text>
+<path d="M55 402H258" class="ar2"/><text x="62" y="397" class="sm">7 POST /fdm/token (revoke_token)</text>
+<path d="M262 418H59" class="ar2"/><text x="62" y="432" class="sm m">{"message": "OK"}</text>
+</svg>
+</div>
+<ul>
+<li><b>Token body is JSON, not form.</b> RFC 6749 <a href="https://www.rfc-editor.org/info/rfc6749/#section-4.3.2" target="_blank" rel="noopener">§4.3.2</a><span class="b ok">✅</span> specifies <code>application/x-www-form-urlencoded</code> for the password grant. FDM's examples send a JSON object with <code>Content-Type: application/json</code> instead. In requests that means <code>json=</code>, not <code>data=</code>. A generic OAuth helper built to the RFC will fail against FDM. <span class="tag">⚠ exact error not tested</span></li>
+<li><b>Copy-paste trap in DevNet's deploy page.</b> Its curl example posts to <code>/operational/deployment</code>, while its own Python and the cisco.com guide use <code>/operational/deploy</code>. Trust the guide.</li>
+<li><b>API Explorer curl omits auth.</b> The curl the Explorer shows has no <code>Authorization: Bearer</code> header, and the guide says so. Calls made from the Explorer also make real (staged) changes and take locks, so the guide recommends a non-production box.</li>
+<li><b>Don't call <code>r.json()</code> on a 204.</b> This applies to an identical FDM PUT, every FDM DELETE, and Meraki deletes.</li>
+<li><b>Meraki's action-batch overview mixes in v0.</b> Its curl example uses <code>/api/v0</code> and the <code>X-Cisco-Meraki-API-Key</code> header. The Python example uses resource strings such as <code>/networks/{id}/vlans</code> and <code>/devices/{serial}/switchPorts/1</code>. The v1 supported-resources list instead has <code>/networks/{networkId}/appliance/vlans</code> and <code>/devices/{serial}/switch/ports/{portId}</code>. Use the v1 forms.</li>
+<li><b>Redirects strip the key.</b> If curl or Postman returns 401 "Missing API key" while the browser works, the <code>Authorization</code> header was dropped on a redirect. The fixes are <code>curl --location-trusted</code>, Postman's "Follow Authorization header" setting, or a <code>requests.Session</code> subclass that skips <code>rebuild_auth</code> (<a href="https://developer.cisco.com/meraki/api-v1/authorization/" target="_blank" rel="noopener">Authorization</a><span class="b ok">✅</span>). The SDK handles 3xx itself. <span class="tag">⚠ whether api.meraki.com still redirects today not tested</span></li>
+<li><b>The SDK version matters.</b> The exam environment comes from a locked <code>uv.lock</code>. When the equipment list was created (2025-10-28), PyPI's latest <code>meraki</code> was 2.0.3, which is built on requests. Today's is 4.7.0, built on httpx, with proactive "smart flow" rate limiting, <code>validate_kwargs</code>, and Python ≥ 3.11. Comparing their signatures offline: <code>maximum_retries</code> defaults to 2 in 2.0.3 and 5 in 4.7.0, and in both it counts total attempts. Both default <code>output_log=True</code>, which writes <code>meraki_api__log__&lt;timestamp&gt;.log</code> into the current directory. <span class="tag">⚠ which version the workstation has is unknown</span></li>
+<li><b>Two silent failures, both tested against a local mock.</b> First, with 2.0.3, a paginated GET that is still getting 429 after the last attempt <i>returns</i> the error body <code>{"errors": […]}</code> instead of raising; 4.7.0 raises <code>APIError</code> with status 429. Second, in both versions a misspelled kwarg (<code>vlna=30</code>) is dropped without a word, so the PUT goes out with an empty body and the port is unchanged.</li>
+</ul>
+<div class="svgw">
+<svg viewBox="0 0 460 330" role="img" aria-label="Flowchart of a Meraki read loop. GET the URL; on 429, sleep Retry-After and retry while attempts remain, otherwise raise; on other 4xx or 5xx, raise with the errors array; on 2xx, append the page, then if the Link header has rel=next, follow that URL unchanged and loop, otherwise done. Amber notes: SDK default total_pages is 1, so only the first page; meraki 2.0.3 returns the errors body instead of raising after the last 429.">
+<rect x="150" y="10" width="160" height="32" rx="6" fill="var(--sv1)" class="s"/><text x="168" y="31">GET url (perPage)</text>
+<path d="M230 42V58" class="ar"/>
+<rect x="175" y="60" width="110" height="30" rx="15" fill="var(--sv3)" class="s"/><text x="207" y="80">status?</text>
+<path d="M285 75H343" class="ar"/><text x="300" y="68" class="sm">429</text>
+<rect x="345" y="56" width="110" height="44" rx="6" fill="var(--sv3)" class="s"/><text x="352" y="74" class="sm">sleep Retry-After</text><text x="352" y="92" class="sm">attempts − 1</text>
+<path d="M400 56V26H314" class="ar"/><text x="408" y="22" class="sm m">retry</text>
+<path d="M272 90L343 122" class="ar"/>
+<rect x="345" y="108" width="110" height="44" rx="6" fill="var(--sv4)" class="s"/><text x="352" y="126" class="sm">4xx/5xx: raise</text><text x="352" y="144" class="sm">with errors[]</text>
+<path d="M230 90V116" class="ar"/><text x="238" y="108" class="sm">2xx</text>
+<rect x="160" y="118" width="140" height="30" rx="6" fill="var(--sv2)" class="s"/><text x="186" y="138">append page</text>
+<path d="M230 148V164" class="ar"/>
+<rect x="150" y="166" width="160" height="30" rx="15" fill="var(--sv3)" class="s"/><text x="178" y="186">Link rel=next?</text>
+<path d="M310 181H348" class="ar"/><text x="318" y="174" class="sm">no</text>
+<rect x="350" y="166" width="100" height="30" rx="6" fill="var(--sv2)" class="s"/><text x="383" y="186">done</text>
+<path d="M150 181H112" class="ar"/><text x="120" y="174" class="sm">yes</text>
+<rect x="10" y="160" width="100" height="44" rx="6" fill="var(--sv1)" class="s"/><text x="18" y="178" class="sm">url = next URL</text><text x="18" y="196" class="sm">as given</text>
+<path d="M60 160V26H146" class="ar"/>
+<rect x="10" y="226" width="440" height="40" rx="6" fill="var(--sv3)" class="s"/><text x="20" y="244" class="sm">SDK: total_pages defaults to 1, so you get the first page only;</text><text x="20" y="259" class="sm">pass total_pages="all" (or -1). Raw requests: r.links["next"]["url"].</text>
+<rect x="10" y="276" width="440" height="44" rx="6" fill="var(--sv4)" class="s"/><text x="20" y="294" class="sm">meraki 2.0.3: last attempt still 429 on a paginated GET → returns</text><text x="20" y="310" class="sm">{"errors": [...]} instead of raising (4.7.0 raises APIError 429).</text>
+</svg>
+</div>
+
+<h2 id="anat">Anatomy</h2>
+<p class="small">Short, version-pinned pieces. A–C were run on 2026-12-01 against a local Meraki mock under both meraki 2.0.3 and 4.7.0, with only the base URL changed to point at the mock. D shows wire shapes copied from the Cisco guide's examples.</p>
+<h3>A · SDK client, reads, error object</h3>
+<pre><code># meraki 2.0.3 and 4.7.0 behave the same here (tested against a local mock)
+import meraki
+
+d = meraki.DashboardAPI(          # api_key=None -&gt; reads MERAKI_DASHBOARD_API_KEY
+    suppress_logging=True,        # default: meraki_api__log__*.log in CWD + console spam
+    maximum_retries=6,            # default 2 (2.0.3) / 5 (4.7.0)
+    wait_on_rate_limit=True)      # on 429: sleep Retry-After, then retry
+org_id = d.organizations.getOrganizations()[0]["id"]               # ids are strings
+nets = d.organizations.getOrganizationNetworks(org_id, total_pages="all")  # default 1 page
+try:
+    d.switch.updateDeviceSwitchPort("Q2XX-AAAA-0001", "5", vlan=5000)
+except meraki.APIError as e:
+    print(e.status, e.message["errors"][0])     # 400 + the API's errors[] text</code></pre>
+<h3>B · Action batch (continues A)</h3>
+<pre><code>import time
+targets = [("Q2XX-AAAA-0001", str(p)) for p in range(1, 25)]         # 24 ports
+actions = [{"resource": f"/devices/{sn}/switch/ports/{p}",           # v1 resource path
+            "operation": "update",
+            "body": {"type": "access", "vlan": 30}} for sn, p in targets]
+b = d.organizations.createOrganizationActionBatch(
+    org_id, actions, confirmed=True,          # False = preview only, purged after a week
+    synchronous=len(actions) &lt;= 20)           # sync max 20 actions, async max 100
+while not (b["status"]["completed"] or b["status"]["failed"]):
+    time.sleep(2)
+    b = d.organizations.getOrganizationActionBatch(org_id, b["id"])
+print(b["status"])                            # atomic: failed=True means nothing applied</code></pre>
+<h3>C · Same read without the SDK</h3>
+<pre><code># requests 2.34.2, no SDK
+import os, time, requests
+BASE = "https://api.meraki.com/api/v1"
+s = requests.Session()
+s.headers["Authorization"] = f"Bearer {os.environ['MERAKI_DASHBOARD_API_KEY']}"
+
+def get_all(url, params=None, tries=5):
+    out = []
+    while url:
+        r = s.get(url, params=params, timeout=30)
+        if r.status_code == 429 and tries:
+            time.sleep(int(r.headers.get("Retry-After", "1")))
+            tries -= 1
+            continue
+        r.raise_for_status()
+        out += r.json()
+        # rel="next" already carries perPage + startingAfter: follow it, never build it
+        url, params = r.links.get("next", {}).get("url"), None
+    return out
+
+nets = get_all(f"{BASE}/organizations/{org_id}/networks", {"perPage": 1000})</code></pre>
+<p class="small"><code>r.links</code> is requests' parsed <code>Link</code> header (<a href="https://requests.readthedocs.io/en/latest/user/advanced/#link-headers" target="_blank" rel="noopener">Link Headers</a><span class="b ok">✅</span>). The <code>int()</code> on <code>Retry-After</code> mirrors Meraki's own example and the SDK source. RFC 9110 also allows an HTTP-date there, as covered on 11-23.</p>
+<h3>D · FDM on the wire</h3>
+<pre><code>GET  https://ftd.example.com/api/versions                 (no token, no version element)
+  -&gt; {"supportedVersions": ["v3", "latest"]}
+
+POST https://ftd.example.com/api/fdm/latest/fdm/token     (Content-Type: application/json)
+  {"grant_type": "password", "username": "admin", "password": "&lt;pw&gt;"}
+  -&gt; {"access_token": "eyJ...", "expires_in": 1800, "token_type": "Bearer",
+      "refresh_token": "eyJ...", "refresh_expires_in": 2400}
+  {"grant_type": "refresh_token", "refresh_token": "eyJ..."}        -&gt; a NEW pair
+  {"grant_type": "revoke_token", "access_token": "&lt;password-granted token&gt;",
+   "token_to_revoke": "&lt;token&gt;"}                                    -&gt; {"message": "OK", "status_code": 200}
+
+PUT  .../api/fdm/latest/object/networks/f6d8da49-7ed5-11e7-9bfd-27136f5686ad
+  {"version": "f6d8da48-7ed5-11e7-9bfd-d96183b5f5f1",   &lt;- from your last GET
+   "name": "new_network_object", "description": "A subnet object created using the REST API.",
+   "subType": "NETWORK", "value": "10.100.11.0/24", "type": "networkobject"}
+  -&gt; 200, same id, NEW version     |  body identical to current -&gt; 204, no body
+
+POST .../operational/deploy  -&gt; {"id": "62bf405f-...", "state": "QUEUED", "startTime": -1, "endTime": -1, ...}
+GET  .../operational/deploy/62bf405f-...  -&gt; {"state": "DEPLOYED", "endTime": 1530036822612,
+                                             "modifiedObjects": {"NetworkObject": ["new-network"]}, ...}</code></pre>
+
+<h2 id="bf">Break/fix</h2>
+<div class="tw"><table>
+<tr><th>Symptom</th><th>Cause</th><th>Verify</th><th>Fix</th></tr>
+<tr><td>Meraki curl/Postman: 401 "Missing API key"; same key works in a browser</td><td><code>Authorization</code> dropped when following a redirect</td><td><code>curl -v</code>: look for a 3xx and its <code>Location</code> host</td><td><code>--location-trusted</code>, Postman "Follow Authorization header", or the SDK</td></tr>
+<tr><td>SDK <code>updateDeviceSwitchPort(…, vlna=30)</code> returns 200; port unchanged</td><td>Unknown kwarg silently discarded (tested 2.0.3 + 4.7.0)</td><td><code>python -m pydoc meraki.api.switch.Switch.updateDeviceSwitchPort</code>; compare returned object</td><td>Correct the name; on 4.x add <code>validate_kwargs=True</code></td></tr>
+<tr><td>FDM POST <code>/object/networks</code> → 422</td><td><code>subType: NETWORK</code> with <code>value: 10.10.10.0</code> (no mask)</td><td><code>error.messages[0].code == "networkWithoutNetmask"</code></td><td><code>10.10.10.0/24</code>, or <code>subType: HOST</code></td></tr>
+<tr><td>FDM script exits 0 but the rule base still uses the old value</td><td>Change staged, never deployed (or polled the wrong path)</td><td><code>GET /operational/pendingchanges</code> lists your entity</td><td><code>POST /operational/deploy</code>; poll <code>/operational/deploy/{id}</code> to <code>DEPLOYED</code></td></tr>
+<tr><td>FDM GUI users logged out while a script runs; script gets 401 mid-run</td><td>New token per call: more than 5 sessions, so the oldest is expired</td><td>Count <code>/fdm/token</code> POSTs in the script's log</td><td>One login, reuse token, refresh before 1800 s, revoke in <code>finally</code></td></tr>
+</table></div>
+
+<h2 id="speed">Speed notes (offline on the workstation)</h2>
+<ul>
+<li><b>Which SDK do I have?</b> <code>uv pip show meraki</code> (or <code>pip show meraki</code>). A 2.x version needs <code>requests</code>; 4.x pulls in <code>httpx</code>.</li>
+<li><b>Defaults without docs:</b> <code>python -c "import meraki, inspect; print(inspect.signature(meraki.DashboardAPI))"</code> prints <code>maximum_retries</code>, <code>output_log</code>, <code>simulate</code> and <code>base_url</code>.</li>
+<li><b>Every kwarg of an operation:</b> <code>python -m pydoc meraki.api.switch.Switch.updateDeviceSwitchPort</code>. The docstring lists each body field and the doc URL.</li>
+<li><b>How the SDK retries:</b> <code>grep -n "Retry-After" "$(python -c 'import meraki,os;print(os.path.dirname(meraki.__file__))')"/rest_session.py</code>. On 4.x the file is <code>session/base.py</code>.</li>
+<li><b>FDM API Explorer on the box:</b> on 6.5 and later it's under the FDM more-options menu; on 6.4 and earlier, browse to <code>https://&lt;ftd&gt;/#/api-explorer</code>. Its Model tab documents each field, and the Error Catalog lists every <code>code</code>.</li>
+<li><b>FDM first contact:</b> <code>curl -k https://&lt;ftd&gt;/api/versions</code> needs no token. Pipe JSON through <code>jq</code> or <code>python -m json.tool</code>. Bruno 2.13 is also on the equipment list if you prefer a GUI client.</li>
+</ul>
+
+<h2 id="drill">Micro-drill (~12 min)</h2>
+<div class="card">
+<p><b>Requirement.</b> Write <code>fdm_ensure.py --name N --value V</code> that makes one FDM network object match: create it if missing, PUT it if it differs, leave it alone if it is identical. Deploy only when something is pending, poll the job to completion, and revoke the token on exit. If changes were already pending before your edit, refuse with exit 3 unless <code>--deploy-pending</code> is given. Exit codes: 0 ok, 1 API/auth error, 2 deploy failed or timed out, 3 refused.</p>
+<p><b>Reference fields and paths</b> (under <code>/api/fdm/latest</code>):</p>
+<ul>
+<li><code>POST /fdm/token</code>: <code>grant_type</code> password / refresh_token / revoke_token. The response gives <code>access_token</code>, <code>expires_in</code> and <code>refresh_token</code>.</li>
+<li><code>GET /object/networks?filter=name:N&amp;limit=1000</code> returns <code>items[]</code>, each with <code>id</code>, <code>version</code>, <code>name</code>, <code>subType</code> (HOST|NETWORK), <code>value</code>, <code>description</code> and <code>type</code> (<code>networkobject</code>).</li>
+<li><code>POST /object/networks</code> creates; <code>PUT /object/networks/{id}</code> sends the whole object plus <code>version</code>.</li>
+<li><code>GET /operational/pendingchanges</code> returns <code>items[]</code>.</li>
+<li><code>POST /operational/deploy</code> returns <code>id</code>, <code>state</code> and <code>endTime</code>; poll <code>GET /operational/deploy/{id}</code>.</li>
+</ul>
+<p><b>Target.</b> No FDM exists in the lab or on the equipment list, so run <code>fdm_mock.py</code> (below) on the Candidate Workstation: <code>python3 fdm_mock.py 8443 &amp;</code>, then point the script at <code>--host http://127.0.0.1:8443</code> with login admin / Admin123. A reservable DevNet FTD sandbox would also work if you can get one. <span class="tag">⚠ sandbox availability not checked</span></p>
+<p><b>Verify.</b></p>
+<ol>
+<li>First run prints "created" and "deployed" and exits 0.</li>
+<li>Rerun prints "unchanged" and "nothing pending" and exits 0.</li>
+<li>Change <code>--value</code>: "updated", "deployed".</li>
+<li>Stage a foreign object with curl, then run: exit 3. Run again with <code>--deploy-pending</code>: exit 0.</li>
+<li>Restart the mock with <code>FDM_DEPLOY_FAIL=1</code>: exit 2.</li>
+<li>Wrong <code>FDM_PASSWORD</code>: exit 1.</li>
+<li><code>curl …/object/networks?filter=name:N</code> with a Bearer token shows the final value.</li>
+</ol>
+</div>
+<details><summary>fdm_mock.py (tool for the drill; ~170 lines, stdlib only)</summary>
+<p class="small">The mock follows the guide's paths, bodies and the 422 example. Lines marked MOCK-ONLY in the file are invented: other error texts, the <code>DEPLOYING</code>/<code>DEPLOY_FAILED</code> states, and the status for bad credentials. It serves plain HTTP; a real FTD is HTTPS with a self-signed certificate.</p>
+<pre><code>#!/usr/bin/env python3
+"""fdm_mock.py - tiny stand-in for the FDM (FTD) REST API, for offline drills.
+NOT the real API: shapes follow the Cisco Secure Firewall Threat Defense REST API
+Guide examples; anything marked MOCK-ONLY is invented for the drill.
+Run:  python3 fdm_mock.py 8443      (plain HTTP on 127.0.0.1)
+Env:  FDM_TTL=1800  FDM_DEPLOY_FAIL=1  (make the deploy job fail)
+Login: admin / Admin123
+"""
+import json, os, sys, time, uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse, parse_qs
+
+TTL = int(os.environ.get("FDM_TTL", "1800"))
+PREFIXES = ("/api/fdm/latest", "/api/fdm/v6")
+SESSIONS = []                       # [access, refresh, expiry]; max 5, oldest dropped
+OBJS, PENDING, JOBS = {}, {}, {}
+
+def new_obj(name, value, sub="HOST", system=False):
+    oid = str(uuid.uuid1())
+    OBJS[oid] = {"version": str(uuid.uuid1()), "name": name, "description": None,
+                 "subType": sub, "value": value, "isSystemDefined": system,
+                 "id": oid, "type": "networkobject"}
+for i in range(1, 25):              # system objects: target is not in the first 10
+    new_obj(f"AIM_SERVERS-205.188.1.{i}", f"205.188.1.{i}", system=True)
+
+def err(desc, loc="", code="mockError"):   # error body shape from the guide's 422 example
+    return 422, {"error": {"severity": "ERROR", "key": "Validation",
+                           "messages": [{"description": desc, "code": code, "location": loc}]}}
+NETMASK = err("The type Network requires a netmask. To specify a single host, either use the type Host, "
+              "or use {0}/255.255.255.255.", "value", "networkWithoutNetmask")   # verbatim from the guide
+
+class H(BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def send(self, code, body=None):
+        data = b"" if body is None else json.dumps(body).encode()
+        self.send_response(code); self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data))); self.end_headers(); self.wfile.write(data)
+    def body(self):
+        n = int(self.headers.get("Content-Length", 0))
+        return json.loads(self.rfile.read(n) or b"{}")
+    def route(self):
+        u = urlparse(self.path)
+        for p in PREFIXES:
+            if u.path.startswith(p + "/"):
+                return u.path[len(p):], parse_qs(u.query)
+        return None, None
+    def authed(self):
+        tok = self.headers.get("Authorization", "").removeprefix("Bearer ")
+        now = time.time()
+        if any(s[0] == tok and s[2] &gt; now for s in SESSIONS): return True
+        self.send(401, {"error": {"severity": "ERROR", "key": "General",          # MOCK-ONLY body
+                                  "messages": [{"description": "Access token invalid or expired"}]}})
+        return False
+
+    def do_GET(self):
+        if urlparse(self.path).path == "/api/versions":           # no auth, no version element
+            return self.send(200, {"supportedVersions": ["v6", "latest"]})
+        path, q = self.route()
+        if path is None: return self.send(404, {"message": "not found"})
+        if not self.authed(): return
+        if path == "/object/networks":
+            items = sorted(OBJS.values(), key=lambda o: o["name"])
+            f = q.get("filter", [""])[0]
+            if f.startswith("name:"): items = [o for o in items if o["name"] == f[5:]]
+            off = int(q.get("offset", ["0"])[0]); lim = min(int(q.get("limit", ["10"])[0]), 1000)
+            page = items[off:off + lim]
+            nxt = [f"http://{self.headers['Host']}/api/fdm/latest/object/networks?limit={lim}&amp;offset={off+lim}"] \
+                if off + lim &lt; len(items) else []
+            return self.send(200, {"items": page, "paging": {"prev": [], "next": nxt, "limit": lim,
+                                                              "offset": off, "count": len(items), "pages": 0}})
+        if path.startswith("/object/networks/"):
+            o = OBJS.get(path.rsplit("/", 1)[1])
+            return self.send(200, o) if o else self.send(404, {"message": "not found"})
+        if path == "/operational/pendingchanges":
+            items = list(PENDING.values())
+            return self.send(200, {"items": items, "paging": {"prev": [], "next": [], "limit": 10,
+                                                              "offset": 0, "count": len(items), "pages": 0}})
+        if path.startswith("/operational/deploy/"):
+            j = JOBS.get(path.rsplit("/", 1)[1])
+            if not j: return self.send(404, {"message": "not found"})
+            j["_polls"] += 1                                    # MOCK-ONLY progression
+            if j["_polls"] == 1: j.update(state="DEPLOYING", startTime=int(time.time() * 1000))
+            elif j["_polls"] &gt;= 2 and j["endTime"] == -1:
+                fail = os.environ.get("FDM_DEPLOY_FAIL") == "1"
+                j.update(endTime=int(time.time() * 1000),
+                         state="DEPLOY_FAILED" if fail else "DEPLOYED",        # failure state name MOCK-ONLY
+                         statusMessage="Deployment failed" if fail else "Deployed Successfully")
+                if not fail: PENDING.clear()
+            return self.send(200, {k: v for k, v in j.items() if not k.startswith("_")})
+        self.send(404, {"message": "not found"})
+
+    def do_POST(self):
+        path, _ = self.route()
+        if path is None: return self.send(404, {"message": "not found"})
+        if path == "/fdm/token":
+            b = self.body(); g = b.get("grant_type")
+            if g == "password":
+                if (b.get("username"), b.get("password")) != ("admin", "Admin123"):
+                    return self.send(400, {"message": "Invalid credentials"})       # MOCK-ONLY
+                return self.issue()
+            if g == "refresh_token":
+                for s in SESSIONS:
+                    if s[1] == b.get("refresh_token"):
+                        SESSIONS.remove(s); return self.issue()                  # new pair, old one gone
+                return self.send(400, {"message": "Invalid refresh token"})       # MOCK-ONLY
+            if g == "revoke_token":
+                SESSIONS[:] = [s for s in SESSIONS if s[0] != b.get("token_to_revoke")]
+                return self.send(200, {"message": "OK", "status_code": 200})
+            return self.send(400, {"message": "unsupported grant_type"})        # MOCK-ONLY
+        if not self.authed(): return
+        if path == "/object/networks":
+            b = self.body()
+            if b.get("type") != "networkobject" or not b.get("name") or not b.get("value"):
+                return self.send(*err("Missing required attribute"))                            # MOCK-ONLY
+            if b.get("subType") == "NETWORK" and "/" not in b["value"]:
+                return self.send(*NETMASK)
+            if any(o["name"] == b["name"] for o in OBJS.values()):
+                return self.send(*err("Duplicate name", "name"))                                # MOCK-ONLY
+            new_obj(b["name"], b["value"], b.get("subType", "HOST"))
+            o = next(o for o in OBJS.values() if o["name"] == b["name"]); o["description"] = b.get("description")
+            PENDING[o["id"]] = {"entityId": o["id"], "entityType": "networkobject", "entityName": o["name"],
+                                "type": "entitycreate"}
+            return self.send(200, o)
+        if path == "/operational/deploy":
+            jid = str(uuid.uuid1())
+            JOBS[jid] = {"id": jid, "statusMessage": None, "statusMessages": None, "modifiedObjects": {},
+                         "cliErrorMessage": None, "queuedTime": int(time.time() * 1000), "startTime": -1,
+                         "endTime": -1, "state": "QUEUED", "name": "User (admin) Triggered Deployment",
+                         "_polls": 0}
+            return self.send(200, {k: v for k, v in JOBS[jid].items() if not k.startswith("_")})
+        self.send(404, {"message": "not found"})                        # e.g. /operational/deployment
+
+    def do_PUT(self):
+        path, _ = self.route()
+        if path is None or not path.startswith("/object/networks/"): return self.send(404, {"message": "not found"})
+        if not self.authed(): return
+        oid = path.rsplit("/", 1)[1]; o = OBJS.get(oid); b = self.body()
+        if not o: return self.send(404, {"message": "not found"})
+        if b.get("version") != o["version"] or b.get("id", oid) != oid:
+            return self.send(*err("Version mismatch or missing", "version"))                 # MOCK-ONLY
+        for k in ("name", "subType", "value", "type"):
+            if k not in b: return self.send(*err(f"Missing {k}", k))                         # MOCK-ONLY
+        if b.get("subType") == "NETWORK" and "/" not in b["value"]:
+            return self.send(*NETMASK)
+        fields = ("name", "description", "subType", "value")
+        if all(b.get(k) == o.get(k) for k in fields): return self.send(204)  # guide: unchanged -&gt; 204
+        o.update({k: b.get(k) for k in fields}); o["version"] = str(uuid.uuid1())
+        PENDING[oid] = {"entityId": oid, "entityType": "networkobject", "entityName": o["name"], "type": "entityupdate"}
+        self.send(200, o)
+
+    def do_DELETE(self):
+        path, _ = self.route()
+        if path is None or not path.startswith("/object/networks/"): return self.send(404, {"message": "not found"})
+        if not self.authed(): return
+        o = OBJS.get(path.rsplit("/", 1)[1])
+        if not o: return self.send(404, {"message": "not found"})
+        if o["isSystemDefined"]: return self.send(*err("System-defined object", "id"))      # MOCK-ONLY
+        del OBJS[o["id"]]; self.send(204)
+
+    def issue(self):
+        acc, ref = "acc-" + uuid.uuid4().hex, "ref-" + uuid.uuid4().hex
+        SESSIONS.append([acc, ref, time.time() + TTL])
+        while len(SESSIONS) &gt; 5: SESSIONS.pop(0)          # guide: max 5 sessions, oldest expired
+        self.send(200, {"access_token": acc, "expires_in": TTL, "token_type": "Bearer",
+                        "refresh_token": ref, "refresh_expires_in": TTL + 600})
+
+if __name__ == "__main__":
+    port = int(sys.argv[1]) if len(sys.argv) &gt; 1 else 8443
+    print(f"fdm_mock on http://127.0.0.1:{port}  (admin/Admin123)")
+    ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()</code></pre>
+</details>
+<details><summary>Hint</summary>
+<ul>
+<li>Use one <code>requests.Session</code> and log in once. Store <code>time.monotonic() + expires_in - 60</code> and refresh with <code>grant_type: refresh_token</code> when that deadline passes. On a 401, log in again once, since you may have been evicted by the 5-session cap.</li>
+<li>Search by <code>filter=name:N</code>, then still compare names exactly in Python.</li>
+<li>For the PUT body, build the full desired object and add <code>id</code> and the <i>current</i> <code>version</code>. Treat 204 as "unchanged".</li>
+<li>The finish line is <code>endTime != -1</code>. Success means <code>state == "DEPLOYED"</code>; anything else is exit 2.</li>
+<li>Revoke in <code>finally</code>, using the password-granted token as both <code>access_token</code> and <code>token_to_revoke</code>.</li>
+</ul>
+</details>
+<details><summary>Solution (tested against fdm_mock.py, Python 3.13.18, requests 2.34.2)</summary>
+<pre><code>#!/usr/bin/env python3
+"""fdm_ensure.py - make one FDM network object match the request, deploy only if needed.
+exit 0 = in sync / deployed, 1 = API or auth error, 2 = deploy failed or timed out,
+     3 = refused: someone else's changes were already pending"""
+import argparse, os, sys, time
+import requests
+
+
+class FDM:
+    def __init__(self, host, user, password, verify):
+        self.base = host.rstrip("/") + "/api/fdm/latest"
+        self.user, self.password = user, password
+        self.s = requests.Session()
+        self.s.verify = verify                      # FDM ships a self-signed cert
+        self.s.headers.update({"Accept": "application/json", "Content-Type": "application/json"})
+        self.tok, self.renew_at = None, 0.0
+
+    def _grant(self, body):
+        r = self.s.post(f"{self.base}/fdm/token", json=body, timeout=15)
+        r.raise_for_status()
+        self.tok = r.json()
+        self.renew_at = time.monotonic() + self.tok["expires_in"] - 60    # renew 60 s early
+        self.s.headers["Authorization"] = f"Bearer {self.tok['access_token']}"
+
+    def login(self):
+        self._grant({"grant_type": "password", "username": self.user, "password": self.password})
+
+    def call(self, method, path, **kw):
+        if self.tok and time.monotonic() &gt;= self.renew_at:            # refresh = new token pair
+            self._grant({"grant_type": "refresh_token", "refresh_token": self.tok["refresh_token"]})
+        r = self.s.request(method, f"{self.base}{path}", timeout=30, **kw)
+        if r.status_code == 401:                    # session evicted (5-session cap) -&gt; one re-login
+            self.login()
+            r = self.s.request(method, f"{self.base}{path}", timeout=30, **kw)
+        if r.status_code &gt;= 400:
+            msgs = r.json().get("error", {}).get("messages", []) if r.content else []
+            detail = "; ".join(f"{m.get('code')}: {m.get('description')}" for m in msgs) or r.text[:200]
+            raise RuntimeError(f"{method} {path} -&gt; {r.status_code} {detail}")
+        return r
+
+    def logout(self):
+        if self.tok:
+            self.s.post(f"{self.base}/fdm/token", timeout=15, json={
+                "grant_type": "revoke_token", "access_token": self.tok["access_token"],
+                "token_to_revoke": self.tok["access_token"]})
+
+
+def find(fdm, name):
+    r = fdm.call("GET", "/object/networks", params={"filter": f"name:{name}", "limit": 1000})
+    return next((o for o in r.json()["items"] if o["name"] == name), None)
+
+
+def ensure(fdm, name, value, desc):
+    want = {"name": name, "description": desc, "subType": "NETWORK" if "/" in value else "HOST",
+            "value": value, "type": "networkobject"}
+    cur = find(fdm, name)
+    if cur is None:
+        fdm.call("POST", "/object/networks", json=want)
+        return "created"
+    if all(cur.get(k) == v for k, v in want.items()):
+        return "unchanged"
+    body = {**want, "id": cur["id"], "version": cur["version"]}    # PUT = whole object + current version
+    r = fdm.call("PUT", f"/object/networks/{cur['id']}", json=body)
+    return "updated" if r.status_code == 200 else "unchanged"     # 204 = nothing changed
+
+
+def pending(fdm):
+    return fdm.call("GET", "/operational/pendingchanges").json()["items"]
+
+
+def deploy(fdm, deadline_s):
+    if not pending(fdm):
+        return "nothing pending"
+    job = fdm.call("POST", "/operational/deploy").json()
+    stop = time.monotonic() + deadline_s
+    while job["endTime"] == -1:                     # -1 until the job finishes (guide examples)
+        if time.monotonic() &gt; stop:
+            raise TimeoutError(f"deploy {job['id']} still {job['state']}")
+        time.sleep(float(os.environ.get("POLL_S", "3")))
+        job = fdm.call("GET", f"/operational/deploy/{job['id']}").json()
+    if job["state"] != "DEPLOYED":
+        raise TimeoutError(f"deploy {job['id']} ended {job['state']}: {job.get('statusMessage')}")
+    return "deployed"
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--host", default=os.environ.get("FDM_HOST", "http://127.0.0.1:8443"))
+    p.add_argument("--name", required=True)
+    p.add_argument("--value", required=True)
+    p.add_argument("--desc", default="managed by fdm_ensure.py")
+    p.add_argument("--insecure", action="store_true", help="skip TLS verification (lab only)")
+    p.add_argument("--deadline", type=int, default=600)
+    p.add_argument("--deploy-pending", action="store_true",
+                   help="deploy changes that were already pending before ours")
+    a = p.parse_args()
+    fdm = FDM(a.host, os.environ.get("FDM_USER", "admin"), os.environ["FDM_PASSWORD"],
+              verify=not a.insecure)
+    try:
+        fdm.login()
+        if pending(fdm):                            # staged edits we did not make
+            if not a.deploy_pending:
+                print("changes already pending; rerun with --deploy-pending", file=sys.stderr)
+                return 3
+            print("pre-existing:", deploy(fdm, a.deadline))
+        print(a.name, ensure(fdm, a.name, a.value, a.desc))
+        print("deploy:", deploy(fdm, a.deadline))
+        return 0
+    except TimeoutError as e:
+        print("DEPLOY FAIL:", e, file=sys.stderr); return 2
+    except (requests.RequestException, RuntimeError, KeyError) as e:
+        print("ERROR:", e, file=sys.stderr); return 1
+    finally:
+        try:
+            fdm.logout()
+        except requests.RequestException:
+            pass
+
+
+if __name__ == "__main__":
+    sys.exit(main())</code></pre>
+<p class="small">Offline run, 2026-12-01: create → 0; rerun → unchanged, nothing pending → 0; new value → updated → 0; foreign pending → 3; with <code>--deploy-pending</code> → 0; <code>FDM_DEPLOY_FAIL=1</code> → 2; bad password → 1; unreachable host → 1. Five extra logins evicted the script's session and <code>call()</code> recovered with a single re-login. With a 2 s token TTL, the refresh path ran and the deploy still completed.</p>
+</details>
+
+<h2 id="recall">Recall check</h2>
+<p class="q">1. A report built on <code>dashboard.organizations.getOrganizationNetworks(org_id)</code> shows exactly 1000 networks for an org that has 1400. Why? Give the SDK fix and the raw-requests fix.</p>
+<details><summary>Answer</summary><p>The SDK's <code>total_pages</code> defaults to 1, so you get the first page only, and <code>perPage</code> defaults to 1000 (range 3–100000 for this operation). SDK fix: <code>total_pages="all"</code> (or -1). Raw fix: loop on <code>r.links["next"]["url"]</code> until there is no <code>next</code>. Never build <code>startingAfter</code> yourself; the spec says clients should not set it.</p></details>
+<p class="q">2. A nightly job on meraki 2.0.3 dies during busy hours with <code>TypeError: string indices must be integers</code> on <code>for org in orgs: org["id"]</code>. What happened, and how do you harden it?</p>
+<details><summary>Answer</summary><p>Every attempt hit 429. <code>maximum_retries</code> defaults to 2 and counts total attempts. With the last attempt still 429, 2.0.3's paginated GET returned the error body <code>{"errors": ["API rate limit exceeded for organization"]}</code> instead of raising (tested against a mock; 4.7.0 raises <code>APIError</code>, <code>e.status == 429</code>). Iterating that dict yields strings. To harden: check <code>isinstance(orgs, list)</code> or the <code>errors</code> key, raise <code>maximum_retries</code>, and cut calls (org-wide endpoints, action batches). The 10 req/s budget is shared by every app in the org.</p></details>
+<p class="q">3. You must move 60 access ports on three switches to VLAN 30, all-or-nothing. Design the Meraki calls: mode, limits, what makes it run, and how you know it finished.</p>
+<details><summary>Answer</summary><p>Use one asynchronous action batch: sync allows at most 20 actions and async up to 100. Each action is <code>resource: /devices/{serial}/switch/ports/{portId}</code>, <code>operation: update</code>, <code>body: {"type": "access", "vlan": 30}</code>. Set <code>confirmed: true</code>; unconfirmed batches are previews, auto-deleted after a week, and a confirmed batch can't be deleted. Poll <code>GET /organizations/{orgId}/actionBatches/{id}</code> until <code>status.completed</code> or <code>status.failed</code>, and read <code>status.errors</code>. The batch is atomic, actions run in order, and at most five batches run concurrently. It costs one call instead of 60.</p></details>
+<p class="q">4. A colleague PUTs <code>{"value": "10.10.20.0/24"}</code> to an FDM network object and gets an error. After fixing that, the PUT returns 200 but traffic still matches the old subnet. Explain both.</p>
+<details><summary>Answer</summary><p>An FDM PUT replaces the entire object. GET it first, then send every field you want to keep plus the current <code>version</code> and <code>id</code>. Each modification mints a new <code>version</code>, and an identical body returns 204. Even a good PUT only stages the change; the device uses it after <code>POST /operational/deploy</code> and the job at <code>/operational/deploy/{id}</code> reports <code>DEPLOYED</code>. (The exact error code for a partial body is not in the guide. <span class="tag">⚠</span>)</p></details>
+<p class="q">5. (from 2026-11-25) <code>s.get(base + "/interface/GigabitEthernet=" + quote("0/0/2"))</code> still returns 404. Why, and what is the fix?</p>
+<details><summary>Answer</summary><p>Restated from 11-25: <code>urllib.parse.quote()</code> has <code>safe='/'</code> by default, so the slashes stay literal and split the list key into path segments. Use <code>quote(v, safe="")</code> → <code>0%2F0%2F2</code>, as in the Cisco 17.5 RESTCONF example.</p></details>
+<p class="q">6. (from 2026-11-24) In an NSO package, where do <code>self.log.debug()</code>, <code>print()</code> and a <code>SyntaxError</code> in <code>main.py</code> each end up, and what must change before you see the debug line?</p>
+<details><summary>Answer</summary><p>Restated from 11-24: <code>self.log.debug()</code> goes to <code>logs/ncs-python-vm-&lt;package&gt;.log</code>, but only after the python-vm logging level is raised to <code>level-debug</code> (globally or via vm-levels for that VM); the default is info. <code>print()</code> goes to stdout, which lands in the shared <code>logs/ncs-python-vm.log</code>. A <code>SyntaxError</code> shows in <code>ncs-python-vm.log</code>, and <code>packages reload</code> reports result false for the package.</p></details>
+
+<h2 id="deeper">Go deeper</h2>
+<h3>Cisco</h3>
+<ul>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/ftd-api/guide/ftd-rest-api/auth-ftd-rest-api.html" target="_blank" rel="noopener">Cisco Secure Firewall Threat Defense REST API Guide - Authenticating Your REST API Client Using OAuth [Cisco Secure Firewall Threat Defense] - Cisco</a><span class="b ok">✅</span> guide updated 2026-09-21 (unversioned) · verified 2026-12-01. All four grant types with full request/response bodies, lifetimes, the 5-session rule.</li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/ftd-api/guide/ftd-rest-api/ftd-api-methods.html" target="_blank" rel="noopener">Cisco Secure Firewall Threat Defense REST API Guide - Using the Methods and Resources [Cisco Secure Firewall Threat Defense] - Cisco</a><span class="b ok">✅</span> same guide · verified 2026-12-01. offset/limit/sort/filter syntax, PUT-with-version, 204 on unchanged.</li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/ftd-api/guide/ftd-rest-api/ftd-api-deployment.html" target="_blank" rel="noopener">Cisco Secure Firewall Threat Defense REST API Guide - Deploying Configuration Changes [Cisco Secure Firewall Threat Defense] - Cisco</a><span class="b ok">✅</span> same guide · verified 2026-12-01. Deploy job request and the QUEUED → DEPLOYED response bodies.</li>
+<li><a href="https://developer.cisco.com/meraki/api-v1/action-batches-overview/" target="_blank" rel="noopener">Overview - Meraki Dashboard API v1 - Cisco Meraki Developer Hub</a><span class="b ok">✅</span> (page heading "Action batches") API v1, spec 1.76.0 · verified 2026-12-01. Modes, 20/100/5 limits, confirmation rules, failure status. Mind the v0 leftovers in its samples.</li>
+<li><a href="https://developer.cisco.com/meraki/api-v1/rate-limit/" target="_blank" rel="noopener">Rate Limit - Meraki Dashboard API v1 - Cisco Meraki Developer Hub</a><span class="b ok">✅</span> API v1 · verified 2026-12-01. Per-org and per-IP budgets, the 429 body, best practices to cut calls.</li>
+<li><a href="https://developer.cisco.com/meraki/api-v1/python/" target="_blank" rel="noopener">Meraki Python Library for Dashboard API - Meraki Dashboard API v1 - Cisco Meraki Developer Hub</a><span class="b ok">✅</span> undated (says Python 3.7+; the current README says 3.10+) · verified 2026-12-01. Install, env-var key, <code>client.scope.operation</code> naming, feature list.</li>
+</ul>
+<h3>Standards</h3>
+<ul>
+<li><a href="https://www.rfc-editor.org/info/rfc8288/" target="_blank" rel="noopener">RFC 8288: Web Linking | RFC Editor</a><span class="b ok">✅</span> RFC (obsoletes 5988, which Meraki's page still cites) · verified 2026-12-01. What a <code>Link</code> header and <code>rel=next</code> mean.</li>
+</ul>
+<h3>Third-party</h3>
+<ul>
+<li><a href="https://requests.readthedocs.io/en/latest/user/advanced/#link-headers" target="_blank" rel="noopener">Advanced Usage — Requests 2.34.2 documentation</a><span class="b ok">✅</span> Requests 2.34.2 · verified 2026-12-01. <code>r.links</code> parsing of the <code>Link</code> header (section "Link Headers").</li>
+</ul>
+
+<footer>
+<p><b>Links:</b> 18 ✅ · 0 🔎 · 0 removed (18 distinct pages, 20 hrefs incl. repeats). Fetched but not linked: Meraki Get Organization Networks / Get Organizations / Get Organization Devices / Update Device Switch Port / Update Network Appliance Vlan / Create and Get Organization Action Batch reference pages (used for perPage ranges, sample code and body schemas), the meraki/dashboard-api-python README (raw), FTD guide chapters "General Process" and "For More Information", DevNet "Get an Access Token" and the FTD API reference addDeployment page (labelled API v6.2 / FTD v7.2), the equipment-list PDF, RFC 9110 and RFC 6585.</p>
+<p><b>⚠ Unverified claims:</b> that Meraki and FDM appear in the lab as provided scripts and docs (inferred from their absence on the equipment list); which <code>meraki</code> version (if any) is in the workstation's <code>pyproject.toml</code>, since SDK behaviour was checked only on 2.0.3 and 4.7.0 against a local mock; that a Meraki PUT leaves unsent fields unchanged (the spec only marks every field optional); when the dashboard pushes a change to the device; whether api.meraki.com still issues cross-host redirects; FDM deploy states other than QUEUED and DEPLOYED (the mock invents DEPLOYING and DEPLOY_FAILED), and the rule that <code>endTime</code> stays -1 until the job ends (taken from examples); FDM error codes other than <code>networkWithoutNetmask</code>, including stale-version, partial-body and duplicate-name cases (mock-only texts); the status code for bad credentials (the mock returns 400) and the 401 body; including <code>id</code> in the PUT body (the guide lists <code>id</code> and <code>version</code> as required values); exact-match semantics of <code>filter=name:</code> for names with special characters; whether FDM has rate limits (none in the chapters read); whether <code>/operational/deployment</code> exists on a real device (the mock returns 404); how a form-encoded token request fails; DevNet FTD sandbox availability; the 60 s early-refresh margin (a design choice); recall answers 5–6 (restated from earlier pages).</p>
+<p><b>Tomorrow:</b> Wed 2026-12-02 · unit 39 of 49 · 4.1.a–e Dockerfile build basics: FROM, ports, COPY, RUN, ENTRYPOINT. Friday 2026-12-04 is weekly review 10 (units 37–40).</p>
+</footer>
+</main>
+
+
+</body></html>
