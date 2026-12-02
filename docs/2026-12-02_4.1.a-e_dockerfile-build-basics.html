@@ -1,0 +1,467 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Dockerfile Build Basics</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work, study page in a 49-unit series (unit 39)
+   IDEA a Dockerfile writes two things: filesystem layers at build time and a config record read at run time; PID 1 is where they meet
+   PICTURE 4.0 fit map + tool chain, layer/config stack with cache cascade, PID 1 stop-signal flowchart
+   COLOUR series tokens: near-white ground, blue accent, green ok, amber warn
+   TYPE system UI stack (no external fonts per spec)
+   LAYOUT single 860px column, sticky mini TOC, tables in scroll wrappers */
+:root{--bg:#fbfbfa;--fg:#1c1f23;--mut:#5b636d;--card:#fff;--bd:#d9dde2;--ac:#0b6bcb;--ac2:#0f8a5f;--wn:#b45309;--bad:#b42318;--code:#f1f3f5;--sv1:#dbeafe;--sv2:#dcfce7;--sv3:#fef3c7;--sv4:#fee2e2;--svs:#334155}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171a;--fg:#e6e8ea;--mut:#9aa3ad;--card:#1b1f24;--bd:#333a42;--ac:#6cb2ff;--ac2:#4ade9b;--wn:#fbbf24;--bad:#f87171;--code:#23282e;--sv1:#1e3a5f;--sv2:#14532d;--sv3:#5a4310;--sv4:#5b1d1d;--svs:#aab4c0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171a;--fg:#e6e8ea;--mut:#9aa3ad;--card:#1b1f24;--bd:#333a42;--ac:#6cb2ff;--ac2:#4ade9b;--wn:#fbbf24;--bad:#f87171;--code:#23282e;--sv1:#1e3a5f;--sv2:#14532d;--sv3:#5a4310;--sv4:#5b1d1d;--svs:#aab4c0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--bd);padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));z-index:5;display:flex;gap:12px;overflow-x:auto;white-space:nowrap;font-size:14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+h1,h2,h3{text-wrap:balance}
+nav a{color:var(--ac);text-decoration:none}
+h1{font-size:26px;margin:20px 0 4px}h2{font-size:21px;margin:32px 0 8px;border-bottom:1px solid var(--bd);padding-bottom:4px}h3{font-size:17px;margin:20px 0 6px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin:12px 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mut);font-size:14px}
+.meta b{color:var(--fg)}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+caption{text-align:left;padding-bottom:4px}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:13px;line-height:1.45;margin:10px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+p code,li code,td code{background:var(--code);padding:1px 4px;border-radius:4px}
+.svgw{max-width:580px;margin:12px auto}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--fg);font:13px system-ui,sans-serif}
+svg .sm{font-size:12px}
+svg .s{stroke:var(--svs);stroke-width:1.3}
+svg .d{stroke:var(--svs);stroke-width:1.2;stroke-dasharray:4 3}
+svg .m{fill:var(--mut)}
+svg .w{fill:var(--wn)}
+svg .g{fill:var(--ac2)}
+svg .hl{stroke:var(--ac);stroke-width:2}
+svg .ar{stroke:var(--svs);stroke-width:1.3;fill:none;marker-end:url(#ah)}
+a{color:var(--ac)}
+.b{display:inline-block;font-size:12px;border:1px solid var(--bd);border-radius:10px;padding:0 6px;margin-left:4px;white-space:nowrap}
+.ok{color:var(--ac2)}.wn{color:var(--wn)}
+details{border:1px solid var(--bd);border-radius:8px;padding:6px 10px;margin:8px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:600}
+ul,ol{padding-left:22px}li{margin:3px 0}
+.tag{font-size:12px;color:var(--wn);white-space:nowrap}
+.small{font-size:14px;color:var(--mut)}
+.q{margin:14px 0 4px;font-weight:600}
+footer{margin-top:36px;border-top:1px solid var(--bd);padding-top:12px;font-size:14px;color:var(--mut)}
+@media (max-width:600px){table{font-size:13px}th,td{padding:5px 6px}}
+</style>
+
+<nav><a href="#top">Top</a><a href="#snap">Snapshot</a><a href="#fit">Fit</a><a href="#l1">L1</a><a href="#l2">L2</a><a href="#l3">L3</a><a href="#anat">Anatomy</a><a href="#bf">Break/fix</a><a href="#speed">Speed</a><a href="#drill">Drill</a><a href="#recall">Recall</a><a href="#deeper">Go deeper</a></nav>
+<main id="top">
+<h1>Dockerfile build basics: FROM, EXPOSE, COPY/ADD, RUN, ENTRYPOINT/CMD</h1>
+<div class="card meta">
+<span><b>Date</b> Wed 2026-12-02</span>
+<span><b>Blueprint</b> 4.1 Create a Docker image (including Dockerfile): 4.1.a From a provided image · 4.1.b Expose ports · 4.1.c Add or copy files · 4.1.d Run commands during image build · 4.1.e Manipulate entry point and initial commands</span>
+<span><b>Domain</b> 4.0 Containers (10%)</span>
+<span><b>Tier</b> T3</span>
+<span><b>Read</b> ~18 min (+ drill ~10 min)</span>
+<span><b>Unit</b> 39 of 49</span>
+</div>
+<p class="small">Wording and weight are from the <a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/CCIE_Automation_V1.1_BP.pdf" target="_blank" rel="noopener">CCIE Automation v1.1 – Lab Exam Topics</a><span class="b ok">✅</span> PDF, re-read today. The <a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/ccie-automation-1.1-Software-and-Equipment-list-24.04.pdf" target="_blank" rel="noopener">Equipment and Software List</a><span class="b ok">✅</span> pins Docker 28.4.0 with compose plugin 2.39.4. Every snippet on this page was built and run today on Docker Engine 29.9.3 (BuildKit v0.34.2), not 28.4.0. The 28.4.0 <code>dockerd</code> binary embeds BuildKit v0.24.0 (read from its Go build info). Where 29 behaviour might differ, the page says so.</p>
+
+<h2 id="snap">Mental snapshot</h2>
+<ul>
+<li><b>A Dockerfile writes two things.</b> <code>FROM</code>, <code>COPY</code>, <code>ADD</code> and <code>RUN</code> write filesystem layers. <code>EXPOSE</code>, <code>ENTRYPOINT</code>, <code>CMD</code> and <code>STOPSIGNAL</code> write only the image config, and show as 0 B in <code>docker image history</code>.</li>
+<li><b>FROM inherits config, not just files.</b> <code>python:3.13-slim</code> ships <code>Cmd ["python3"]</code> and no entrypoint. Setting <code>ENTRYPOINT</code> resets that inherited <code>CMD</code> to empty.</li>
+<li><b>EXPOSE publishes nothing.</b> It is a note in the config. <code>-p host:container</code> publishes one port. <code>-P</code> publishes every exposed port on a random high host port.</li>
+<li><b>COPY by default, ADD on purpose.</b> ADD also fetches URLs and Git repositories and unpacks local tar archives. A trailing slash on the destination decides "file named X" versus "directory X/".</li>
+<li><b>RUN executes at build time</b> under <code>/bin/sh -c</code> and commits a layer. Its cache key is the command string. COPY and ADD are keyed on file checksums, so put rarely changing steps first.</li>
+<li><b>ENTRYPOINT is the program, CMD is its default arguments.</b> Write both as JSON arrays with double quotes. <code>docker run img args</code> replaces CMD, and <code>--entrypoint</code> replaces ENTRYPOINT.</li>
+<li><b>Exec form is necessary but not sufficient for clean stops.</b> PID 1 ignores any signal left at its default action. A Python app that installs no SIGTERM handler still waits out the stop timeout: 10.2 s and exit 137 in today's test.</li>
+</ul>
+
+<h2 id="fit">Where this fits</h2>
+<div class="svgw">
+<svg viewBox="0 0 460 350" role="img" aria-label="Left: the 4.0 Containers units. Today's 4.1.a to e is highlighted; 4.1.f to i is next Monday; 4.2 Compose and 4.4 networks are later; 4.3 Kubernetes was covered in October. Right: the build and run chain. A Dockerfile plus build context goes to docker build with BuildKit, which produces an image made of layers plus a config record; docker run with publish flags, arguments and an entrypoint override creates a container whose PID 1 is ENTRYPOINT plus CMD. Bottom: neighbours: Python apps from 2.1 and 2.2 get packaged, CI pipelines from 1.3 and 1.4 build images, NSO 6.5 ships as an image, and Compose and Kubernetes run what 4.1 builds.">
+<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--svs)"/></marker></defs>
+<text x="10" y="18" class="m sm">4.0 Containers (10%)</text>
+<rect x="10" y="28" width="160" height="34" rx="6" fill="var(--sv3)" class="hl"/><text x="20" y="50">4.1.a–e · today</text>
+<rect x="10" y="70" width="160" height="34" rx="6" fill="var(--sv1)" class="s"/><text x="20" y="92">4.1.f–i · Mon 12-07</text>
+<rect x="10" y="112" width="160" height="34" rx="6" fill="var(--sv1)" class="s"/><text x="20" y="134">4.2 Compose</text>
+<rect x="10" y="154" width="160" height="34" rx="6" fill="var(--sv2)" class="s"/><text x="20" y="176">4.3 Kubernetes · Oct</text>
+<rect x="10" y="196" width="160" height="34" rx="6" fill="var(--sv1)" class="s"/><text x="20" y="218">4.4 Docker networks</text>
+<text x="190" y="18" class="m sm">Build → run chain</text>
+<rect x="190" y="28" width="260" height="30" rx="6" fill="var(--sv1)" class="s"/><text x="200" y="48">Dockerfile + build context</text>
+<path d="M320 58V68" class="ar"/>
+<rect x="190" y="70" width="260" height="30" rx="6" fill="var(--sv1)" class="s"/><text x="200" y="90">docker build (BuildKit)</text>
+<path d="M320 100V110" class="ar"/>
+<rect x="190" y="112" width="260" height="30" rx="6" fill="var(--sv2)" class="s"/><text x="200" y="132">image = layers + config record</text>
+<path d="M320 142V152" class="ar"/>
+<rect x="190" y="154" width="260" height="30" rx="6" fill="var(--sv1)" class="s"/><text x="200" y="174">docker run -p · args · --entrypoint</text>
+<path d="M320 184V194" class="ar"/>
+<rect x="190" y="196" width="260" height="34" rx="6" fill="var(--sv3)" class="s"/><text x="200" y="218">container · PID 1 = ENTRYPOINT+CMD</text>
+<text x="10" y="262" class="m sm">Neighbours</text>
+<text x="10" y="284">2.1 / 2.2 Python apps get packaged here</text>
+<text x="10" y="304">1.3 / 1.4 CI jobs build and push images</text>
+<text x="10" y="324">2.9 NSO 6.5 ships as a Cisco base image</text>
+<text x="10" y="344">4.2 / 4.3 Compose and Kubernetes run them</text>
+</svg>
+</div>
+
+<h2 id="l1">L1 · Concept</h2>
+<p>A network analogy fits well. An image is a golden software image plus a boot config. The <b>layers</b> are a read-only filesystem, stacked like a base OS with patches on top. The <b>config record</b> is the part that says what to start and how: entrypoint, default command, exposed ports, environment, stop signal. A <b>container</b> is that image plus one writable layer and one process tree. PID 1 of that tree is built from <code>ENTRYPOINT</code> plus <code>CMD</code>.</p>
+<p>The Dockerfile is the recipe. <code>docker build PATH</code> sends the directory at <code>PATH</code> to the builder as the <b>build context</b>. Every relative <code>COPY</code> or <code>ADD</code> source is resolved from the root of that context. You cannot reach outside it: the reference says a leading <code>../</code> is simply stripped. In today's test, <code>COPY ../outside.txt /opt/</code> quietly copied the context's own <code>outside.txt</code>.</p>
+<p>The builder runs instructions in order and must start from <code>FROM</code>. Only parser directives, comments and global <code>ARG</code>s may come first. A <code>#</code> starts a comment only at the start of a line. Anywhere else it is an argument, so <code>EXPOSE 8000 # api</code> fails with <code>invalid containerPort: #</code>.</p>
+
+<h2 id="l2">L2 · Mechanics</h2>
+<h3>What each instruction writes</h3>
+<div class="tw"><table>
+<caption class="small">Syntax from the <a href="https://docs.docker.com/reference/dockerfile/" target="_blank" rel="noopener">Dockerfile reference</a><span class="b ok">✅</span>; the trap column was tested today on 29.9.3.</caption>
+<tr><th>Instruction</th><th>Acts at</th><th>Writes</th><th>Syntax to know cold</th><th>Trap</th></tr>
+<tr><td><code>FROM</code></td><td>build (stage start)</td><td>base layers + inherited config</td><td><code>FROM img[:tag|@digest] [AS name]</code></td><td>No tag means <code>latest</code>. An <code>ARG</code> declared before FROM is empty inside the stage unless you re-declare it.</td></tr>
+<tr><td><code>COPY</code></td><td>build</td><td>layer</td><td><code>COPY [--from=] [--chown=] [--chmod=] src… dest</code></td><td>A directory source copies its <i>contents</i>. Several sources need a destination ending in <code>/</code>.</td></tr>
+<tr><td><code>ADD</code></td><td>build</td><td>layer</td><td>as COPY, plus URL or Git sources and <code>--checksum</code></td><td>Unpacks a local <code>.tar.gz</code>; COPY would keep the archive.</td></tr>
+<tr><td><code>RUN</code></td><td>build</td><td>layer</td><td><code>RUN cmd</code> (shell) · <code>RUN ["exe","arg"]</code> (exec)</td><td>Exec form does no <code>$VAR</code> expansion. A pipe's exit status is the last command's.</td></tr>
+<tr><td><code>EXPOSE</code></td><td>nothing runs</td><td>config <code>ExposedPorts</code></td><td><code>EXPOSE 8000</code> · <code>EXPOSE 53/udp</code></td><td>Doesn't publish. <code>EXPOSE 8080:80</code> trips the ExposeInvalidFormat check.</td></tr>
+<tr><td><code>ENTRYPOINT</code></td><td>container start</td><td>config <code>Entrypoint</code></td><td><code>ENTRYPOINT ["python","app.py"]</code></td><td>Shell form ignores CMD and run arguments. Setting it clears an inherited CMD.</td></tr>
+<tr><td><code>CMD</code></td><td>container start</td><td>config <code>Cmd</code></td><td><code>CMD ["--port","8000"]</code></td><td>Only the last CMD counts. <code>docker run</code> arguments replace it.</td></tr>
+<tr><td><code>STOPSIGNAL</code></td><td><code>docker stop</code></td><td>config <code>StopSignal</code></td><td><code>STOPSIGNAL SIGINT</code></td><td>Default SIGTERM. Ctrl+C still sends SIGINT directly.</td></tr>
+</table></div>
+
+<h3>Layers, config and the cache</h3>
+<p>The cache rules on <a href="https://docs.docker.com/build/cache/invalidation/" target="_blank" rel="noopener">Build cache invalidation</a><span class="b ok">✅</span> work out like this:</p>
+<ul>
+<li><b>RUN</b> is matched on the instruction text alone. <code>RUN apt-get update</code> stays cached for weeks.</li>
+<li><b>COPY and ADD</b> are matched on a checksum of file metadata, excluding mtime.</li>
+<li>Once one step misses, every later step rebuilds.</li>
+</ul>
+<p>The figure below is the anatomy image from today's test. I edited <code>app.py</code> and built it twice: once with the requirements copied first, once with <code>COPY . .</code> first.</p>
+<div class="svgw">
+<svg viewBox="0 0 460 330" role="img" aria-label="Two image stacks after editing app.py, top row is the last instruction. Left, good order: CMD, ENTRYPOINT and EXPOSE are config-only rows of 0 bytes; COPY app.py is rebuilt; RUN pip install 15.6 MB, COPY requirements.txt and WORKDIR are cached; FROM python:3.13-slim at the bottom. Right, COPY . . first: the config rows; RUN pip install is re-executed; COPY . . is rebuilt; WORKDIR cached; FROM at the bottom. Legend: green cached, amber re-executed, dashed config only.">
+<text x="10" y="16" class="m sm">Good order: deps first</text>
+<text x="240" y="16" class="m sm">COPY . . first</text>
+<g>
+<rect x="10" y="26" width="210" height="26" rx="4" fill="none" class="d"/><text x="18" y="44">CMD ["--port","8000"] · 0 B</text>
+<rect x="10" y="56" width="210" height="26" rx="4" fill="none" class="d"/><text x="18" y="74">ENTRYPOINT [...] · 0 B</text>
+<rect x="10" y="86" width="210" height="26" rx="4" fill="none" class="d"/><text x="18" y="104">EXPOSE 8000 · 0 B</text>
+<rect x="10" y="116" width="210" height="26" rx="4" fill="var(--sv3)" class="s"/><text x="18" y="134">COPY app.py · rebuilt</text>
+<rect x="10" y="146" width="210" height="40" rx="4" fill="var(--sv2)" class="s"/><text x="18" y="164">RUN pip install · 15.6 MB</text><text x="18" y="180" class="sm g">CACHED</text>
+<rect x="10" y="190" width="210" height="26" rx="4" fill="var(--sv2)" class="s"/><text x="18" y="208">COPY requirements.txt</text>
+<rect x="10" y="220" width="210" height="26" rx="4" fill="var(--sv2)" class="s"/><text x="18" y="238">WORKDIR /app</text>
+<rect x="10" y="250" width="210" height="34" rx="4" fill="var(--sv1)" class="s"/><text x="18" y="272">FROM python:3.13-slim</text>
+</g>
+<g>
+<rect x="240" y="26" width="210" height="26" rx="4" fill="none" class="d"/><text x="248" y="44">CMD · 0 B</text>
+<rect x="240" y="56" width="210" height="26" rx="4" fill="none" class="d"/><text x="248" y="74">ENTRYPOINT · 0 B</text>
+<rect x="240" y="86" width="210" height="26" rx="4" fill="none" class="d"/><text x="248" y="104">EXPOSE · 0 B</text>
+<rect x="240" y="116" width="210" height="70" rx="4" fill="var(--sv3)" class="s"/><text x="248" y="140">RUN pip install</text><text x="248" y="160" class="sm w">re-executed (4.4 s here,</text><text x="248" y="176" class="sm w">minutes on a big tree)</text>
+<rect x="240" y="190" width="210" height="26" rx="4" fill="var(--sv3)" class="s"/><text x="248" y="208">COPY . . · rebuilt</text>
+<rect x="240" y="220" width="210" height="26" rx="4" fill="var(--sv2)" class="s"/><text x="248" y="238">WORKDIR /app</text>
+<rect x="240" y="250" width="210" height="34" rx="4" fill="var(--sv1)" class="s"/><text x="248" y="272">FROM python:3.13-slim</text>
+</g>
+<rect x="10" y="300" width="14" height="14" fill="var(--sv2)" class="s"/><text x="30" y="312" class="sm">cached</text>
+<rect x="90" y="300" width="14" height="14" fill="var(--sv3)" class="s"/><text x="110" y="312" class="sm">re-executed</text>
+<rect x="200" y="300" width="14" height="14" fill="none" class="d"/><text x="220" y="312" class="sm">config only, no layer</text>
+</svg>
+</div>
+<p class="small">Layer sizes are from <code>docker image history</code> on 29.9.3, which uses the containerd image store. A tiny <code>COPY</code> showed as 12.3 kB there, so expect different small numbers on 28.4.0. <span class="tag">⚠ unverified — test in lab</span></p>
+
+<h3>COPY vs ADD vs a bind mount</h3>
+<div class="tw"><table>
+<caption class="small">From <a href="https://docs.docker.com/build/building/best-practices/#add-or-copy" target="_blank" rel="noopener">Building best practices: ADD or COPY</a><span class="b ok">✅</span> and the Dockerfile reference.</caption>
+<tr><th></th><th>Sources</th><th>Unpacks local tar</th><th>Stays in image</th><th>Use it when</th></tr>
+<tr><td><code>COPY</code></td><td>build context, a stage (<code>--from=build</code>), an image, a named context</td><td>no</td><td>yes</td><td>The default for your code and config.</td></tr>
+<tr><td><code>ADD</code></td><td>build context, HTTPS URL, Git URL</td><td>yes</td><td>yes</td><td>Fetching a remote artifact (pin it with <code>--checksum</code>), or you want extraction.</td></tr>
+<tr><td><code>RUN --mount=type=bind,…</code></td><td>context or stage, for one RUN only</td><td>n/a</td><td>no</td><td>A file needed only during one step, such as <code>requirements.txt</code> for <code>pip install</code>.</td></tr>
+</table></div>
+
+<h2 id="l3">L3 · Exam detail</h2>
+<h3>4.1.e: the ENTRYPOINT × CMD matrix</h3>
+<p>This is the table from <a href="https://docs.docker.com/reference/dockerfile/#understand-how-cmd-and-entrypoint-interact" target="_blank" rel="noopener">Understand how CMD and ENTRYPOINT interact</a><span class="b ok">✅</span>. I re-created each cell on alpine with <code>echo</code> and the results matched. For example, an exec-form ENTRYPOINT with a shell-form CMD printed <code>EP /bin/sh -c default-arg</code>.</p>
+<div class="tw"><table>
+<tr><th></th><th>No ENTRYPOINT</th><th><code>ENTRYPOINT e p1</code> (shell)</th><th><code>ENTRYPOINT ["e","p1"]</code> (exec)</th></tr>
+<tr><th>No CMD</th><td>error</td><td><code>/bin/sh -c e p1</code></td><td><code>e p1</code></td></tr>
+<tr><th><code>CMD ["c","p1"]</code></th><td><code>c p1</code></td><td><code>/bin/sh -c e p1</code></td><td><code>e p1 c p1</code></td></tr>
+<tr><th><code>CMD c p1</code></th><td><code>/bin/sh -c c p1</code></td><td><code>/bin/sh -c e p1</code></td><td><code>e p1 /bin/sh -c c p1</code></td></tr>
+</table></div>
+<p>Three run-time overrides decide most task shapes:</p>
+<ul>
+<li><b>Arguments after the image replace CMD.</b> With an exec ENTRYPOINT, <code>docker run img x y</code> ran <code>echo EP x y</code>. With a shell ENTRYPOINT, the same arguments disappeared and it printed only <code>EP</code>.</li>
+<li><b><code>--entrypoint</code> replaces ENTRYPOINT</b> (<a href="https://docs.docker.com/reference/cli/docker/container/run/" target="_blank" rel="noopener">docker container run</a><span class="b ok">✅</span>). In today's test it also dropped the image's CMD: <code>--entrypoint /bin/echo</code> printed an empty line. <span class="tag">⚠ observed on 29.9.3, not stated in the fetched docs</span></li>
+<li><b>Inherited CMD is cleared.</b> Per the reference, setting ENTRYPOINT clears a CMD inherited from the base image. <code>FROM python:3.13-slim</code> plus <code>ENTRYPOINT ["python3","-c"]</code> gave <code>Cmd null</code>, and the container failed with <code>Argument expected for the -c option</code>.</li>
+</ul>
+<p>Cisco's own containers use the same split. The <a href="https://nso-docs.cisco.com/guides/nso-6.5/administration/installation-and-deployment/containerized-nso.md" target="_blank" rel="noopener">Containerized NSO</a><span class="b ok">✅</span> page for NSO 6.5 describes these points:</p>
+<ul>
+<li>The production image starts NSO from an ENTRYPOINT script and takes startup arguments through CMD, for example <code>docker run … cisco-nso-prod:6.4 --with-package-reload</code>, or through <code>EXTRA_ARGS</code>.</li>
+<li>A backup restore swaps the program with <code>--entrypoint ncs-backup</code> and passes <code>--restore &lt;file&gt;</code> as arguments.</li>
+<li>The default <code>ncs.conf</code> exposes no ports.</li>
+</ul>
+<p>Doc trap: the same page calls the script <code>/run-nso.sh</code> in most places and <code>/nso-run.sh</code> once.</p>
+
+<h3>Shell form vs exec form, and who is PID 1</h3>
+<div class="tw"><table>
+<tr><th></th><th>Shell form <code>CMD python app.py</code></th><th>Exec form <code>CMD ["python","app.py"]</code></th></tr>
+<tr><td>Stored as</td><td><code>["/bin/sh","-c","python app.py"]</code></td><td><code>["python","app.py"]</code></td></tr>
+<tr><td><code>$VAR</code> expansion</td><td>yes, by the shell</td><td>no: <code>RUN ["echo","$HOME"]</code> printed <code>$HOME</code></td></tr>
+<tr><td>PID 1</td><td><code>/bin/sh</code>; the app was PID 8</td><td>the app</td></tr>
+<tr><td><code>docker stop</code> (test)</td><td>10.1 s, SIGKILL</td><td>0.13 s with a SIGTERM handler; 10.2 s, exit 137 without one</td></tr>
+<tr><td>Build check</td><td>JSONArgsRecommended warning</td><td>clean</td></tr>
+</table></div>
+<p>Two rules cover the stop column. The <a href="https://docs.docker.com/reference/build-checks/json-args-recommended/" target="_blank" rel="noopener">JSONArgsRecommended</a><span class="b ok">✅</span> rule says a shell-form command runs as a child of a shell, and the shell does not pass signals on. The run reference adds that PID 1 ignores any signal left at its default action (<a href="https://docs.docker.com/reference/cli/docker/container/run/#init" target="_blank" rel="noopener">docker container run, --init</a><span class="b ok">✅</span>). Python installs no SIGTERM handler, but it does turn SIGINT into <code>KeyboardInterrupt</code> (<a href="https://docs.python.org/3.13/library/signal.html#general-rules" target="_blank" rel="noopener">signal — General rules</a><span class="b ok">✅</span>). That gives three fixes:</p>
+<ol>
+<li>Handle SIGTERM in the code.</li>
+<li><code>STOPSIGNAL SIGINT</code>: the stop took 0.19 s, exit 0.</li>
+<li><code>docker run --init</code>, which makes <code>docker-init</code> (tini) PID 1 and forwards the signal: 0.17 s, exit 143.</li>
+</ol>
+<div class="svgw">
+<svg viewBox="0 0 460 390" role="img" aria-label="Flowchart for docker stop. First question: is ENTRYPOINT or CMD in shell form? If yes, PID 1 is /bin/sh minus c and the app is a child; sh does not forward SIGTERM, so after the 10 second timeout Docker sends SIGKILL and the exit code is 137. If no, PID 1 is the app. Second question: does the app install a SIGTERM handler? If no, PID 1 ignores default-action signals and the stop also ends in SIGKILL at 10 seconds, exit 137; fixes are STOPSIGNAL SIGINT for Python, exit 0 in 0.19 seconds, or docker run --init, exit 143 in 0.17 seconds. If yes, a clean stop in about 0.13 seconds.">
+<defs><marker id="ah3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--svs)"/></marker></defs>
+<rect x="130" y="8" width="200" height="30" rx="15" fill="var(--sv1)" class="s"/><text x="230" y="28" text-anchor="middle">docker stop → signal PID 1</text>
+<path d="M230 38V52" stroke="var(--svs)" stroke-width="1.3" marker-end="url(#ah3)"/>
+<rect x="110" y="54" width="240" height="34" rx="6" fill="var(--sv3)" class="s"/><text x="230" y="76" text-anchor="middle">ENTRYPOINT/CMD in shell form?</text>
+<path d="M110 71H62V104" stroke="var(--svs)" stroke-width="1.3" fill="none" marker-end="url(#ah3)"/><text x="70" y="66" class="sm">yes</text>
+<path d="M350 71H398V104" stroke="var(--svs)" stroke-width="1.3" fill="none" marker-end="url(#ah3)"/><text x="372" y="66" class="sm">no</text>
+<rect x="8" y="106" width="200" height="50" rx="6" fill="var(--sv4)" class="s"/><text x="18" y="126">PID 1 = /bin/sh -c …</text><text x="18" y="146" class="sm">app is a child; no forwarding</text>
+<rect x="252" y="106" width="200" height="50" rx="6" fill="var(--sv1)" class="s"/><text x="262" y="126">PID 1 = your app</text><text x="262" y="146" class="sm">CMD or run args appended</text>
+<path d="M108 156V250" stroke="var(--svs)" stroke-width="1.3" marker-end="url(#ah3)"/>
+<path d="M352 156V170" stroke="var(--svs)" stroke-width="1.3" marker-end="url(#ah3)"/>
+<rect x="252" y="172" width="200" height="34" rx="6" fill="var(--sv3)" class="s"/><text x="352" y="194" text-anchor="middle">app handles SIGTERM?</text>
+<path d="M352 206V226" stroke="var(--svs)" stroke-width="1.3" marker-end="url(#ah3)"/><text x="360" y="222" class="sm">yes</text>
+<rect x="282" y="228" width="170" height="30" rx="6" fill="var(--sv2)" class="s"/><text x="292" y="248">clean stop · 0.13 s</text>
+<path d="M252 189H230V250" stroke="var(--svs)" stroke-width="1.3" fill="none" marker-end="url(#ah3)"/><text x="236" y="210" class="sm">no</text>
+<rect x="8" y="252" width="270" height="50" rx="6" fill="var(--sv4)" class="s"/><text x="18" y="272">wait timeout (10 s) → SIGKILL</text><text x="18" y="292" class="sm">exit 137 · tested: shell 10.1 s, exec 10.2 s</text>
+<path d="M143 302V318" stroke="var(--svs)" stroke-width="1.3" marker-end="url(#ah3)"/>
+<rect x="8" y="320" width="444" height="62" rx="6" fill="var(--sv2)" class="s"/><text x="18" y="340">Fix: exec form, then one of</text><text x="18" y="358" class="sm">SIGTERM handler · STOPSIGNAL SIGINT (exit 0, 0.19 s)</text><text x="18" y="374" class="sm">docker run --init: tini forwards (exit 143, 0.17 s)</text>
+</svg>
+</div>
+
+<h3>Exec form, ARG, RUN and pinning details</h3>
+<ul>
+<li><b>Double quotes or it isn't JSON.</b> The exec form is parsed as JSON. <code>ENTRYPOINT ['python', 'app.py']</code> silently became <code>["/bin/sh","-c","['python', 'app.py']"]</code>, and the container died with <code>/bin/sh: 1: [python,: not found</code> (exit 127).</li>
+<li><b>ARG before FROM</b> works only in <code>FROM</code> lines. Re-declare it with a bare <code>ARG NAME</code> inside the stage to use it there (<a href="https://docs.docker.com/reference/dockerfile/#understand-how-arg-and-from-interact" target="_blank" rel="noopener">ARG and FROM</a><span class="b ok">✅</span>). Tested: <code>[]</code> before re-declaring, <code>[3.13]</code> after.</li>
+<li><b>Keep update and install in one RUN.</b> <code>RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends …</code> stops a stale cached <code>update</code> layer from serving old indexes.</li>
+<li><b>Pipes report only the last command.</b> <code>RUN false | true</code> built fine. The best-practices page warns that dash may not support <code>set -o pipefail</code>. On <code>python:3.13-slim</code> (Debian 13, dash 0.5.12-12) it worked, and <code>RUN set -o pipefail &amp;&amp; false | true</code> failed the build as intended. <span class="tag">⚠ observed; image-dependent</span></li>
+<li><b>Pinning the base.</b> Tags are mutable, and a digest (<code>FROM alpine:3.21@sha256:…</code>) pins exactly. The task wording "from a provided image" means: use the tag you're given and read its config before you build on it.</li>
+<li><b>Multi-stage.</b> Each <code>FROM</code> starts a fresh stage. <code>COPY --from=build</code> pulls artifacts out of an earlier one. <code>docker build --target build</code> stops at that stage (<a href="https://docs.docker.com/build/building/multi-stage/#stop-at-a-specific-build-stage" target="_blank" rel="noopener">Multi-stage builds</a><span class="b ok">✅</span>), and BuildKit builds only the stages the target depends on.</li>
+<li><b><code># syntax=docker/dockerfile:1</code> pulls a frontend from Docker Hub</b> before each build. On a lab without internet it can fail, so leave it out and use the bundled frontend. <span class="tag">⚠ lab connectivity unknown</span> Several options in today's reference are newer: <code>COPY --parents</code> needs Dockerfile 1.20, <code>ADD --unpack</code> 1.17 and <code>FROM --reset</code> is labs-only. Stick to core syntax on 28.4.0.</li>
+</ul>
+
+<h2 id="anat">Anatomy</h2>
+<h3>A · Packaging a small Flask API (built, run and stopped on 29.9.3)</h3>
+<pre><code># 4.1.a  base from a provided tag; inherits Cmd ["python3"], no Entrypoint
+FROM python:3.13-slim
+# relative destinations below resolve against this directory
+WORKDIR /app
+# 4.1.c  deps first so code edits keep the pip layer cached
+COPY requirements.txt .
+# 4.1.d  runs at build time under /bin/sh -c; one layer (15.6 MB here)
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app.py .
+# 4.1.b  metadata only; publish with -p at run time
+EXPOSE 8000
+# 4.1.e  program in ENTRYPOINT, overridable defaults in CMD (exec form)
+ENTRYPOINT ["python", "app.py"]
+CMD ["--port", "8000"]</code></pre>
+<p class="small"><code>requirements.txt</code> held <code>flask==3.1.*</code> (installed 3.1.3). <code>app.py</code> binds <code>--host</code> (default <code>0.0.0.0</code>) and <code>--port</code>, and serves <code>/health</code>. The test build added the sandbox's proxy CA to a local copy of the base image so that pip could reach PyPI. The Dockerfile itself ran unchanged.</p>
+<pre><code>docker build -t netapi:1.0 .
+docker run -d --name na1 -p 8080:8000 netapi:1.0          # python app.py --port 8000
+curl -s localhost:8080/health                             # {"status":"ok"}
+docker run -d -p 8081:9000 netapi:1.0 --port 9000          # args replace CMD only
+docker image inspect netapi:1.0 --format '{{json .Config.Entrypoint}} {{json .Config.Cmd}} {{json .Config.ExposedPorts}}'
+# ["python","app.py"] ["--port","8000"] {"8000/tcp":{}}
+docker image history netapi:1.0 --format '{{.CreatedBy}} | {{.Size}}'
+# CMD ["--port" "8000"] | 0B   ENTRYPOINT [...] | 0B   EXPOSE [8000/tcp] | 0B ...</code></pre>
+<p>Stopping <code>na1</code> took 10.2 s and returned exit 137: the Flask dev server installs no SIGTERM handler. The drill solution shows the Dockerfile-level fix.</p>
+
+<h3>B · COPY and ADD destination rules (tested)</h3>
+<pre><code># result: a file named /opt/app
+COPY app.py /opt/app
+# result: /opt/dir/app.py (trailing slash = directory)
+COPY app.py /opt/dir/
+# result: contents of src/ land in /opt/src (no /opt/src/src)
+COPY src /opt/src
+# result: archive kept as a file
+COPY bundle.tar.gz /opt/copytar/
+# result: archive unpacked, /opt/addtar/t.txt
+ADD bundle.tar.gz /opt/addtar/</code></pre>
+<p class="small">Comments sit on their own lines on purpose. A trailing <code># …</code> after <code>COPY</code> is read as more source paths: the test failed with <code>"/the": not found</code>.</p>
+
+<h3>C · Multi-stage with a venv (tested, <code>--target build</code> too)</h3>
+<pre><code>FROM python:3.13-slim AS build
+RUN python -m venv /venv
+COPY requirements.txt /tmp/
+RUN /venv/bin/pip install --no-cache-dir -r /tmp/requirements.txt
+
+FROM python:3.13-slim AS runtime
+COPY --from=build /venv /venv
+COPY app.py /app/
+EXPOSE 8000
+ENTRYPOINT ["/venv/bin/python", "/app/app.py"]
+CMD ["--port", "8000"]</code></pre>
+<p class="small">A <code>--target build</code> image kept the base's <code>Cmd ["python3"]</code> and had no entrypoint. The full build answered <code>/health</code>.</p>
+
+<h2 id="bf">Break/fix</h2>
+<div class="tw"><table>
+<tr><th>Symptom</th><th>Cause</th><th>Verify</th><th>Fix</th></tr>
+<tr><td><code>-p 8082:8000</code> is set but <code>curl localhost:8082</code> gives <code>Recv failure: Connection reset by peer</code></td><td>The app listens on the container's loopback (<code>Running on http://127.0.0.1:8000</code>)</td><td><code>docker logs c</code>. A request from inside, <code>docker exec c python -c "import urllib.request;print(urllib.request.urlopen('http://127.0.0.1:8000/health').read())"</code>, succeeds.</td><td>Bind <code>0.0.0.0</code> through the app's flag or default, then rebuild or override in CMD.</td></tr>
+<tr><td>Container exits 127: <code>/bin/sh: 1: [python,: not found</code></td><td>Single quotes in the JSON array, so it was parsed as shell form</td><td><code>docker image inspect img --format '{{json .Config.Entrypoint}}'</code> shows <code>["/bin/sh","-c","['python', 'app.py']"]</code>. <code>docker build --check .</code> flags it.</td><td>Use double quotes: <code>ENTRYPOINT ["python", "app.py"]</code></td></tr>
+<tr><td><code>docker stop</code> takes ~10 s, exit 137, no shutdown log line</td><td>Shell-form entry (sh is PID 1), or an exec-form app with no SIGTERM handler</td><td><code>docker exec c cat /proc/1/cmdline</code>, then <code>docker inspect -f '{{.State.ExitCode}}' c</code></td><td>Use exec form, then a handler, <code>STOPSIGNAL SIGINT</code> (Python) or <code>docker run --init</code></td></tr>
+<tr><td><code>docker run img --port 9000</code> → <code>exec: "--port": executable file not found in $PATH</code></td><td>The image has a full command in CMD and no ENTRYPOINT, so the run arguments replaced all of it</td><td><code>docker image inspect img --format '{{json .Config.Entrypoint}} {{json .Config.Cmd}}'</code> → <code>null ["python","app.py","--port","8000"]</code></td><td>Move the program to <code>ENTRYPOINT</code> and keep only the flags in <code>CMD</code></td></tr>
+<tr><td>Every one-line code edit re-runs <code>pip install</code></td><td><code>COPY . .</code> comes before <code>RUN pip install</code>, so any file change invalidates it</td><td><code>docker build --progress=plain .</code>: the pip step shows no <code>CACHED</code></td><td><code>COPY requirements.txt</code> → <code>RUN pip …</code> → <code>COPY app.py</code></td></tr>
+</table></div>
+<p class="small">One more error string to recognise: <code>failed to compute cache key: … "/requirments.txt": not found</code>. It means the COPY source isn't in the build context. Check for a typo, a wrong <code>PATH</code> argument, or (next unit) a <code>.dockerignore</code> rule.</p>
+
+<h2 id="speed">Speed notes (offline on the workstation)</h2>
+<ul>
+<li><code>docker build --help</code> lists the buildx options. <code>-f</code>, <code>-t</code>, <code>--target</code>, <code>--build-arg</code>, <code>--no-cache</code>, <code>--pull</code> and <code>--progress=plain</code> cover most of what you need (<a href="https://docs.docker.com/reference/cli/docker/buildx/build/" target="_blank" rel="noopener">docker buildx build</a><span class="b ok">✅</span>).</li>
+<li><code>docker build --check .</code> lints without building. It caught JSONArgsRecommended and ExposeInvalidFormat today (<a href="https://docs.docker.com/reference/build-checks/" target="_blank" rel="noopener">Build checks</a><span class="b ok">✅</span>). Whether the workstation's buildx plugin supports <code>--check</code> is unknown. <span class="tag">⚠ unverified — test in lab</span></li>
+<li>Read the provided base image before writing a line: <code>docker image inspect python:3.13-slim --format '{{json .Config}}' | jq</code> shows Cmd, Entrypoint, Env, WorkingDir and User. jq 1.7 is on the equipment list.</li>
+<li><code>docker image history --no-trunc img</code> shows which instruction made which layer, and the 0 B config rows.</li>
+<li><code>docker run --rm -it --entrypoint sh img</code> drops you into the image to check paths after a COPY.</li>
+<li>For a container's IP, use <code>docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' c</code>. On 29.9.3 the old top-level <code>.NetworkSettings.IPAddress</code> no longer exists. <span class="tag">⚠ observed on 29</span></li>
+</ul>
+
+<h2 id="drill">Micro-drill (~10 min)</h2>
+<div class="card">
+<p><b>Requirement.</b> Package the provided <code>rcpoll.py</code> as <code>rcpoll:1.0</code>. It is a stdlib-only HTTP front end that reads <code>hostname</code> from a RESTCONF device.</p>
+<ol>
+<li>Base it on the provided image <code>python:3.13-slim</code>.</li>
+<li>Copy the script to <code>/opt/rcpoll/</code>.</li>
+<li>Fail the build if the script has a syntax error.</li>
+<li>Document TCP 9100.</li>
+<li><code>docker run rcpoll:1.0</code> must start <code>--port 9100 --base-url https://10.0.0.251/restconf</code>. <code>docker run rcpoll:1.0 --port 9200 --base-url …</code> must replace only those defaults.</li>
+<li><code>docker stop</code> must finish in under 2 s with exit 0. Do not edit the script.</li>
+</ol>
+<p><b>Reference fields.</b> <code>.Config.Entrypoint</code>, <code>.Config.Cmd</code>, <code>.Config.ExposedPorts</code>, <code>.Config.StopSignal</code>, <code>.State.ExitCode</code>. Script flags: <code>--port</code>, <code>--base-url</code>, <code>--user</code>, <code>--password</code>. It catches <code>KeyboardInterrupt</code> and prints <code>rcpoll stopping</code>.</p>
+<p><b>Target.</b> The Docker host (Linux VM on HORNLAB01). The upstream device is the Cat8000V <code>router1</code> (10.0.0.251, RESTCONF enabled in its day-0 config). Credentials on the command line are lab-only; environment variables and secrets come in 4.1.g and 5.4.</p>
+<p><b>Verify.</b></p>
+<ol>
+<li><code>docker build --check .</code> reports no warnings.</li>
+<li><code>docker image inspect</code> shows the four fields above.</li>
+<li><code>docker run -d -p 9100:9100 --name rc1 rcpoll:1.0</code>, then <code>curl localhost:9100/health</code> returns <code>{"status": "ok"}</code>.</li>
+<li><code>curl localhost:9100/hostname</code> returns router1's hostname JSON.</li>
+<li><code>time docker stop rc1</code> finishes in under 2 s, and <code>docker inspect -f '{{.State.ExitCode}}' rc1</code> prints 0.</li>
+</ol>
+</div>
+<details><summary>Provided file: rcpoll.py</summary>
+<pre><code>"""rcpoll: tiny HTTP front end that reads the hostname from a RESTCONF device."""
+import argparse, base64, json, ssl, urllib.request
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--port", type=int, default=9100)
+    p.add_argument("--base-url", default="https://10.0.0.251/restconf")
+    p.add_argument("--user", default="admin")
+    p.add_argument("--password", default="admin")
+    a = p.parse_args()
+    auth = base64.b64encode(f"{a.user}:{a.password}".encode()).decode()
+    ctx = ssl._create_unverified_context()          # lab only
+
+    class H(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path == "/health":
+                body, code = {"status": "ok"}, 200
+            elif self.path == "/hostname":
+                req = urllib.request.Request(
+                    a.base_url + "/data/Cisco-IOS-XE-native:native/hostname",
+                    headers={"Accept": "application/yang-data+json",
+                             "Authorization": "Basic " + auth})
+                try:
+                    with urllib.request.urlopen(req, timeout=5, context=ctx) as r:
+                        body, code = json.load(r), 200
+                except Exception as e:
+                    body, code = {"error": str(e)}, 502
+            else:
+                body, code = {"error": "not found"}, 404
+            data = json.dumps(body).encode()
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(data)
+
+    srv = HTTPServer(("0.0.0.0", a.port), H)
+    print(f"rcpoll listening on :{a.port}, device {a.base_url}", flush=True)
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        print("rcpoll stopping", flush=True)
+
+if __name__ == "__main__":
+    main()</code></pre>
+</details>
+<details><summary>Hint</summary>
+<p>You need five instructions after <code>FROM</code>. The syntax check is a <code>RUN</code> of <code>python -m py_compile</code>. Split the program (ENTRYPOINT) from its defaults (CMD), both in exec form. The script handles <code>KeyboardInterrupt</code> but not SIGTERM, and one Dockerfile instruction changes which signal <code>docker stop</code> sends.</p>
+</details>
+<details><summary>Solution (tested on 29.9.3)</summary>
+<pre><code>FROM python:3.13-slim
+COPY rcpoll.py /opt/rcpoll/
+RUN python -m py_compile /opt/rcpoll/rcpoll.py
+EXPOSE 9100
+STOPSIGNAL SIGINT
+ENTRYPOINT ["python", "/opt/rcpoll/rcpoll.py"]
+CMD ["--port", "9100", "--base-url", "https://10.0.0.251/restconf"]</code></pre>
+<p class="small">Test results:</p>
+<ul class="small">
+<li><code>--check</code> was clean.</li>
+<li>Inspect showed <code>Ep=["python","/opt/rcpoll/rcpoll.py"]</code>, <code>Cmd=["--port","9100","--base-url","https://10.0.0.251/restconf"]</code>, <code>{"9100/tcp":{}}</code> and <code>SIGINT</code>.</li>
+<li>Against a local mock RESTCONF server, <code>--port 9200 --base-url http://&lt;mock&gt;/restconf</code> returned <code>{"Cisco-IOS-XE-native:hostname": "router1"}</code>.</li>
+<li><code>docker stop</code> took 0.15–0.21 s with exit 0 and logged <code>rcpoll stopping</code>.</li>
+<li>A deliberate syntax error failed the build at the RUN step with <code>SyntaxError: invalid syntax</code>.</li>
+</ul>
+<p class="small">Not tested here: the real router1 reply (the mock stood in for it). <code>docker run --init</code> would also meet the stop requirement, but it lives on the run command, not in the image.</p>
+</details>
+
+<h2 id="recall">Recall check</h2>
+<p class="q">1. An image has <code>EXPOSE 8000</code> and the app listens on 0.0.0.0:8000. After <code>docker run -d img</code>, <code>curl localhost:8000</code> fails. Why, and what are two ways to publish?</p>
+<details><summary>Answer</summary><p>EXPOSE is config metadata and publishes nothing; <code>docker port c</code> is empty. Use <code>-p 8000:8000</code> (optionally bound to an IP, such as <code>127.0.0.1:8000:8000</code>) or <code>-P</code>, which maps every exposed port to a random ephemeral host port.</p></details>
+<p class="q">2. The image has <code>ENTRYPOINT ["python","app.py"]</code> and <code>CMD ["--port","8000"]</code>. What runs for (a) <code>docker run img</code>, (b) <code>docker run img --port 9000</code>, (c) <code>docker run --entrypoint sh img</code>?</p>
+<details><summary>Answer</summary><p>(a) <code>python app.py --port 8000</code>. (b) <code>python app.py --port 9000</code>, because run arguments replace CMD only. (c) <code>sh</code> with no arguments: <code>--entrypoint</code> replaced the program, and in today's test the image CMD was dropped too <span class="tag">⚠ observed on 29.9.3</span>.</p></details>
+<p class="q">3. The exec-form Flask container takes 10 s to stop and exits 137. Why, and what are three fixes?</p>
+<details><summary>Answer</summary><p>PID 1 ignores signals left at their default action, and Python installs no SIGTERM handler, so Docker waits out the timeout and sends SIGKILL (128+9). Fixes: handle SIGTERM in code; <code>STOPSIGNAL SIGINT</code>, which Python turns into <code>KeyboardInterrupt</code> (exit 0); or <code>docker run --init</code>, where tini forwards the signal (exit 143). With shell form, sh is PID 1 and the app never sees the signal at all.</p></details>
+<p class="q">4. What is created by (a) <code>COPY app.py /opt/app</code>, (b) <code>COPY app.py /opt/app/</code>, (c) <code>ADD bundle.tar.gz /opt/x/</code>, (d) <code>COPY bundle.tar.gz /opt/x/</code>?</p>
+<details><summary>Answer</summary><p>(a) A file named <code>/opt/app</code>. (b) <code>/opt/app/app.py</code>. (c) The archive's contents unpacked into <code>/opt/x/</code>. (d) The file <code>/opt/x/bundle.tar.gz</code>, unpacked by nothing. Trailing slashes on the destination are significant.</p></details>
+<p class="q">5. (from 2026-11-23) A liveness probe fails versus a readiness probe fails: what does Kubernetes do in each case?</p>
+<details><summary>Answer</summary><p>Liveness: the kubelet kills and restarts the container, with exponential backoff that can end in CrashLoopBackOff. Readiness: the Pod keeps running, but its IP is removed from the EndpointSlices of matching Services, so it gets no traffic. (Restated from the 11-23 page.)</p></details>
+<p class="q">6. (from 2026-11-26) You change <code>count</code> to <code>for_each</code> on a resource holding two live tenants. What does the plan propose with no extra blocks, and what fixes it?</p>
+<details><summary>Answer</summary><p>Without extra blocks, the plan destroys the indexed instances ([0], [1]) and creates keyed ones. The fix is one <code>moved { from = r[0]  to = r["key"] }</code> block per index; the plan then shows "has moved to" and 0 to destroy. (Restated from the 11-26 page, Terraform 1.13.3 offline test.)</p></details>
+
+<h2 id="deeper">Go deeper</h2>
+<h3>Cisco</h3>
+<ul>
+<li><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/CCIE_Automation_V1.1_BP.pdf" target="_blank" rel="noopener">CCIE Automation v1.1 – Lab Exam Topics</a><span class="b ok">✅</span> · v1.1 · verified 2026-12-02. Exact 4.1.a–i wording and the 10% weight for 4.0.</li>
+<li><a href="https://nso-docs.cisco.com/guides/nso-6.5/administration/installation-and-deployment/containerized-nso.md" target="_blank" rel="noopener">Containerized NSO</a><span class="b ok">✅</span> · NSO 6.5 (Markdown page) · verified 2026-12-02. Cisco images used as a FROM base: ENTRYPOINT script, CMD/EXTRA_ARGS arguments, <code>--entrypoint ncs-backup</code> restore, no ports exposed by default.</li>
+<li><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/ccie-automation-1.1-Software-and-Equipment-list-24.04.pdf" target="_blank" rel="noopener">CCIE Automation (v1.1) Equipment and Software List</a><span class="b ok">✅</span> · v1.1 · verified 2026-12-02. Confirms Docker 28.4.0 + compose plugin 2.39.4 and jq 1.7 on the workstation.</li>
+</ul>
+<h3>Standards</h3>
+<p class="small">None needed today; the topic is defined by Docker's own references.</p>
+<h3>Third-party</h3>
+<ul>
+<li><a href="https://docs.docker.com/reference/dockerfile/#understand-how-cmd-and-entrypoint-interact" target="_blank" rel="noopener">Dockerfile reference</a><span class="b ok">✅</span> · current (newer than 28.4) · verified 2026-12-02. The ENTRYPOINT/CMD matrix, shell vs exec form, COPY/ADD source and destination rules.</li>
+<li><a href="https://docs.docker.com/build/building/best-practices/" target="_blank" rel="noopener">Building best practices</a><span class="b ok">✅</span> · current · verified 2026-12-02. Digest pinning, apt-get in one RUN, pipefail, ADD or COPY, ENTRYPOINT with a helper script.</li>
+<li><a href="https://docs.docker.com/build/cache/invalidation/" target="_blank" rel="noopener">Build cache invalidation</a><span class="b ok">✅</span> · current · verified 2026-12-02. What invalidates RUN vs COPY/ADD, <code>--no-cache-filter</code>, why secrets don't bust the cache.</li>
+<li><a href="https://docs.docker.com/reference/cli/docker/container/run/#publish" target="_blank" rel="noopener">docker container run</a><span class="b ok">✅</span> · current · verified 2026-12-02. <code>-p</code>/<code>-P</code>/<code>--expose</code>, <code>--entrypoint</code>, <code>--init</code>, the PID 1 signal note.</li>
+<li><a href="https://docs.docker.com/reference/cli/docker/buildx/build/" target="_blank" rel="noopener">docker buildx build</a><span class="b ok">✅</span> · current (alias <code>docker build</code>) · verified 2026-12-02. Every build flag, including <code>--check</code> and <code>--target</code>.</li>
+</ul>
+
+<footer>
+<p><b>Links:</b> 12 ✅ · 0 🔎 · 0 removed</p>
+<p><b>⚠ Unverified claims:</b></p>
+<ul>
+<li>Every test ran on Docker Engine 29.9.3 / BuildKit v0.34.2, not the exam's 28.4.0 / BuildKit v0.24.0.</li>
+<li><code>--entrypoint</code> dropping the image CMD (observed, not in the fetched docs).</li>
+<li>Small layer sizes under the containerd store.</li>
+<li>dash <code>pipefail</code> support on other base images.</li>
+<li><code>--check</code> availability in the workstation's buildx plugin.</li>
+<li>Lab internet access for <code># syntax=</code> directives.</li>
+<li>Which Dockerfile frontend version 28.4.0 bundles.</li>
+<li>The <code>.NetworkSettings.IPAddress</code> removal (29 only).</li>
+<li>The real router1 RESTCONF reply in the drill (a mock stood in).</li>
+<li>Recall answers 5–6, restated from earlier pages.</li>
+</ul>
+<p><b>Tomorrow:</b> Thu 2026-12-03 · unit 40 of 49 · 3.1 Python against APIs: AppDynamics + Webex + NSO. Friday 2026-12-04 is weekly review 10 (units 37–40).</p>
+</footer>
+</main>
+
+
+</body></html>
