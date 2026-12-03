@@ -1,0 +1,673 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>AppD, Webex &amp; NSO</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work, study page in a 49-unit series (unit 40)
+   IDEA one script skeleton, three APIs: AppD observes, Webex notifies, NSO acts; what differs is auth, data shape and what a write means
+   PICTURE 3.1 fit map + tool chain, AppD metric-path anatomy, NSO two doors (RESTCONF vs MAAPI)
+   COLOUR series tokens: near-white ground, blue accent, green ok, amber warn
+   TYPE system UI stack (no external fonts per spec)
+   LAYOUT single 860px column, sticky mini TOC, tables in scroll wrappers */
+:root{--bg:#fbfbfa;--fg:#1c1f23;--mut:#5b636d;--card:#fff;--bd:#d9dde2;--ac:#0b6bcb;--ac2:#0f8a5f;--wn:#b45309;--bad:#b42318;--code:#f1f3f5;--sv1:#dbeafe;--sv2:#dcfce7;--sv3:#fef3c7;--sv4:#fee2e2;--svs:#334155}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171a;--fg:#e6e8ea;--mut:#9aa3ad;--card:#1b1f24;--bd:#333a42;--ac:#6cb2ff;--ac2:#4ade9b;--wn:#fbbf24;--bad:#f87171;--code:#23282e;--sv1:#1e3a5f;--sv2:#14532d;--sv3:#5a4310;--sv4:#5b1d1d;--svs:#aab4c0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171a;--fg:#e6e8ea;--mut:#9aa3ad;--card:#1b1f24;--bd:#333a42;--ac:#6cb2ff;--ac2:#4ade9b;--wn:#fbbf24;--bad:#f87171;--code:#23282e;--sv1:#1e3a5f;--sv2:#14532d;--sv3:#5a4310;--sv4:#5b1d1d;--svs:#aab4c0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--bd);padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));z-index:5;display:flex;gap:12px;overflow-x:auto;white-space:nowrap;font-size:14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+h1,h2,h3{text-wrap:balance}
+nav a{color:var(--ac);text-decoration:none}
+h1{font-size:26px;margin:20px 0 4px}h2{font-size:21px;margin:32px 0 8px;border-bottom:1px solid var(--bd);padding-bottom:4px}h3{font-size:17px;margin:20px 0 6px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin:12px 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mut);font-size:14px}
+.meta b{color:var(--fg)}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+caption{text-align:left;padding-bottom:4px}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:13px;line-height:1.45;margin:10px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+p code,li code,td code{background:var(--code);padding:1px 4px;border-radius:4px}
+.svgw{max-width:580px;margin:12px auto}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--fg);font:13px system-ui,sans-serif}
+svg .sm{font-size:12px}
+svg .s{stroke:var(--svs);stroke-width:1.3}
+svg .m{fill:var(--mut)}
+svg .w{fill:var(--wn)}
+svg .hl{stroke:var(--ac);stroke-width:2}
+svg .ar{stroke:var(--svs);stroke-width:1.3;fill:none;marker-end:url(#ah)}
+svg .ar2{stroke:var(--svs);stroke-width:1.3;fill:none;marker-end:url(#ah2)}
+svg .ar3{stroke:var(--svs);stroke-width:1.3;fill:none;marker-end:url(#ah3)}
+svg .aw{stroke:var(--wn);stroke-width:1.5;fill:none;stroke-dasharray:5 3;marker-end:url(#ah3w)}
+svg .ll{stroke:var(--svs);stroke-width:1;stroke-dasharray:4 4}
+a{color:var(--ac)}
+.b{display:inline-block;font-size:12px;border:1px solid var(--bd);border-radius:10px;padding:0 6px;margin-left:4px;white-space:nowrap}
+.ok{color:var(--ac2)}.wn{color:var(--wn)}
+details{border:1px solid var(--bd);border-radius:8px;padding:6px 10px;margin:8px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:600}
+ul,ol{padding-left:22px}li{margin:3px 0}
+.tag{font-size:12px;color:var(--wn);white-space:nowrap}
+.small{font-size:14px;color:var(--mut)}
+.q{margin:14px 0 4px;font-weight:600}
+footer{margin-top:36px;border-top:1px solid var(--bd);padding-top:12px;font-size:14px;color:var(--mut)}
+@media (max-width:600px){table{font-size:13px}th,td{padding:5px 6px}}
+</style>
+<nav><a href="#top">Top</a><a href="#snap">Snapshot</a><a href="#fit">Fit</a><a href="#l1">L1</a><a href="#l2">L2</a><a href="#l3">L3</a><a href="#anat">Anatomy</a><a href="#bf">Break/fix</a><a href="#speed">Speed</a><a href="#drill">Drill</a><a href="#recall">Recall</a><a href="#deeper">Go deeper</a></nav>
+<main id="top">
+<h1>AppD, Webex &amp; NSO in Python</h1>
+<div class="card meta">
+<span><b>Date</b> Thu 2026-12-03</span>
+<span><b>Blueprint</b> 3.1: Create, modify, and troubleshoot scripts by using Python libraries and SDK documentation to automate against APIs (today: AppDynamics, Webex, NSO)</span>
+<span><b>Domain</b> 3.0 Network Programmability and Automation (25%)</span>
+<span><b>Tier</b> T2</span>
+<span><b>Read</b> ~19 min (+ drill ~12 min)</span>
+<span><b>Unit</b> 40 of 49</span>
+</div>
+<p class="small">The 3.1 wording and the 25% weight come from the <a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/CCIE_Automation_V1.1_BP.pdf" target="_blank" rel="noopener">CCIE Automation v1.1 – Lab Exam Topics</a><span class="b ok">✅</span> PDF, re-read today. The <a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/ccie-automation-1.1-Software-and-Equipment-list-24.04.pdf" target="_blank" rel="noopener">CCIE Automation (v1.1) Equipment and Software List</a><span class="b ok">✅</span> puts a local NSO 6.5 install on the workstation, with the IOS CLI NED 6.109.4 and the NX-OS CLI NED 5.27.3. It lists Cisco AppDynamics under "Cloud" and does not mention Webex. This page completes the 3.1 first pass.</p>
+
+<h2 id="snap">Mental snapshot</h2>
+<ul>
+<li><b>One skeleton, three APIs.</b> Session → auth → request → status check → parse → limits. What differs: auth shape, data shape, and what a "write" means.</li>
+<li><b>AppD is a read-mostly time-series API.</b> The base URI is <code>/controller/rest/…</code> and the default output format is XML. Add <code>output=JSON</code> to every call.</li>
+<li><b>AppD auth.</b> Use Basic with <code>user@account:password</code>, or OAuth client credentials. For OAuth, send a <i>form-encoded</i> POST to <code>/controller/api/oauth/access_token</code> with <code>client_id=&lt;client&gt;@&lt;account&gt;</code>. The token lasts 300 s by default and goes out as a Bearer header.</li>
+<li><b>An AppD metric is a tree path plus a time window.</b> <code>metric-path</code> levels are separated by pipes, and <code>*</code> works as a wildcard at any level. <code>time-range-type</code> is mandatory. <code>rollup</code> defaults to true, which returns one aggregated point.</li>
+<li><b>Webex is a set of SaaS collections</b> at <code>https://webexapis.com/v1/</code>: Bearer (bot) token, JSON. Lists page through <code>Link: rel="next"</code> plus <code>max</code> (messages default 50); limits answer 429 + <code>Retry-After</code>. <code>webexpythonsdk</code> handles both, but its lists are lazy generators.</li>
+<li><b>NSO is a transactional northbound with two Python doors.</b> RESTCONF over HTTP works from any host. MAAPI/Maagic (<code>import ncs</code>) works on the NSO host once you source <code>ncsrc</code>. Both doors can dry-run a change before committing it.</li>
+<li><b>NSO actions are YANG actions.</b> <code>sync-from</code> and <code>check-sync</code> are a RESTCONF POST to <code>&lt;data node&gt;/&lt;action&gt;</code>, as in RFC 8040 §3.6. In Maagic you call the node like a function.</li>
+</ul>
+
+<h2 id="fit">Where this fits</h2>
+<div class="svgw">
+<svg viewBox="0 0 460 330" role="img" aria-label="Left: the five 3.1 units of the first pass, the first four done and today's AppDynamics, Webex and NSO unit highlighted. Right: today's tool chain. A script on the workstation fans out to three targets: the AppD controller in the cloud with an OAuth token and the controller REST API, the Webex cloud with a Bearer bot token, and the local NSO 6.5 through RESTCONF on port 8080 or MAAPI on IPC port 4569, then a transaction, the NED and the devices. Below: the neighbouring blueprint items.">
+<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--svs)"/></marker></defs>
+<text x="10" y="18" class="m sm">3.1 units (first pass)</text>
+<rect x="10" y="28" width="160" height="34" rx="6" fill="var(--sv2)" class="s"/><text x="20" y="50">ACI · 11-19</text>
+<rect x="10" y="70" width="160" height="34" rx="6" fill="var(--sv2)" class="s"/><text x="20" y="92">IOS XE · 11-25</text>
+<rect x="10" y="112" width="160" height="34" rx="6" fill="var(--sv2)" class="s"/><text x="20" y="134">CC + Intersight · 11-30</text>
+<rect x="10" y="154" width="160" height="34" rx="6" fill="var(--sv2)" class="s"/><text x="20" y="176">Meraki + FDM · 12-01</text>
+<rect x="10" y="196" width="166" height="34" rx="6" fill="var(--sv3)" class="hl"/><text x="17" y="218" class="sm">AppD+Webex+NSO · today</text>
+<text x="190" y="18" class="m sm">Today's chain</text>
+<rect x="190" y="28" width="260" height="30" rx="6" fill="var(--sv1)" class="s"/><text x="200" y="48">script on CWS → requests | SDK</text>
+<path d="M205 58V196" class="s" fill="none"/>
+<path d="M205 85H216" class="ar"/>
+<rect x="218" y="70" width="232" height="30" rx="6" fill="var(--sv1)" class="s"/><text x="226" y="90" class="sm">AppD: OAuth → /controller/rest</text>
+<path d="M205 127H216" class="ar"/>
+<rect x="218" y="112" width="232" height="30" rx="6" fill="var(--sv1)" class="s"/><text x="226" y="132" class="sm">Webex: Bearer → webexapis.com</text>
+<path d="M205 169H216" class="ar"/>
+<rect x="218" y="154" width="232" height="30" rx="6" fill="var(--sv2)" class="s"/><text x="226" y="174" class="sm">NSO: RESTCONF :8080 | MAAPI :4569</text>
+<path d="M334 184V194" class="ar"/>
+<rect x="218" y="196" width="232" height="30" rx="6" fill="var(--sv2)" class="s"/><text x="226" y="216" class="sm">transaction → NED → devices</text>
+<path d="M176 213H182V43H186" class="ar"/>
+<text x="190" y="248" class="m sm">observe (AppD) → notify (Webex) → act (NSO)</text>
+<line x1="10" y1="262" x2="450" y2="262" class="ll"/>
+<text x="10" y="284" class="m sm">Neighbours that feed this unit</text>
+<text x="10" y="304" class="sm">1.5 AppD diagnosis · 2.9 NSO service package · 2.2 CLI app</text>
+<text x="10" y="322" class="sm">5.3 OAuth tokens · 5.5 tokens/headers · 1.1 rate-limit design</text>
+</svg>
+</div>
+
+<h2 id="l1">L1 · Concept: observe, notify, act</h2>
+<p>Hold the three together as a closed loop, the likely shape of a combined task. AppDynamics <i>observes</i> an application, Webex <i>notifies</i> people, and NSO <i>acts</i> on the network. <span class="tag">⚠ task shape is an inference from the blueprint verbs</span> Each one maps onto something you already know.</p>
+<p><b>AppD is like reading a counter by OID.</b> Every metric has a full path in a tree: application → folder → tier → business transaction → metric. It is the same idea as a YANG path down to a leaf in an interface-counter table. A query names the path, a time window and an aggregation choice. <code>rollup=true</code> collapses the window into one number, the way a 5-minute rate does. <code>rollup=false</code> returns the per-minute history. In a notify/act loop most calls are reads. The one write you are likely to need is an event, such as a deployment marker or a custom event that an alerting policy can react to.</p>
+<p><b>Webex is a cloud collection API, like Meraki.</b> Rooms, memberships and messages are REST collections. Sending a notification is a single POST to <code>/messages</code>, and reading back history means following <code>Link</code> headers. An automation identity is usually a <b>bot</b>. A bot has its own access token and acts as itself in the spaces it is added to. In group spaces it can only read messages that mention it.</p>
+<p><b>NSO is a NETCONF-style server for the whole network.</b> You write intent into a transaction. NSO validates it, runs service mapping, and commits to the CDB and to the devices through NEDs, all or nothing. A dry-run is a commit that stops after computing the diff. Python reaches NSO as an HTTP client (RESTCONF, the RFC 8040 you used on the Cat8000V) or as a native client over NSO's IPC socket (MAAPI with Maagic, the API that 2.9 service code runs on).</p>
+<div class="tw"><table>
+<caption>The three APIs side by side (✅ from today's sources unless tagged)</caption>
+<thead><tr><th></th><th>AppDynamics Controller</th><th>Webex</th><th>NSO RESTCONF</th><th>NSO MAAPI / Maagic</th></tr></thead>
+<tbody>
+<tr><td>Base</td><td><code>&lt;controller&gt;/controller/rest/…</code></td><td><code>https://webexapis.com/v1/</code></td><td><code>/restconf/data</code>, <code>/restconf/operations</code></td><td><code>import ncs</code>; IPC <code>127.0.0.1:4569</code> (default)</td></tr>
+<tr><td>Auth</td><td>Basic <code>user@account:pw</code> or OAuth client credentials → Bearer (300 s default)</td><td>Bearer access token (bot or integration)</td><td>HTTP Basic in the doc examples (<code>-u admin:admin</code>)</td><td>user + context strings, e.g. <code>('admin','python')</code></td></tr>
+<tr><td>Data</td><td>XML by default, <code>output=JSON</code></td><td>JSON (multipart for local files)</td><td><code>application/yang-data+json</code> or <code>+xml</code></td><td>Python objects; <code>-</code> becomes <code>_</code></td></tr>
+<tr><td>Paging</td><td>Time windows, not pages</td><td><code>Link rel="next"</code> + <code>max</code> (messages default 50)</td><td><code>offset</code> / <code>limit</code> on GET</td><td>Iterate list objects</td></tr>
+<tr><td>Writes</td><td>Events: POST with query parameters</td><td>A POST is the change</td><td>Transaction per request; <code>dry-run</code>, <code>commit-queue</code>, <code>label</code></td><td><code>apply()</code> / <code>apply_params()</code> with CommitParams</td></tr>
+<tr><td>Limits</td><td>Token lifetime; role-scoped results</td><td>429 + <code>Retry-After</code>; ~300 req/min on most APIs</td><td>Device and commit-queue timing</td><td>Same transaction rules</td></tr>
+<tr><td>Library</td><td><code>requests</code> (no SDK assumed)</td><td><code>webexpythonsdk</code> or <code>requests</code></td><td><code>requests</code></td><td>Ships with NSO; needs <code>ncsrc</code></td></tr>
+</tbody></table></div>
+
+<h2 id="l2">L2 · Mechanics</h2>
+<h3>AppDynamics: auth, paths, time windows</h3>
+<p>According to <a href="https://help.splunk.com/en/appdynamics-saas/extend-splunk-appdynamics/25.11.0/extend-splunk-appdynamics/splunk-appdynamics-apis/using-the-controller-apis" target="_blank" rel="noopener">Using the Controller APIs</a><span class="b ok">✅</span>, the Controller serves the Accounts, Application Model, Metric and Snapshot, Alert and Respond, Configuration and Import/Export APIs on its primary UI port. XML is the default output format. With Basic auth, the username takes the form <code>user@account</code>. On-premises controllers usually use the account <code>customer1</code>, while SaaS tenants have their own account name. If your login goes through the Cisco Identity Provider, Basic auth is not supported and you must use OAuth.</p>
+<p><a href="https://help.splunk.com/en/appdynamics-saas/extend-splunk-appdynamics/26.1.0/extend-splunk-appdynamics/splunk-appdynamics-apis/api-clients" target="_blank" rel="noopener">API Clients</a><span class="b ok">✅</span> describes the OAuth path. An admin creates an API client and generates its secret, which is a UUID. The admin also sets a default expiry for API-generated tokens, five minutes unless changed, and assigns roles. Your script then POSTs <code>grant_type=client_credentials</code>, <code>client_id=&lt;name&gt;@&lt;account&gt;</code> and <code>client_secret</code> with <code>Content-Type: application/x-www-form-urlencoded</code>, and gets back <code>{"access_token": …, "expires_in": 300}</code>. That is the RFC 6749 <a href="https://www.rfc-editor.org/info/rfc6749/#section-4.4" target="_blank" rel="noopener">§4.4 client credentials grant</a><span class="b ok">✅</span>. A revoked or expired token gets <code>401</code> with "Failed to authenticate: invalid access token." API-generated tokens cannot be viewed or revoked; longer-lived "temporary" tokens come from the UI.</p>
+<p>The read endpoints you will reach for first, all of which accept an application name <i>or</i> numeric ID:</p>
+<div class="tw"><table>
+<caption>Controller endpoints worth memorising (base <code>/controller/rest</code>)</caption>
+<thead><tr><th>Call</th><th>What it returns / needs</th></tr></thead>
+<tbody>
+<tr><td><code>GET /applications</code></td><td>Application names and IDs; the entry point for everything else</td></tr>
+<tr><td><code>GET /applications/{app}/business-transactions</code> · <code>/tiers</code> · <code>/nodes</code> · <code>/backends</code></td><td>The application model (BT id, name, tierName, entryPointType)</td></tr>
+<tr><td><code>GET /applications/{app}/metrics?metric-path=…</code></td><td>One level of the metric tree; children are <code>folder</code> or <code>leaf</code></td></tr>
+<tr><td><code>GET /applications/{app}/metric-data</code></td><td>Values for a path and time window (<code>metric-path</code> and <code>time-range-type</code> required)</td></tr>
+<tr><td><code>GET /applications/{app}/problems/healthrule-violations</code></td><td>Violations in a window (same time parameters)</td></tr>
+<tr><td><code>POST /applications/{app}/events</code></td><td>Create a <code>CUSTOM</code> or <code>APPLICATION_DEPLOYMENT</code> event; needs the Create Events permission</td></tr>
+</tbody></table></div>
+<p class="small">Sources: <a href="https://help.splunk.com/en/appdynamics-saas/extend-splunk-appdynamics/25.12.0/extend-splunk-appdynamics/splunk-appdynamics-apis/application-model-api" target="_blank" rel="noopener">Application Model API</a><span class="b ok">✅</span> 25.12.0 · <a href="https://help.splunk.com/en/appdynamics-saas/extend-splunk-appdynamics/25.7.0/extend-splunk-appdynamics/splunk-appdynamics-apis/metric-and-snapshot-api" target="_blank" rel="noopener">Metric and Snapshot API</a><span class="b ok">✅</span> 25.7.0 · <a href="https://help.splunk.com/en/appdynamics-saas/extend-splunk-appdynamics/26.4.0/extend-splunk-appdynamics/splunk-appdynamics-apis/alert-and-respond-api/events-api" target="_blank" rel="noopener">Events API</a><span class="b ok">✅</span> 26.4.0.</p>
+<div class="svgw">
+<svg viewBox="0 0 460 360" role="img" aria-label="Anatomy of an AppD metric query. A metric path is a tree: Business Transaction Performance, then Business Transactions, then the tier ECommerce-Services, then a star wildcard for every business transaction, then the leaf Average Response Time in milliseconds, joined by pipe characters. Below are four query parameters: time-range-type BEFORE_NOW, duration-in-mins 120, rollup false for per-minute values, output JSON because the default is XML. At the bottom is the JSON response shape: a list with one object per matched path, each with metricPath, metricName, frequency and metricValues holding startTimeInMillis, value, min, max, sum and count.">
+<text x="10" y="18" class="m sm">metric-path = folder | folder | … | leaf   (sent as one query value)</text>
+<rect x="10" y="28" width="250" height="28" rx="6" fill="var(--sv1)" class="s"/><text x="18" y="47">Business Transaction Performance</text>
+<rect x="30" y="64" width="250" height="28" rx="6" fill="var(--sv1)" class="s"/><text x="38" y="83">Business Transactions</text>
+<rect x="50" y="100" width="250" height="28" rx="6" fill="var(--sv1)" class="s"/><text x="58" y="119">ECommerce-Services</text>
+<rect x="70" y="136" width="250" height="28" rx="6" fill="var(--sv3)" class="hl"/><text x="78" y="155">*</text>
+<rect x="90" y="172" width="250" height="28" rx="6" fill="var(--sv2)" class="s"/><text x="98" y="191">Average Response Time (ms)</text>
+<text x="20" y="62" class="m sm">|</text><text x="40" y="98" class="m sm">|</text><text x="60" y="134" class="m sm">|</text><text x="80" y="170" class="m sm">|</text>
+<text x="290" y="83" class="m sm">folder</text>
+<text x="310" y="119" class="m sm">← tier</text>
+<text x="330" y="155" class="w sm">← every BT</text>
+<text x="350" y="191" class="m sm">← leaf</text>
+<text x="10" y="226" class="m sm">plus the time window and format</text>
+<rect x="10" y="234" width="215" height="26" rx="6" fill="var(--code)" class="s"/><text x="18" y="252" class="sm">time-range-type=BEFORE_NOW</text>
+<rect x="235" y="234" width="215" height="26" rx="6" fill="var(--code)" class="s"/><text x="243" y="252" class="sm">duration-in-mins=120</text>
+<rect x="10" y="266" width="215" height="26" rx="6" fill="var(--code)" class="s"/><text x="18" y="284" class="sm">rollup=false → per-minute</text>
+<rect x="235" y="266" width="215" height="26" rx="6" fill="var(--sv4)" class="s"/><text x="243" y="284" class="sm">output=JSON (default XML)</text>
+<rect x="10" y="302" width="440" height="50" rx="6" fill="var(--card)" class="s"/>
+<text x="18" y="321" class="sm">[ {metricPath, metricName, frequency,</text>
+<text x="18" y="341" class="sm">   metricValues: [ {startTimeInMillis, value, min, max, sum, count} … ]} … ]</text>
+</svg>
+</div>
+<p>The rules for the window, from the Metric and Snapshot API page:</p>
+<ul>
+<li><b><code>time-range-type</code> takes one of four values</b>, and each one needs its own companion parameters. <code>BEFORE_NOW</code> needs <code>duration-in-mins</code>. <code>BEFORE_TIME</code> needs <code>duration-in-mins</code> and <code>end-time</code>. <code>AFTER_TIME</code> needs <code>duration-in-mins</code> and <code>start-time</code>. <code>BETWEEN_TIMES</code> needs both times, and its range includes the start and excludes the end.</li>
+<li><b>Times are epoch ms; granularity follows the span:</b> up to 1459 min → 1 min, up to 2940 min → 10 min, longer → 60 min.</li>
+<li><b>Wildcards and escaping.</b> <code>*</code> can replace any level, such as every tier or every node. A pipe or backslash <i>inside</i> a name needs an extra backslash.</li>
+<li><b>The All Other Traffic BT</b> appears in paths as <code>_APPDYNAMICS_DEFAULT_TX_</code>.</li>
+</ul>
+<p>The fastest way to get an exact path is to right-click the metric in the Metric Browser and choose <b>Copy REST URL</b>.</p>
+<h3>Webex: one POST to notify, one loop to read</h3>
+<p>The <a href="https://developer.webex.com/messaging/docs/api/v1/messages" target="_blank" rel="noopener">Messages reference</a><span class="b ok">✅</span> defines <code>POST /messages</code> with a JSON body:</p>
+<ul>
+<li><b>Recipient:</b> <code>roomId</code>, or for a 1:1 message <code>toPersonId</code> / <code>toPersonEmail</code>.</li>
+<li><b>Content:</b> <code>text</code> and/or <code>markdown</code>, each up to 7439 bytes.</li>
+<li><b>Options:</b> <code>parentId</code> for threads, <code>files</code> (one file per message), and <code>attachments</code> for adaptive cards.</li>
+<li><b>Scope:</b> the token needs <code>spark:messages_write</code>.</li>
+</ul>
+<p><code>GET /messages</code> <i>requires</i> <code>roomId</code>, defaults to <code>max=50</code>, and sorts newest first.</p>
+<p>The <a href="https://developer.webex.com/docs/rest-api-basics" target="_blank" rel="noopener">REST API Basics</a><span class="b ok">✅</span> page covers the rest:</p>
+<ul>
+<li><b>Paging.</b> Pages follow RFC 5988/<a href="https://www.rfc-editor.org/info/rfc8288/" target="_blank" rel="noopener">RFC 8288</a><span class="b ok">✅</span> <code>Link</code> headers, and only <code>rel="next"</code> is guaranteed.</li>
+<li><b>Rate limits.</b> Excess requests get <code>429</code> with a <code>Retry-After</code> header in seconds. Most APIs allow about 300 requests per minute, and the limit is shared by everything that runs as the same user.</li>
+<li><b>Partial failures.</b> A list can return <code>200</code> with an <code>errors</code> object on some items.</li>
+</ul>
+<p><a href="https://developer.webex.com/messaging/docs/bots" target="_blank" rel="noopener">Bots</a><span class="b ok">✅</span> adds two constraints. A bot's token is shown only once, at creation. And in group spaces a bot can list messages only with <code>mentionedPeople=me</code>.</p>
+<p>The SDK, per the <a href="https://webexcommunity.github.io/WebexPythonSDK/user/api.html" target="_blank" rel="noopener">webexpythonsdk User API Doc</a><span class="b ok">✅</span>:</p>
+<ul>
+<li><code>WebexAPI(access_token=None, base_url='https://webexapis.com/v1/', single_request_timeout=60, wait_on_rate_limit=True, …)</code> falls back to the <code>WEBEX_ACCESS_TOKEN</code> environment variable when no token is passed.</li>
+<li><code>api.messages.list(roomId, …, max=50)</code> returns a <code>GeneratorContainer</code>: requests go out when you iterate, and each new iteration re-queries.</li>
+<li>Errors raise <code>ApiError</code>, which carries <code>status_code</code>, <code>message</code> and <code>tracking_id</code>.</li>
+<li><code>RateLimitError.retry_after</code> falls back to 15 s when the header is missing.</li>
+</ul>
+<p class="small">PyPI today: webexpythonsdk 2.0.6 (Python ≥ 3.10). 2.0.5 (2025-08-15) was the newest release when the equipment list was created. The older <code>webexteamssdk</code> stopped at 1.7 (2024-06-14). Which of these, if any, is in the workstation's <code>pyproject.toml</code> is not public. <span class="tag">⚠ unverified</span></p>
+<h3>NSO: two doors into one transaction</h3>
+<div class="svgw">
+<svg viewBox="0 0 460 345" role="img" aria-label="Two ways in from a Python script. Left door: requests over HTTP to the RESTCONF data resource on port 8080, with NSO query parameters such as dry-run. Right door: import ncs after sourcing ncsrc, which reaches MAAPI over IPC on 127.0.0.1 port 4569. Both lead into one NSO transaction that validates and commits; a dry-run returns the diff as xml, cli or native and leaves the CDB and devices untouched. The commit flows to the CDB and service FASTMAP, then the NED, then the devices. Actions such as sync-from and check-sync are invoked without a commit and go to the devices through the NED.">
+<defs><marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--svs)"/></marker></defs>
+<rect x="150" y="8" width="160" height="30" rx="6" fill="var(--sv1)" class="s"/><text x="164" y="28">Python script</text>
+<path d="M190 38L120 58" class="ar2"/><path d="M270 38L340 58" class="ar2"/>
+<rect x="10" y="60" width="210" height="48" rx="6" fill="var(--sv1)" class="s"/><text x="18" y="79" class="sm">door 1: requests → HTTP :8080</text><text x="18" y="98" class="sm">/restconf/data?dry-run=native</text>
+<rect x="240" y="60" width="210" height="48" rx="6" fill="var(--sv1)" class="s"/><text x="248" y="79" class="sm">door 2: import ncs (ncsrc)</text><text x="248" y="98" class="sm">MAAPI IPC 127.0.0.1:4569</text>
+<path d="M115 108V128" class="ar2"/><path d="M345 108V128" class="ar2"/>
+<rect x="10" y="130" width="440" height="50" rx="6" fill="var(--sv3)" class="hl"/>
+<text x="18" y="150" class="sm">NSO transaction: validate → service create → commit</text>
+<text x="18" y="170" class="sm">dry-run (xml | cli | native) → diff returned, CDB + devices untouched</text>
+<path d="M150 180V198" class="ar2"/>
+<rect x="10" y="200" width="290" height="30" rx="6" fill="var(--sv2)" class="s"/><text x="18" y="220" class="sm">CDB → FASTMAP (services) → NED</text>
+<rect x="310" y="196" width="140" height="44" rx="6" fill="var(--sv1)" class="s"/><text x="315" y="214" class="sm">actions (no commit):</text><text x="315" y="232" class="sm">sync-from, check-sync</text>
+<path d="M150 230V258" class="ar2"/><path d="M380 240V258" class="ar2"/>
+<rect x="10" y="260" width="440" height="30" rx="6" fill="var(--sv2)" class="s"/><text x="18" y="280" class="sm">devices via NED (cisco-ios-cli 6.109.4 on the CWS)</text>
+<text x="10" y="314" class="m sm">MAAPI port: ncs.maapi default · RESTCONF port: ncs.conf</text>
+<text x="10" y="334" class="m sm">(the 6.5 RESTCONF guide's examples use 8080)</text>
+</svg>
+</div>
+<p><b>RESTCONF door.</b> The <a href="https://nso-docs.cisco.com/guides/nso-6.5/development/core-concepts/northbound-apis/restconf-api" target="_blank" rel="noopener">NSO 6.5 RESTCONF API</a><span class="b ok">✅</span> guide covers how to reach and use it:</p>
+<ul>
+<li><b>Setup.</b> Enable RESTCONF in <code>ncs.conf</code>; it shares the WebUI transport unless given its own. The examples use port 8080 and <code>curl -u admin:admin</code>.</li>
+<li><b>Resources.</b> XML or JSON; module-name prefixes; a <code>/</code> in a key becomes <code>%2F</code>. POST to the parent creates (<code>201</code> + <code>Location</code>); PATCH addresses an existing resource.</li>
+</ul>
+<p>Most of the NSO-specific power is in the <a href="https://nso-docs.cisco.com/guides/nso-6.5/development/core-concepts/northbound-apis/restconf-api#d5e1722" target="_blank" rel="noopener">additional query parameters</a><span class="b ok">✅</span>:</p>
+<ul>
+<li><code>dry-run=xml|cli|native</code>, plus <code>dry-run-reverse</code> alongside <code>native</code>, previews a change.</li>
+<li><code>no-networking</code> writes the CDB only.</li>
+<li><code>commit-queue=async|sync|bypass</code> controls the commit queue.</li>
+<li><code>label</code> and <code>comment</code> tag a change. 6.5 recommends them over <code>rollback-label</code>/<code>rollback-comment</code>, and the <code>commit-queue-tag</code> query parameter is deprecated in 6.5.</li>
+<li><code>rollback-id=true</code> returns the rollback file ID.</li>
+</ul>
+<p>Actions follow <a href="https://www.rfc-editor.org/info/rfc8040/#section-3.6" target="_blank" rel="noopener">RFC 8040 §3.6</a><span class="b ok">✅</span>: <code>POST {+restconf}/data/&lt;path-to-node&gt;/&lt;action&gt;</code>. If the action has no output, the reply is <code>204</code>. The guide's own example is <code>apply-rollback-file</code>.</p>
+<p><b>MAAPI door.</b> <a href="https://nso-docs.cisco.com/guides/nso-6.5/development/core-concepts/api-overview/python-api-overview" target="_blank" rel="noopener">Python API Overview</a><span class="b ok">✅</span> says scripts run after you source <code>ncsrc</code>, which sets <code>PYTHONPATH</code>. From there:</p>
+<ul>
+<li><code>ncs.maapi.single_read_trans</code> or <code>single_write_trans(user, context)</code> opens a transaction, and <code>ncs.maagic.get_root(t)</code> gives you the tree.</li>
+<li>Leaves read and write like attributes.</li>
+<li>Lists behave like dicts with <code>create()</code>, <code>del</code> and <code>in</code>, and iterating yields entries, not keys. This comes from <a href="https://nso-docs.cisco.com/guides/nso-6.5/development/introduction-to-automation/basic-automation-with-python.md" target="_blank" rel="noopener">Basic Automation with Python</a><span class="b ok">✅</span>.</li>
+<li><code>t.apply()</code> commits.</li>
+<li>Actions need no transaction: use <code>Maapi()</code> with a <code>Session</code>, call <code>device.sync_from()</code>, then read <code>output.result</code> / <code>output.info</code>.</li>
+<li>The <a href="https://nso-docs.cisco.com/guides/nso-6.5/developer-reference/pyapi/ncs.maapi" target="_blank" rel="noopener">ncs.maapi Module</a><span class="b ok">✅</span> reference adds <code>t.get_params()</code> → <code>params.dry_run_native()</code> → <code>t.apply_params(True, params)</code>, which returns a dict holding the dry-run output.</li>
+<li>Every entry point defaults to <code>ip='127.0.0.1', port=4569</code>.</li>
+</ul>
+
+<h2 id="l3">L3 · Exam detail and traps</h2>
+<ul>
+<li><b>AppD token endpoint takes a form, not JSON.</b> Cisco TAC doc 223150 records the change: from Controller 24.10 the token request content type moved from <code>application/vnd.appd.cntrl+json;v=1</code> to <code>application/x-www-form-urlencoded</code>. Sending JSON now gets a <code>500</code> that mentions <code>@FormParam</code>. In <code>requests</code> that is the difference between <code>data=</code> and <code>json=</code>.</li>
+<li><b>XML by default.</b> Calling <code>r.json()</code> on an XML reply raises <code>requests.exceptions.JSONDecodeError</code>, which is a <code>ValueError</code> subclass. Check <code>r.headers["Content-Type"]</code> before you debug anything else.</li>
+<li><b>Token lifetime is 300 s.</b> A loop that runs past five minutes starts getting <code>401</code>. Re-authenticate on 401 once, then fail.</li>
+<li><b>An empty list is an RBAC answer.</b> If <code>&lt;applications&gt;&lt;/applications&gt;</code> comes back with a valid token, the API client has no roles (TAC 223150). An authentication problem looks different: <code>401</code> at the token call means the secret is wrong.</li>
+<li><b>Doc drift.</b> The 25.12 and later docs make <a href="https://help.splunk.com/en/appdynamics-saas/extend-splunk-appdynamics/25.12.0/extend-splunk-appdynamics/splunk-appdynamics-apis/metric-and-snapshot-api" target="_blank" rel="noopener">metric-data-v2</a><span class="b ok">✅</span> the main method, with a different granularity table and wrapper elements, and point to 25.7.0 for the old <code>metric-data</code>. Use whichever version the exam's provided docs describe. <span class="tag">⚠ which one the exam tenant uses is unknown</span></li>
+<li><b>Event properties pair by position.</b> <code>propertynames</code> and <code>propertyvalues</code> repeat once per pair. In <code>requests</code>, a list value in <code>params</code> repeats the key, as the <a href="https://requests.readthedocs.io/en/latest/user/quickstart/#passing-parameters-in-urls" target="_blank" rel="noopener">Quickstart</a><span class="b ok">✅</span> shows. </li>
+<li><b>Spaces in <code>metric-path</code>.</b> <code>requests</code> encodes spaces as <code>+</code> and the pipe as <code>%7C</code>, while the AppD examples use <code>%20</code>. <span class="tag">⚠ tested only against a mock</span></li>
+<li><b>Webex lists stop at 50.</b> A count of exactly 50 or 100 means the <code>Link</code> header was ignored. Follow <code>r.links["next"]["url"]</code> (see <a href="https://requests.readthedocs.io/en/latest/user/advanced/#link-headers" target="_blank" rel="noopener">Link Headers</a><span class="b ok">✅</span>) and drop your own <code>params</code> on the next call, because the next URL already carries them.</li>
+<li><b>SDK lists are lazy.</b> <code>api.messages.list(…)</code> sends nothing, so an error surfaces later, in the loop. Wrap it in <code>list()</code> to fail at the call.</li>
+<li><b><code>import ncs</code> needs <code>ncsrc</code>.</b> It fails in a plain uv venv. MAAPI uses the local IPC port, so run it on the NSO host and use RESTCONF from anywhere else.</li>
+<li><b>Dry-run is not commit, and commit is not delivery.</b> <code>dry-run</code> touches neither the CDB nor the devices. <code>commit-queue=async</code> returns once the change is queued, before the devices have it.</li>
+<li><b>Actions go under <code>/data</code>.</b> <code>/operations</code> holds RPCs only.</li>
+</ul>
+
+<h2 id="anat">Anatomy</h2>
+<p class="small">Snippets A and B ran today against the local mock (<code>mock_appd_webex.py</code>, in the drill) on Python 3.13.18 with requests 2.34.2. C–E were byte-compiled only: no NSO instance exists here, and installing the Webex SDK was refused in this run.</p>
+<h3>A · AppD token, metric window, custom event</h3>
+<pre><code>import os, requests
+CTRL = os.environ["APPD_URL"].rstrip("/")        # http(s)://&lt;controller_host&gt;:&lt;port&gt;
+s = requests.Session()
+
+# 1. OAuth2 client credentials: FORM body (data=), client_id = &lt;apiClient&gt;@&lt;account&gt;
+r = s.post(f"{CTRL}/controller/api/oauth/access_token", timeout=10, data={
+    "grant_type": "client_credentials",
+    "client_id": f"{os.environ['APPD_CLIENT']}@{os.environ['APPD_ACCOUNT']}",
+    "client_secret": os.environ["APPD_SECRET"]})
+r.raise_for_status()
+s.headers["Authorization"] = "Bearer " + r.json()["access_token"]  # expires_in 300 by default
+
+# 2. a metric = tree path + time window; without output=JSON you get XML
+r = s.get(f"{CTRL}/controller/rest/applications/ECommerce_E2E/metric-data", timeout=15, params={
+    "metric-path": "Overall Application Performance|Average Response Time (ms)",
+    "time-range-type": "BEFORE_NOW", "duration-in-mins": 60,
+    "rollup": "false",                   # default true = one aggregated point
+    "output": "JSON"})
+r.raise_for_status()
+for m in r.json():                       # one object per matched metric path
+    print(m["metricPath"], len(m["metricValues"]), "points, last", m["metricValues"][-1]["value"])
+
+# 3. custom event: everything is a QUERY parameter; list values repeat the key
+r = s.post(f"{CTRL}/controller/rest/applications/5/events", timeout=10, params={
+    "summary": "release 1.4.2 deployed", "severity": "INFO",    # INFO | WARN | ERROR
+    "eventtype": "CUSTOM", "customeventtype": "gitlab-ci",
+    "propertynames": ["pipeline", "commit"],     # paired with propertyvalues by position
+    "propertyvalues": ["4711", "9b8ea74"]})
+r.raise_for_status()</code></pre>
+<h3>B · Webex send, then read everything (raw requests)</h3>
+<pre><code>import os, time, requests
+WX = os.environ.get("WEBEX_URL", "https://webexapis.com/v1").rstrip("/")
+s = requests.Session()
+s.headers["Authorization"] = f"Bearer {os.environ['WEBEX_TOKEN']}"   # bot token
+
+def call(method, url, tries=5, **kw):
+    for _ in range(tries):
+        r = s.request(method, url, timeout=15, **kw)
+        if r.status_code != 429:
+            r.raise_for_status()
+            return r
+        time.sleep(int(r.headers.get("Retry-After", "15")))      # wait as told, then retry
+    raise RuntimeError(f"still 429 after {tries} tries")
+
+def messages(room, page=100):
+    url, params = f"{WX}/messages", {"roomId": room, "max": page}   # roomId is required
+    while url:
+        r = call("GET", url, params=params)
+        yield from r.json()["items"]
+        url, params = r.links.get("next", {}).get("url"), None   # next URL carries the query
+
+room = os.environ["WEBEX_ROOM"]
+call("POST", f"{WX}/messages", json={"roomId": room, "markdown": "**build 42** passed"})
+print(sum(1 for _ in messages(room)), "messages")</code></pre>
+<h3>C · Same with webexpythonsdk <span class="tag">⚠ not executed</span></h3>
+<pre><code>from webexpythonsdk import WebexAPI, ApiError
+api = WebexAPI()                   # token from WEBEX_ACCESS_TOKEN; wait_on_rate_limit=True
+room = "Y2lzY29zcGFyazovL3VzL1JPT00v..."           # roomId from api.rooms.list()
+msgs = api.messages.list(roomId=room, max=100)   # GeneratorContainer: no request sent yet
+texts = [m.text for m in msgs]                   # requests happen here; pages followed
+try:
+    api.messages.create(roomId=room, markdown="**deploy** done")
+except ApiError as e:
+    print(e.status_code, e.message, e.tracking_id)</code></pre>
+<h3>D · NSO over RESTCONF <span class="tag">⚠ device paths and reply bodies unverified</span></h3>
+<pre><code>import requests
+NSO = "http://localhost:8080/restconf"      # transport from ncs.conf (doc examples: 8080)
+s = requests.Session()
+s.auth = ("admin", "admin")
+s.headers.update({"Accept": "application/yang-data+json",
+                  "Content-Type": "application/yang-data+json"})
+dev = f"{NSO}/data/tailf-ncs:devices/device=ios0"
+body = {"tailf-ncs:device": [{"name": "ios0", "description": "set by script"}]}
+
+# 1. preview: NSO query parameter dry-run = xml | cli | native (CDB and device untouched)
+r = s.patch(dev, json=body, params={"dry-run": "native"}, timeout=60)
+print(r.status_code, r.text)                # the device CLI NSO WOULD send
+
+# 2. commit for real, labelled (shows up in rollback files and commit-queue items)
+s.patch(dev, json=body, params={"label": "drill-42"}, timeout=60).raise_for_status()
+
+# 3. an action is a POST to &lt;data node&gt;/&lt;action&gt; (RFC 8040 s3.6), not /operations
+r = s.post(f"{dev}/sync-from", timeout=120)
+print(r.status_code, r.json())</code></pre>
+<h3>E · NSO over MAAPI / Maagic <span class="tag">⚠ compiled only</span></h3>
+<pre><code>import ncs                                   # works only after: source $NCS_DIR/ncsrc
+
+with ncs.maapi.single_write_trans('admin', 'python') as t:   # IPC 127.0.0.1:4569
+    root = ncs.maagic.get_root(t)
+    root.devices.device['ios0'].description = 'set by script'
+    params = t.get_params()
+    params.dry_run_native()
+    print(t.apply_params(True, params))      # dict of dry-run output; nothing committed
+    t.apply_params(True, t.get_params())     # now commit
+
+with ncs.maapi.Maapi() as m:                 # actions need no transaction
+    with ncs.maapi.Session(m, 'admin', 'python'):
+        root = ncs.maagic.get_root(m)
+        out = root.devices.device['ios0'].sync_from()
+        print(out.result, '' if out.result else out.info)
+        for res in root.devices.check_sync().sync_result:
+            print(res.device, res.result)</code></pre>
+<p class="small">D and E both preview, commit, then sync-from. E mirrors the <code>apply_params</code> example in the ncs.maapi reference.</p>
+
+<h2 id="bf">Break/fix</h2>
+<div class="tw"><table>
+<thead><tr><th>Symptom</th><th>Cause</th><th>Verify</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>AppD token POST → <code>500</code>, body mentions <code>@FormParam</code></td><td>Body sent as JSON (<code>json=</code>); Controller ≥ 24.10 wants a form</td><td><code>print(r.request.headers["Content-Type"])</code></td><td><code>data={…}</code>, so the body goes out as <code>application/x-www-form-urlencoded</code></td></tr>
+<tr><td><code>r.json()</code> raises <code>JSONDecodeError</code> on a 200 from <code>/controller/rest/…</code></td><td>Default output is XML</td><td><code>r.headers["Content-Type"]</code>, <code>r.text[:80]</code></td><td>Add <code>"output": "JSON"</code> to <code>params</code></td></tr>
+<tr><td>Valid token, but <code>/applications</code> is empty</td><td>API client has no roles</td><td>Controller UI → Administration → API Clients → Roles</td><td>Add a role that can see the apps; re-run</td></tr>
+<tr><td>Webex message count is always exactly 50</td><td><code>max</code> default 50; <code>Link</code> header ignored</td><td><code>print(r.links)</code> shows a <code>next</code> URL</td><td>Loop on <code>r.links["next"]["url"]</code>, or iterate the SDK generator</td></tr>
+<tr><td><code>ModuleNotFoundError: No module named 'ncs'</code></td><td><code>ncsrc</code> not sourced in this shell or venv</td><td><code>python3 -c "import ncs"</code>; <code>echo $PYTHONPATH</code></td><td><code>source $NCS_DIR/ncsrc</code> on the NSO host with a supported Python, or switch to RESTCONF</td></tr>
+</tbody></table></div>
+<p class="small">The first three rows come from TAC 223150 and the AppD pages; the mock reproduces them. Row 5 is the NSO guide's own troubleshooting note. <code>$NCS_DIR</code> is the conventional install variable. <span class="tag">⚠ exact install path on the CWS unknown</span></p>
+
+<h2 id="speed">Speed notes (offline on the workstation)</h2>
+<ul>
+<li><b>Which SDKs exist:</b> <code>uv pip list</code> inside the exam project, or <code>python -c "import webexpythonsdk"</code>. <span class="tag">⚠ CWS package set unverified</span></li>
+<li><b>SDK signatures without docs:</b> <code>python -c "import inspect, webexpythonsdk as w; print(inspect.signature(w.WebexAPI))"</code>, or <code>help(api.messages.create)</code> in a REPL.</li>
+<li><b>NSO Python API:</b> <code>source $NCS_DIR/ncsrc; python3 -c "import ncs; help(ncs.maapi.CommitParams)"</code> lists every <code>dry_run_*</code> and commit flag.</li>
+<li><b>NSO RESTCONF shape:</b> <code>curl -is -u admin:admin -H "Accept: application/yang-data+json" "http://localhost:8080/restconf/data?depth=1"</code>, then walk down a level at a time.</li>
+<li><b>NSO CLI as a payload oracle:</b> make the change in <code>ncs_cli</code>, then <code>commit dry-run outformat native</code> before you script it, using <code>?</code> to discover arguments. <span class="tag">⚠ exact CLI syntax on 6.5 not re-checked today</span></li>
+<li><b>See what you actually sent:</b> <code>r.request.url</code>, <code>r.request.headers</code>, <code>r.request.body</code>. Pipe JSON through <code>jq</code> (jq 1.7 is on the equipment list).</li>
+</ul>
+
+<h2 id="drill">Micro-drill (~12 min): AppD → Webex alert</h2>
+<div class="card">
+<p><b>Requirement.</b> Write <code>appd_alert.py &lt;app&gt; [--threshold MS] [--mins N]</code> that does four things:</p>
+<ol>
+<li>Gets an AppD OAuth token. Read <code>APPD_URL</code>, <code>APPD_ACCOUNT</code>, <code>APPD_CLIENT</code> and <code>APPD_SECRET</code> from the environment.</li>
+<li>Reads <code>Overall Application Performance|Average Response Time (ms)</code> for the app over the last N minutes (default 15) as one rolled-up JSON value.</li>
+<li>Above the threshold (default 800): posts a Markdown alert to <code>WEBEX_ROOM</code> with <code>WEBEX_TOKEN</code> (<code>WEBEX_URL</code> defaults to <code>https://webexapis.com/v1</code>), surviving a 429, then creates an AppD <code>CUSTOM</code> event (<code>customeventtype=appd_alert</code>, properties <code>threshold</code> and <code>webexMessageId</code>).</li>
+<li>Exits 0 when healthy, 2 when an alert was sent, and 1 on any error.</li>
+</ol>
+<p><b>Reference names.</b> <code>/controller/api/oauth/access_token</code> (form: <code>grant_type</code>, <code>client_id=&lt;client&gt;@&lt;account&gt;</code>, <code>client_secret</code>) · <code>/controller/rest/applications/{app}/metric-data</code> (<code>metric-path</code>, <code>time-range-type=BEFORE_NOW</code>, <code>duration-in-mins</code>, <code>rollup</code>, <code>output</code>) · JSON <code>[0]["metricValues"][0]["value"]</code> · <code>POST /controller/rest/applications/{app}/events</code> (<code>summary</code>, <code>severity</code>, <code>eventtype</code>, <code>customeventtype</code>, <code>propertynames</code>, <code>propertyvalues</code>) · Webex <code>POST /messages</code> (<code>roomId</code>, <code>markdown</code>) → <code>id</code>.</p>
+<p><b>Target.</b> The workstation plus the local mock below (no AppD tenant or Webex org in the lab). The mock follows the docs and invents only error texts, the event reply and IDs. <span class="tag">⚠ real tenant not tested</span></p>
+<p><b>Verify.</b></p>
+<ol>
+<li>Start the mock: <code>python3 mock_appd_webex.py 8099 950</code>.</li>
+<li>Export the environment: <code>export APPD_URL=http://127.0.0.1:8099 APPD_ACCOUNT=customer1 APPD_CLIENT=drill APPD_SECRET=s3cret WEBEX_URL=http://127.0.0.1:8099/v1 WEBEX_TOKEN=wx-bot-token WEBEX_ROOM=room-1</code></li>
+<li><code>python3 appd_alert.py ECommerce_E2E; echo $?</code> should print <b>2</b> after about 1 s, because the first Webex POST gets a 429 with Retry-After 1.</li>
+<li><code>curl -s localhost:8099/_mock/log | jq</code> should show one Webex message and one event whose <code>propertynames</code> is a two-element list.</li>
+<li><code>--threshold 1000</code> → exit <b>0</b>, nothing posted. <code>APPD_SECRET=nope</code>, or the mock stopped → exit <b>1</b>.</li>
+</ol>
+</div>
+<details><summary>Mock server (mock_appd_webex.py, stdlib only)</summary>
+<pre><code>#!/usr/bin/env python3
+"""Drill-only stand-in for an AppD Controller + the Webex API. NOT the real services:
+behaviour follows the docs where they say something, and is invented (marked) where they don't.
+Run: python3 mock_appd_webex.py [port] [avg_rt_ms]      (stdlib only)"""
+import json, os, sys, time, urllib.parse, uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+PORT = int(sys.argv[1]) if len(sys.argv) &gt; 1 else 8099
+RT_MS = float(sys.argv[2]) if len(sys.argv) &gt; 2 else 950.0
+ACCOUNT, CLIENT, SECRET = "customer1", "drill", "s3cret"
+TTL = int(os.environ.get("MOCK_TTL", "300"))          # doc default expires_in 300
+WX_TOKEN, ROOM = "wx-bot-token", "room-1"
+TOKENS, SENT, EVENTS = {}, [], []
+MSGS = [{"id": f"m{i:03}", "roomId": ROOM, "text": f"msg {i}"} for i in range(120)]
+STATE = {"wx429": int(os.environ.get("MOCK_429", "1"))}   # first N Webex POSTs get 429
+
+class H(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+    def _send(self, code, body=b"", ctype="application/json", hdrs=None):
+        if isinstance(body, (dict, list)):
+            body = json.dumps(body).encode()
+        elif isinstance(body, str):
+            body = body.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        for k, v in (hdrs or {}).items():
+            self.send_header(k, v)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+    def _split(self):
+        u = urllib.parse.urlsplit(self.path)
+        return u.path, urllib.parse.parse_qs(u.query)
+    def _appd_auth(self):
+        a = self.headers.get("Authorization", "")
+        if a.startswith("Bearer ") and TOKENS.get(a[7:], 0) &gt; time.time():
+            return True
+        self._send(401, "Failed to authenticate: invalid access token.", "text/plain")
+        return False
+    def _wx_auth(self):
+        if self.headers.get("Authorization") == f"Bearer {WX_TOKEN}":
+            return True
+        self._send(401, {"message": "invalid token (mock text)", "trackingId": "MOCK_1"})
+        return False
+
+    def do_POST(self):
+        path, q = self._split()
+        body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        if path == "/controller/api/oauth/access_token":
+            if not self.headers.get("Content-Type", "").startswith("application/x-www-form-urlencoded"):
+                return self._send(500, "&lt;h2&gt;HTTP ERROR 500 javax.servlet.ServletException: java.lang."
+                                  "IllegalStateException: The @FormParam is utilized when the content type "
+                                  "of the request entity is not application/x-www-form-urlencoded&lt;/h2&gt;", "text/html")
+            f = {k: v[0] for k, v in urllib.parse.parse_qs(body.decode()).items()}
+            if (f.get("grant_type"), f.get("client_id"), f.get("client_secret")) != \
+               ("client_credentials", f"{CLIENT}@{ACCOUNT}", SECRET):
+                return self._send(401, "&lt;body&gt;HTTP Error 401 Unauthorized&lt;/body&gt;", "text/html")
+            tok = uuid.uuid4().hex
+            TOKENS[tok] = time.time() + TTL
+            return self._send(200, {"access_token": tok, "expires_in": TTL},
+                              "application/vnd.appd.cntrl+json;v=1")
+        if path.startswith("/controller/rest/applications/") and path.endswith("/events"):
+            if not self._appd_auth():
+                return
+            need = ("summary", "severity", "eventtype")
+            if any(k not in q for k in need) or len(q.get("propertynames", [])) != len(q.get("propertyvalues", [])):
+                return self._send(400, "bad event parameters (mock text)", "text/plain")
+            EVENTS.append({k: v if len(v) &gt; 1 else v[0] for k, v in q.items()})
+            return self._send(200, f"Successfully created the event id: {len(EVENTS)} (mock text)", "text/plain")
+        if path == "/v1/messages":
+            if not self._wx_auth():
+                return
+            if STATE["wx429"] &gt; 0:
+                STATE["wx429"] -= 1
+                return self._send(429, "rate limited", "text/html", {"Retry-After": "1"})
+            m = json.loads(body or b"{}")
+            if not (m.get("roomId") or m.get("toPersonEmail") or m.get("toPersonId")) or \
+               not (m.get("text") or m.get("markdown") or m.get("files")):
+                return self._send(400, {"message": "roomId/toPerson* and text/markdown required (mock text)",
+                                        "trackingId": "MOCK_2"})
+            m["id"] = f"sent{len(SENT)}"
+            SENT.append(m)
+            return self._send(200, m)
+        self._send(404, {"message": "not found"})
+
+    def do_GET(self):
+        path, q = self._split()
+        if path == "/_mock/log":
+            return self._send(200, {"webex_sent": SENT, "appd_events": EVENTS})
+        if path.startswith("/controller/rest/applications"):
+            if not self._appd_auth():
+                return
+            js = q.get("output", ["XML"])[0].upper() == "JSON"
+            parts = path.split("/")[4:]                     # after /controller/rest/applications
+            if not parts:
+                apps = [{"id": 5, "name": "ECommerce_E2E", "description": ""}]
+                if js:
+                    return self._send(200, apps)
+                xml = "&lt;applications&gt;" + "".join(f"&lt;application&gt;&lt;id&gt;{a['id']}&lt;/id&gt;&lt;name&gt;{a['name']}&lt;/name&gt;"
+                                                  f"&lt;/application&gt;" for a in apps) + "&lt;/applications&gt;"
+                return self._send(200, xml, "application/xml")
+            if parts[0] not in ("5", "ECommerce_E2E"):
+                return self._send(400, "Invalid application id (mock text)", "text/plain")
+            if len(parts) == 2 and parts[1] == "metric-data":
+                mp, trt = q.get("metric-path", [""])[0], q.get("time-range-type", [""])[0]
+                if not mp or not trt:
+                    return self._send(400, "metric-path and time-range-type required (mock text)", "text/plain")
+                n = 1 if q.get("rollup", ["true"])[0] == "true" else int(q.get("duration-in-mins", ["15"])[0])
+                now = int(time.time() // 60 * 60000)
+                vals = [{"startTimeInMillis": now - 60000 * (n - i), "value": RT_MS, "min": 3, "max": 4200,
+                         "current": RT_MS, "sum": RT_MS * 20, "count": 20, "standardDeviation": 0.0,
+                         "occurrences": 0, "useRange": True} for i in range(n)]
+                data = [{"metricId": 2339, "metricName": "BTM|Application Summary|Average Response Time (ms)",
+                         "metricPath": mp, "frequency": "ONE_MIN", "metricValues": vals}]
+                if js:
+                    return self._send(200, data)
+                return self._send(200, f"&lt;metric-datas&gt;&lt;metric-data&gt;&lt;metricPath&gt;{mp}&lt;/metricPath&gt;"
+                                       f"&lt;value&gt;{RT_MS}&lt;/value&gt;&lt;/metric-data&gt;&lt;/metric-datas&gt;", "application/xml")
+        if path == "/v1/messages":
+            if not self._wx_auth():
+                return
+            if "roomId" not in q:
+                return self._send(400, {"message": "roomId required (mock text)", "trackingId": "MOCK_3"})
+            mx, start = int(q.get("max", ["50"])[0]), int(q.get("after", ["0"])[0])
+            items, hdrs = MSGS[start:start + mx], {}
+            if start + mx &lt; len(MSGS):
+                nq = urllib.parse.urlencode({"roomId": q["roomId"][0], "max": mx, "after": start + mx})
+                hdrs["Link"] = f'&lt;http://{self.headers["Host"]}/v1/messages?{nq}&gt;; rel="next"'
+            return self._send(200, {"items": items}, hdrs=hdrs)
+        self._send(404, {"message": "not found"})
+
+if __name__ == "__main__":
+    print(f"mock AppD+Webex on http://127.0.0.1:{PORT}  (AppD account={ACCOUNT} client={CLIENT})")
+    ThreadingHTTPServer(("127.0.0.1", PORT), H).serve_forever()</code></pre></details>
+<details><summary>Hint</summary>
+<p>Use two <code>requests.Session()</code> objects, one per platform, so the Bearer headers can't leak across. Send the token with <code>data=</code>, not <code>json=</code>. Pass <code>output=JSON</code> and <code>rollup=true</code>. Send the event fields as <code>params</code>, with lists for the two property keys. On a 429, sleep <code>int(r.headers.get("Retry-After", "15"))</code> and retry a bounded number of times. Catch <code>requests.RequestException</code>, <code>KeyError</code> and <code>ValueError</code> for exit 1.</p></details>
+<details><summary>Solution (tested today against the mock: rc 2 / 0 / 1 / 1 / 1)</summary>
+<pre><code>#!/usr/bin/env python3
+"""Drill solution: AppD avg response time -&gt; Webex alert + AppD custom event.
+Exit 0 = healthy, 2 = alert sent, 1 = error."""
+import argparse, os, sys, time
+import requests
+
+MP = "Overall Application Performance|Average Response Time (ms)"
+
+def appd_token(s, ctrl):
+    r = s.post(f"{ctrl}/controller/api/oauth/access_token", timeout=10, data={
+        "grant_type": "client_credentials",
+        "client_id": f"{os.environ['APPD_CLIENT']}@{os.environ['APPD_ACCOUNT']}",
+        "client_secret": os.environ["APPD_SECRET"]})
+    r.raise_for_status()
+    return r.json()["access_token"]
+
+def avg_rt(s, ctrl, app, mins):
+    r = s.get(f"{ctrl}/controller/rest/applications/{app}/metric-data", timeout=15, params={
+        "metric-path": MP, "time-range-type": "BEFORE_NOW", "duration-in-mins": mins,
+        "rollup": "true", "output": "JSON"})
+    r.raise_for_status()
+    data = r.json()
+    if not data or not data[0]["metricValues"]:
+        raise RuntimeError(f"no data for {MP!r} in {app}")
+    return data[0]["metricValues"][0]["value"]
+
+def webex_post(s, base, room, md, tries=3):
+    for _ in range(tries):
+        r = s.post(f"{base}/messages", json={"roomId": room, "markdown": md}, timeout=10)
+        if r.status_code == 429:
+            time.sleep(int(r.headers.get("Retry-After", "15")))
+            continue
+        r.raise_for_status()
+        return r.json()["id"]
+    raise RuntimeError("Webex still rate-limiting after retries")
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("app")
+    p.add_argument("--threshold", type=float, default=800.0)
+    p.add_argument("--mins", type=int, default=15)
+    a = p.parse_args()
+    ctrl = os.environ["APPD_URL"].rstrip("/")
+    wx = os.environ.get("WEBEX_URL", "https://webexapis.com/v1").rstrip("/")
+    try:
+        appd = requests.Session()
+        appd.headers["Authorization"] = f"Bearer {appd_token(appd, ctrl)}"
+        rt = avg_rt(appd, ctrl, a.app, a.mins)
+        print(f"{a.app}: avg response time {rt} ms over {a.mins} min (threshold {a.threshold})")
+        if rt &lt;= a.threshold:
+            return 0
+        wxs = requests.Session()
+        wxs.headers["Authorization"] = f"Bearer {os.environ['WEBEX_TOKEN']}"
+        mid = webex_post(wxs, wx, os.environ["WEBEX_ROOM"],
+                         f"**AppD alert** `{a.app}` avg response time **{rt:.0f} ms** &gt; {a.threshold:.0f} ms")
+        r = appd.post(f"{ctrl}/controller/rest/applications/{a.app}/events", timeout=10, params={
+            "summary": f"Webex alert sent: avg RT {rt:.0f} ms", "severity": "WARN",
+            "eventtype": "CUSTOM", "customeventtype": "appd_alert",
+            "propertynames": ["threshold", "webexMessageId"],
+            "propertyvalues": [str(a.threshold), mid]})
+        r.raise_for_status()
+        print(f"alert posted ({mid}); AppD event: {r.text.strip()}")
+        return 2
+    except (requests.RequestException, RuntimeError, KeyError, ValueError) as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+
+if __name__ == "__main__":
+    sys.exit(main())</code></pre></details>
+
+<h2 id="recall">Recall check</h2>
+<p class="q">1. You POST the AppD token request with <code>requests.post(url, json={...})</code> and get HTTP 500 mentioning <code>@FormParam</code>. What is the fix? Name two other things the request must get right, and say how long the token lives by default.</p>
+<details><summary>Answer</summary><p>Send a form body with <code>data=</code>. Since Controller 24.10 the endpoint expects <code>application/x-www-form-urlencoded</code> (TAC 223150). The body needs <code>grant_type=client_credentials</code>, <code>client_id=&lt;apiClientName&gt;@&lt;accountName&gt;</code> and <code>client_secret</code>. An API-generated token expires after 5 minutes by default (<code>expires_in: 300</code>). Send it as <code>Authorization: Bearer …</code>. An expired or revoked token returns 401 "Failed to authenticate: invalid access token.", so fetch a new one.</p></details>
+<p class="q">2. <code>metric-data</code> returns XML with a single value. You need JSON per-minute values for the last 2 h for every BT on tier <code>ECommerce-Services</code>. Give the parameters.</p>
+<details><summary>Answer</summary><p><code>output=JSON</code>, <code>rollup=false</code>, <code>time-range-type=BEFORE_NOW</code>, <code>duration-in-mins=120</code>, and <code>metric-path=Business Transaction Performance|Business Transactions|ECommerce-Services|*|Average Response Time (ms)</code>. 120 minutes is inside the 0–1459-minute band, so values come at 1-minute granularity under the classic method. You get one result object per BT. A literal pipe inside a name needs a backslash escape, and <code>requests</code> encodes the separator pipes as <code>%7C</code>.</p></details>
+<p class="q">3. A raw-requests Webex script always counts 50 messages in a busy room. You rewrite it with the SDK and it prints nothing and sends no request. Explain both, and how each version handles 429.</p>
+<details><summary>Answer</summary><p>List Messages defaults to <code>max=50</code>, and the rest of the results sit behind <code>Link: rel="next"</code>, the only rel the docs guarantee. Follow <code>r.links["next"]["url"]</code> until it is absent. <code>api.messages.list()</code> returns a lazy <code>GeneratorContainer</code>, so nothing is sent until you iterate it (wrap it in <code>list()</code> or loop over it). For 429, raw code must sleep <code>Retry-After</code> seconds and retry. The SDK has <code>wait_on_rate_limit=True</code> by default, and <code>RateLimitError.retry_after</code> falls back to 15 s when the header is missing.</p></details>
+<p class="q">4. From a Python script, preview and then apply a description change on NSO device <code>ios0</code>, then sync-from it. Do it once over RESTCONF and once over MAAPI. What must be true for the MAAPI version to run at all?</p>
+<details><summary>Answer</summary><p><b>RESTCONF:</b> PATCH the device entry with <code>?dry-run=native</code> (or <code>xml</code> or <code>cli</code>), which leaves the CDB and the device untouched. Repeat the PATCH without the parameter to commit. Then <code>POST /restconf/data/tailf-ncs:devices/device=ios0/sync-from</code>, an action under <code>/data</code> per RFC 8040 §3.6 (⚠ path not tested).</p><p><b>MAAPI:</b> <code>single_write_trans('admin','python')</code> → <code>get_root</code> → set the leaf → <code>p = t.get_params(); p.dry_run_native(); t.apply_params(True, p)</code>, which returns a dict. Commit with <code>t.apply_params(True, t.get_params())</code>. For the action, open <code>Maapi()</code> with a <code>Session</code>, call <code>root.devices.device['ios0'].sync_from()</code>, and read <code>.result</code> / <code>.info</code>.</p><p>MAAPI needs <code>ncsrc</code> sourced (it sets <code>PYTHONPATH</code>) and a supported Python, and it connects to <code>127.0.0.1:4569</code> by default, so it runs on the NSO host.</p></details>
+<p class="q">5. (from 2026-11-24) What does each of these compare: <code>devices device r1 check-sync</code>, service <code>check-sync</code>, and service <code>deep-check-sync</code>?</p>
+<details><summary>Answer</summary><p>Device check-sync compares the device's signature or transaction ID with NSO's copy, and can report "unsupported". Service check-sync compares the FASTMAP output with the CDB and never contacts a device. Service deep-check-sync compares the service's forward diff with configuration fetched from the touched devices. Only deep-check-sync catches out-of-band edits. (Restated from the 11-24 page.)</p></details>
+<p class="q">6. (from 2026-11-25) Your script PATCHes a list entry that does not exist, and POSTs one that does. What does RFC 8040 say happens in each case, and which verb makes the script rerunnable?</p>
+<details><summary>Answer</summary><p>PATCH must not create its target, so it fails (404 is allowed). POST to an existing entry returns <code>409 Conflict</code>. PUT on the list-instance URI creates with 201 and replaces with 204, so PUT is the rerunnable verb. (Restated from the 11-25 page.)</p></details>
+
+<h2 id="deeper">Go deeper</h2>
+<h3>Cisco</h3>
+<ul>
+<li><a href="https://help.splunk.com/en/appdynamics-saas/extend-splunk-appdynamics/26.1.0/extend-splunk-appdynamics/splunk-appdynamics-apis/api-clients" target="_blank" rel="noopener">API Clients | AppDynamics SaaS</a><span class="b ok">✅</span> · AppD SaaS 26.1.0 · verified 2026-12-03. The OAuth client-credentials flow, token expiry, revoke and regenerate rules.</li>
+<li><a href="https://help.splunk.com/en/appdynamics-saas/extend-splunk-appdynamics/25.7.0/extend-splunk-appdynamics/splunk-appdynamics-apis/metric-and-snapshot-api" target="_blank" rel="noopener">Metric and Snapshot API | AppDynamics SaaS</a><span class="b ok">✅</span> · AppD SaaS 25.7.0 · verified 2026-12-03. The classic <code>metric-data</code> method: parameters, wildcards, time ranges, snapshots.</li>
+<li><a href="https://www.cisco.com/c/en/us/support/docs/security/endpoint-security-analytics-built-on-splunk/223150-configure-and-troubleshoot-appdynamics.html" target="_blank" rel="noopener">Configure and Troubleshoot AppDynamics API Client - Cisco</a><span class="b ok">✅</span> · TAC 223150, updated 2025-06-24 · verified 2026-12-03. Three real failures (401, empty result, the 24.10 content-type 500) and their fixes.</li>
+<li><a href="https://developer.webex.com/docs/rest-api-basics" target="_blank" rel="noopener">REST API Basics | Webex for Developers</a><span class="b ok">✅</span> · undated · verified 2026-12-03. Paging, 429 handling and limits, status codes, the partial-failure <code>errors</code> object.</li>
+<li><a href="https://nso-docs.cisco.com/guides/nso-6.5/development/core-concepts/northbound-apis/restconf-api#d5e1722" target="_blank" rel="noopener">RESTCONF API | NSO 6.5</a><span class="b ok">✅</span> · NSO 6.5 · verified 2026-12-03. The table of NSO-only query parameters (dry-run, commit-queue, label, rollback-id).</li>
+<li><a href="https://nso-docs.cisco.com/guides/nso-6.5/development/core-concepts/api-overview/python-api-overview" target="_blank" rel="noopener">Python API Overview | NSO 6.5</a><span class="b ok">✅</span> · NSO 6.5 · verified 2026-12-03. MAAPI/Maagic scripting, action requests with and without a transaction, and device-creation examples.</li>
+</ul>
+<h3>Standards</h3>
+<ul>
+<li><a href="https://www.rfc-editor.org/info/rfc8040/#section-3.6" target="_blank" rel="noopener">RFC 8040: RESTCONF Protocol, §3.6 Operation Resource</a><span class="b ok">✅</span> · RFC · verified 2026-12-03. Where actions live (under <code>/data</code>), how input/output are encoded, and the 204 for no output.</li>
+</ul>
+<h3>Third-party</h3>
+<ul>
+<li><a href="https://requests.readthedocs.io/en/latest/user/quickstart/#passing-parameters-in-urls" target="_blank" rel="noopener">Quickstart — Requests 2.34.2 documentation</a><span class="b ok">✅</span> · Requests 2.34.2 · verified 2026-12-03. <code>params</code> encoding, including list values that repeat the key (the AppD event pattern).</li>
+</ul>
+
+<footer>
+<p><b>Links:</b> 23 ✅ · 0 🔎 · 0 removed (30 external hrefs incl. repeats, 23 unique; all fetched today)</p>
+<p><b>⚠ Unverified claims on this page</b></p>
+<ul>
+<li>Exam task shape (provided script plus docs, combined observe/notify/act tasks) is inferred from the blueprint verbs.</li>
+<li>AppD: the JSON field names of the <code>metric-data</code> reply (taken from the documented XML element names); <code>+</code>-encoded spaces in <code>metric-path</code> being accepted; the events POST reply text; which method, <code>metric-data</code> or <code>metric-data-v2</code>, the exam tenant documents; the tenant URL form. All of these were tested only against the mock.</li>
+<li>Webex: the create-message status code and error texts (mock); whether <code>webexpythonsdk</code> or <code>webexteamssdk</code> is in the CWS <code>pyproject.toml</code>; snippet C was not executed because the SDK install was refused in this run.</li>
+<li>NSO: <code>tailf-ncs:devices/device=…</code> RESTCONF paths and the JSON reply shapes for dry-run and actions; the port and credentials of a fresh local install (the guide's examples use 8080 and admin/admin); snippet E was compiled only; the <code>ncs_cli</code> dry-run syntax; the <code>$NCS_DIR</code> path on the CWS.</li>
+<li>CWS package set (<code>uv pip list</code> output).</li>
+<li>Recall answers 5–6, restated from earlier pages.</li>
+</ul>
+<p><b>Tomorrow:</b> Fri 2026-12-04 · weekly review 10 (units 37–40: Catalyst Center + Intersight, Meraki + FDM, Dockerfile build basics, AppD + Webex + NSO). Next daily unit: Mon 2026-12-07 · unit 41 of 49 · 4.1.f–i Dockerfile runtime: workdir, env vars, .dockerignore, volumes.</p>
+</footer>
+</main>
+
+
+</body></html>
