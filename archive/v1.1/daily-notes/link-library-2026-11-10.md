@@ -1,0 +1,26 @@
+# Link library addendum — 2026-11-10 (unit 26, 5.4 Vault)
+(Merge into daily-notes/link-library.md; saved separately.)
+
+## Verified 2026-11-10
+All fetched via WebFetch this run (small-model summaries, no cross-host redirects reported). All URLs verbatim from this run's domain-restricted searches. developer.hashicorp.com pages are "latest" docs.
+
+- https://developer.hashicorp.com/vault/docs/secrets/kv | "KV - Secrets Engines" | 5.4 | latest (selector v1.16-v1.21) | ✅ | 2026-11-10 | search. v1 vs v2, default 10 versions, path table (data/ metadata/ undelete/ destroy/), -mount.
+- https://developer.hashicorp.com/vault/api-docs/secret/kv/kv-v2 | "KV - Secrets Engines - HTTP API" | 5.4 | latest | ✅ | 2026-11-10 | search. GET/POST data/, options.cas, delete, metadata, response shape data.data.
+- https://developer.hashicorp.com/vault/docs/secrets/kv/kv-v2/setup | "Set up the key/value v2 plugin" | 5.4 | latest | ✅ | 2026-11-10 | search. vault secrets enable -path=X kv-v2; dev mode v2 at demo/; max_versions/cas_required not on page.
+- https://developer.hashicorp.com/vault/docs/concepts/policies | "Policies" | 5.4 | latest | ✅ | 2026-11-10 | search. capabilities, * last char, + one segment, deny wins, default/root, KV v2 data/metadata, templated.
+- https://developer.hashicorp.com/vault/tutorials/policies/write-a-policy-using-api-docs | "Write a Vault policy using API documentation" | 5.4 | latest | ✅ | 2026-11-10 | search. Verb-to-capability, weather example. Does NOT mention -output-policy.
+- https://developer.hashicorp.com/vault/docs/auth/approle | "Use AppRole authentication" | 5.4 | latest | ✅ | 2026-11-10 | search. CLI setup, pull vs push, batch recommended; policies param name not on page.
+- https://developer.hashicorp.com/vault/api-docs/auth/approle | "AppRole Auth Method (API)" | 5.4 | latest | ✅ | 2026-11-10 | search. token_policies (policies deprecated), secret-id params, login. No X-Vault-Wrap-TTL content.
+- https://developer.hashicorp.com/vault/docs/auth/approle/approle-pattern?in=vault%2Fauth-methods | "Best practices for AppRole authentication" | 5.4 | latest | ✅ | 2026-11-10 | search (query string kept exactly as returned). Broker flow, wrapped secret_id, num_uses=1, CIDRs, audit alerts.
+- https://developer.hashicorp.com/vault/docs/concepts/response-wrapping | "Response Wrapping" | 5.4 | latest | ✅ | 2026-11-10 | search. cubbyhole, X-Vault-Wrap-TTL, -wrap-ttl, unwrap/lookup/rewrap, validation steps.
+- https://developer.hashicorp.com/vault/tutorials/get-started/introduction-tokens | "Introduction to tokens" | 5.4,5.5 | latest | ✅ | 2026-11-10 | search. hvs/hvb, periodic, accessor, revoke, root guidance, default TTL 32 d.
+- https://developer.hashicorp.com/vault/docs/agent-and-proxy/autoauth/methods/approle | "Auto-auth with AppRole" | 5.4 | latest | ✅ | 2026-11-10 | search. role_id_file_path, secret_id_file_path, remove_secret_id_file_after_reading default true.
+- https://developer.hashicorp.com/vault/docs/agent-and-proxy/agent/template | "Use Vault Agent templates" | 5.4 | latest | ✅ | 2026-11-10 | search. source/destination/contents/perms, .Data.data, static_secret_render_interval 5m.
+- https://developer.hashicorp.com/vault/docs/agent-and-proxy/agent/process-supervisor | "Run Vault Agent in process supervisor mode" | 5.4 | latest | ✅ | 2026-11-10 | search. env_template + exec, restart_on_secret_changes.
+- https://developer.hashicorp.com/vault/docs/agent-and-proxy/agent | "What is Vault Agent?" | 5.4 | latest | ✅ | 2026-11-10 | search. Fetched, not linked. Features, stanzas, vault agent -config.
+- https://developer.hashicorp.com/vault/docs/commands | "Vault CLI usage" | 5.4 | latest | ✅ | 2026-11-10 | search. env vars, -output-curl-string, -output-policy.
+- https://developer.hashicorp.com/vault/docs/commands/kv/get | "kv get - Command" | 5.4 | latest | ✅ | 2026-11-10 | search. -mount, -field, -format, -version.
+- https://docs.gitlab.com/ci/secrets/hashicorp_vault/ | "Use HashiCorp Vault secrets in GitLab CI/CD" | 5.4,1.3 | current (pin 18.4) | ✅ | 2026-11-10 | search. secrets:vault path@mount, id_tokens, VAULT_SERVER_URL, file default true, kv-v2 default; Premium/Ultimate.
+- BLOCKED (robots_disallowed, not dead): https://docs.ansible.com/projects/ansible/latest/collections/community/hashi_vault/hashi_vault_lookup.html (do not link; prefer search that returns it as 🔎 is not possible since fetch blocked; use plain text).
+- Search-result URLs seen, NOT fetched: https://developer.hashicorp.com/vault/tutorials/get-started/setup (dev server) ; https://developer.hashicorp.com/vault/tutorials/get-started/learn-cli ; https://developer.hashicorp.com/vault/tutorials/get-started/learn-http-api ; https://developer.hashicorp.com/vault/tutorials/vault-agent/agent-env-vars ; https://developer.hashicorp.com/vault/docs/commands/agent ; https://developer.hashicorp.com/vault/docs/secrets/kv/kv-v2/cookbook/read-data ; https://docs.gitlab.com/ci/secrets/hashicorp_vault_tutorial/ ; https://docs.gitlab.com/ci/secrets/id_token_authentication/ ; https://docs.ansible.com/projects/ansible/latest/collections/community/hashi_vault/index.html ; https://developer.hashicorp.com/vault/tutorials/auth-methods/approle
+- Tracker fetched 2026-11-10: no [x] items; 5.4 no notes; Vault 1.20 running on HORNLAB01; Kubernetes unbuilt.
