@@ -1,0 +1,19 @@
+# Link library addendum — 2026-11-02 (unit 21, 2.8.a-c Terraform)
+(Merge into daily-notes/link-library.md; saved separately.)
+
+## Verified 2026-11-02
+
+All fetched via WebFetch this run; final URL = URL listed. All came verbatim from search results or from hrefs reported on a fetched page.
+
+- https://developer.hashicorp.com/terraform/language/meta-arguments/for_each | "for_each meta-argument reference | Terraform | HashiCorp Developer" | 2.8.a | docs v1.17.x | ✅ | 2026-11-02 | search. map/set only, toset, known at plan time, no sensitive, no impure fn keys, chaining, count vs for_each.
+- https://developer.hashicorp.com/terraform/language/meta-arguments/count | "count meta-argument reference | Terraform" | 2.8.a | v1.17.x | ✅ | 2026-11-02 | harvested pattern sibling of for_each (PROVENANCE DEVIATION: URL constructed, fetched OK). count.index, known-before-remote-ops; no index-shift discussion.
+- https://developer.hashicorp.com/terraform/language/expressions/dynamic-blocks | "dynamic Blocks" | 2.8.a | v1.17.x | ✅ | 2026-11-02 | search. iterator, content, nesting, cannot generate lifecycle/provisioner.
+- https://developer.hashicorp.com/terraform/language/v1.10.x/values/variables | "Input Variables" | 2.8.c | v1.10.x | ✅ | 2026-11-02 | search. Type constraints, nullable, ephemeral (1.10+), precedence list, validation example; sensitive still cleartext in state.
+- https://developer.hashicorp.com/terraform/language/values/variables | "Use input variables to add module arguments" | 2.8.c | v1.17.x | ✅ | 2026-11-02 | harvested from 1.10.x page. 6-level precedence incl default; no nullable section.
+- https://developer.hashicorp.com/terraform/internals/graph | "Dependency Graph" | 2.8.b | v1.17.x | ✅ | 2026-11-02 | search. Node types, 9 build steps, depth-first walk, semaphore 10, -parallelism.
+- https://developer.hashicorp.com/terraform/cli/commands/graph | "terraform graph command" | 2.8.b | v1.17.x | ✅ | 2026-11-02 | search. -type plan|plan-refresh-only|plan-destroy|apply, -plan, -draw-cycles, -var, -var-file, dot -Tpng.
+- https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on | "depends_on meta-argument reference" | 2.8.b | v1.17.x | ✅ | 2026-11-02 | search. Last resort, list of references only, conservative plans.
+- https://developer.hashicorp.com/terraform/tutorials/configuration-language/dependencies | "Create resource dependencies" | 2.8.b | tutorial | ✅ | 2026-11-02 | search. Implicit vs explicit, parallel, destroy order; does not cover terraform graph.
+- https://github.com/CiscoDevNet/terraform-provider-aci/releases | "Releases · CiscoDevNet/terraform-provider-aci · GitHub" | 2.8,3.1 | provider v2.20.0 latest (lab 2.17.0) | ✅ | 2026-11-02 | search. 2.17.0 Plugin Framework migrations (aci_vrf, aci_any, aci_taboo_contract); 2.19.0 renames/deprecations; aci_rest_managed history. Most dates lack year.
+- Search-result URLs seen, NOT fetched/cited: https://developer.hashicorp.com/terraform/tutorials/0-13/dependencies ; https://developer.hashicorp.com/terraform/language/resources/configure ; https://developer.hashicorp.com/terraform/language/resources/syntax ; https://developer.hashicorp.com/terraform/language/data-sources ; https://developer.hashicorp.com/terraform/tutorials/state/resource-targeting?in=terraform%2Fstate ; https://developer.hashicorp.com/terraform/cli/commands/apply ; https://developer.hashicorp.com/terraform/language/block/data ; https://pkg.go.dev/github.com/CiscoDevNet/terraform-provider-aci/v2 ; https://github.com/CiscoDevNet/terraform-provider-aci/blob/master/aci/provider.go ; https://www.ciscolive.com/c/dam/r/ciscolive/emea/docs/2025/pdf/BRKDCN-2607.pdf. No registry.terraform.io ACI docs URL surfaced in search (domain-restricted search returned only github).
+- Tracker https://raw.githubusercontent.com/zerohorn/ccie_automation/main/blueprint-tracker.md fetched 2026-11-02: no [x] items; 2.8 notes as in history addendum.
