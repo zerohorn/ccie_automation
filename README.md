@@ -32,9 +32,9 @@ The v1.2 workstation image and Python package list aren't published yet. Until t
 | `lab_infra/` | Docker Compose stacks: Vault, TIG telemetry, GitLab |
 | `cml_labs/`, `lab_scripts/`, `bruno/` | CML topologies, lab control scripts, Bruno collections |
 | `workbooks/` | Self-made HTML workbooks (2.7 Ansible, 2.8 Terraform). The numbering is the same in v1.2 |
-| `docs/` | Daily study pages from the v1.1 daily-tutor task (2026-09-28 onward). v1.1 content; kept for reference |
+| `daily/` | v1.2 scheduled task output: Tue/Thu gap labs, Fri recall quizzes, an editable gap queue (see `daily/README.md`) |
 | `reference/` | v1.2 official documents |
-| `archive/v1.1/` | v1.1 blueprint tracker, exam topics, equipment list and release notes |
+| `archive/v1.1/` | v1.1 blueprint tracker, exam topics, equipment list, release notes, the v1.1 daily pages (`docs/`) and the v1.1 tutor's state (`daily-notes/`) |
 
 ###  Blogs/Websites/Misc Resources
 * https://mateuszfrak.com/tags/devnetexpert/
