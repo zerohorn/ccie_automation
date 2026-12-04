@@ -1,0 +1,280 @@
+<title>Recall Quiz Dec 4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: a study answer sheet, terse and exact
+   IDEA a planning-office checkpoint sheet with an exam answer booklet stapled behind it
+   PICTURE pace rows: required workbook items per week for each checkpoint block, today's block in brick
+   COLOUR stone ground, black ink, brick accent, white panels; night #171513
+   TYPE system sans, heavy titles, monospace only for code
+   LAYOUT title + verdict across the top, pace rows full width beneath; questions in one column of cards */
+:root{--bg:#e7e4df;--panel:#ffffff;--ink:#141210;--muted:#57524b;--rule:#c9c4bc;--accent:#c8371e;--accent-soft:#f3d6cf;--code:#f4f2ee;--ok:#1f6f43;--warn:#8a5a00;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:11}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ink);color:var(--bg)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:9px;font-size:14px}
+nav.toc a{color:var(--bg);text-decoration:none;font-weight:600}
+nav.toc a:hover,nav.toc a:focus-visible{text-decoration:underline}
+header{padding-block:28px 8px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:36px 0 12px;font-weight:800}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 18px}
+.meta div{padding:8px 10px 8px 0;font-size:14px}
+.meta b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.verdict{background:var(--panel);border-left:6px solid var(--ok);padding:14px 16px;margin:0 0 14px}
+.verdict strong{font-size:20px}
+.pace{background:var(--panel);border:1px solid var(--rule);padding:14px 16px 8px}
+.pace h3{margin:0 0 10px;font-size:16px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--rule);font-size:14px}
+.row:first-of-type{border-top:0}
+.row .lbl b{display:block;font-size:15px}
+.row .lbl span{color:var(--muted)}
+.bar{height:18px;background:var(--rule);position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--muted)}
+.row.now .bar i{background:var(--accent)}
+.row.now .lbl b::after{content:" ← now";color:var(--accent);font-weight:700}
+.val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+ul.tight{margin:10px 0 0;padding-left:20px}
+ul.tight li{margin:4px 0}
+.q{background:var(--panel);border:1px solid var(--rule);padding:14px 16px;margin:0 0 14px}
+.q .tag{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 6px}
+.q .tag span{color:var(--accent)}
+.q p{margin:6px 0}
+pre{background:var(--code);border:1px solid var(--rule);padding:10px 12px;overflow-x:auto;font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal;font-size:inherit}
+details{margin-top:10px;border-top:1px dashed var(--rule);padding-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:28px}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.why{color:var(--muted);font-size:15px}
+a{color:var(--accent)}
+.b{display:inline-block;font-size:12px;font-weight:700;padding:0 5px;margin-left:4px;border:1px solid currentColor;border-radius:3px;white-space:nowrap;vertical-align:1px}
+.b.v{color:var(--ok)}
+.b.i{color:var(--warn)}
+.warn{color:var(--warn);font-weight:600}
+.checks{background:var(--panel);border:1px solid var(--rule);padding:6px 16px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--rule);font-size:15px}
+.checks label:first-child{border-top:0}
+.checks input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+footer{margin:36px 0 0;padding-block:16px 40px;border-top:2px solid var(--ink);font-size:14px}
+footer p{margin:6px 0}
+@media (max-width:600px){.row{grid-template-columns:minmax(0,1fr) 3.8em}.row .bar{grid-column:1 / -1;grid-row:2}}
+</style>
+
+<nav class="toc" aria-label="Contents"><div class="wrap"><a href="#pace">Pace</a><a href="#ch2">Ch 2 questions</a><a href="#ch1">Ch 1 questions</a><a href="#pass2">Pass 2 check</a><a href="#audit">Links and flags</a></div></nav>
+
+<div class="wrap">
+<header>
+<h1>Recall Quiz, Friday 4 December 2026</h1>
+<div class="meta">
+<div><b>Type</b>Recall quiz, about 10 min</div>
+<div><b>Scope</b>Done items: Ch 1 (10), Ch 2 (4)</div>
+<div><b>Blueprint</b>2.1, 2.2, 2.3.a, 2.3.b, 5.5</div>
+<div><b>Exam</b>CCIE Automation v1.2</div>
+</div>
+</header>
+
+<section id="pace" aria-labelledby="pace-h">
+<h2 id="pace-h">Pace check: on track, 0 weeks behind</h2>
+<div class="verdict"><strong>On track.</strong> Ch 2 (4 of 7 done) opens the 2027-01-03 "Data models done" checkpoint: 20 items left (Ch 2, 3, 4, 6) in 4.3 weeks.</div>
+<div class="pace">
+<h3>Items per week each block needs</h3>
+<div class="row now"><div class="lbl"><b>Data models</b><span>20 items in 4.3 wk, to Jan 3</span></div><div class="bar"><i style="width:47%"></i></div><div class="val">4.7/wk</div></div>
+<div class="row"><div class="lbl"><b>Device automation</b><span>34 items in 4 wk, to Jan 31</span></div><div class="bar"><i style="width:85%"></i></div><div class="val">8.5/wk</div></div>
+<div class="row"><div class="lbl"><b>IaC and security</b><span>33 items in 4 wk, to Feb 28</span></div><div class="bar"><i style="width:83%"></i></div><div class="val">8.3/wk</div></div>
+<div class="row"><div class="lbl"><b>First pass done</b><span>28 items in 3 wk, to Mar 21</span></div><div class="bar"><i style="width:93%"></i></div><div class="val">9.3/wk</div></div>
+<p class="note">Tracker item counts (129 in scope) vs. plan checkpoints.</p>
+</div>
+<ul class="tight">
+<li><b>Push back:</b> January nearly doubles the rate. 6–7 items a week through the holidays banks a week of slack.</li>
+<li><b>No velocity data:</b> the Done column is blank for all 14 items. Log dates so next Friday measures your real rate.</li>
+<li>Plan rule: more than 2 weeks behind a checkpoint means moving the window to Aug–Oct 2027.</li>
+<li>No gap labs have run yet, so there are no gap-lab questions this week.</li>
+</ul>
+</section>
+
+<section id="ch2" aria-labelledby="ch2-h">
+<h2 id="ch2-h">Chapter 2: Flask-RESTX</h2>
+
+<div class="q"><p class="tag"><span>Q1</span> · Video 2a / Task 2.1 · 2.1</p>
+<pre><code>app = Flask(__name__)
+api = Api(app, version="1.0", title="Lab API", prefix="/api/v1")
+ns = api.namespace("devices")
+
+@ns.route("/&lt;string:hostname&gt;")
+class Device(Resource):
+    def get(self, hostname): ...</code></pre>
+<p>Which URL does a GET for <code>r1</code> use? Where are the Swagger UI and the spec served? What does <code>/api/v1/devices/r1/</code> return?</p>
+<details><summary>Answer</summary>
+<p><code>/api/v1/devices/r1</code>. UI at <code>/</code>, spec at <code>/api/v1/swagger.json</code>. The trailing-slash URL and <code>/api/v1/</code> both return 404.</p>
+<p class="why">Why: <code>prefix</code> covers resources and the spec; <code>doc</code> defaults to the root. Move it with <code>doc="/docs"</code>. <a href="https://flask-restx.readthedocs.io/en/latest/swagger.html#swagger-ui" target="_blank" rel="noopener">Flask-RESTX: Swagger UI</a><span class="b v">✅</span></p>
+</details></div>
+
+<div class="q"><p class="tag"><span>Q2</span> · Task 2.2 · 2.1</p>
+<pre><code>@ns.route("/")
+class Devices(Resource):
+    @ns.marshal_with(device, code=201)
+    def post(self):
+        return create_device(api.payload)</code></pre>
+<p>The test expects 201 and gets 200. Why? What's the one-line fix?</p>
+<details><summary>Answer</summary>
+<p><code>code=</code> only documents the status in Swagger. Return <code>create_device(api.payload), 201</code>.</p>
+<p class="why">Why: the docs' example pairs <code>code=201</code> with an explicit <code>, 201</code>. <a href="https://flask-restx.readthedocs.io/en/latest/swagger.html#the-api-marshal-with-decorator" target="_blank" rel="noopener">Flask-RESTX: The @api.marshal_with() decorator</a><span class="b v">✅</span></p>
+</details></div>
+
+<div class="q"><p class="tag"><span>Q3</span> · Task 2.3 · 2.1, 5.1.a</p>
+<pre><code>device = ns.model("Device", {
+    "hostname": fields.String(required=True),
+    "site":     fields.String(),
+    "mgmt_ip":  fields.String(required=True),
+})
+
+@ns.route("/")
+class Devices(Resource):
+    @ns.expect(device)
+    def post(self): ...</code></pre>
+<p><code>POST {"hostname": "r2"}</code> returns 201. Why? Give two fixes and the fixed response. Why does adding <code>app.config["RESTX_VALIDATE"] = True</code> at the end of the file change nothing?</p>
+<details><summary>Answer</summary>
+<p>Validation is off by default. Use <code>@ns.expect(device, validate=True)</code>, <code>Api(app, validate=True)</code>, or set <code>RESTX_VALIDATE</code> <em>before</em> <code>Api(app)</code>, which reads it once. Fixed:</p>
+<pre><code>400 {"errors": {"mgmt_ip": "'mgmt_ip' is a required property"},
+     "message": "Input payload validation failed"}</code></pre>
+<p class="why"><a href="https://flask-restx.readthedocs.io/en/latest/swagger.html#the-api-expect-decorator" target="_blank" rel="noopener">Flask-RESTX: The @api.expect() decorator</a><span class="b v">✅</span> · <a href="https://flask-restx.readthedocs.io/en/latest/configuration.html" target="_blank" rel="noopener">Configuration</a><span class="b v">✅</span></p>
+</details></div>
+
+<div class="q"><p class="tag"><span>Q4</span> · Task 2.3 · 2.1, 5.1</p>
+<p>The <code>get</code> handler uses <code>@ns.marshal_with(device)</code> with the Q3 model and returns the DB record <code>{"hostname": "r1", "mgmt_ip": "10.0.0.1", "password": "s3cret"}</code>. What JSON goes out?</p>
+<details><summary>Answer</summary>
+<p><code>{"hostname": "r1", "site": null, "mgmt_ip": "10.0.0.1"}</code></p>
+<p class="why">Why: fields outside the model are dropped (no password leak); missing ones become <code>null</code>. <code>skip_none=True</code> omits nulls; <code>default=</code> fills them. <a href="https://flask-restx.readthedocs.io/en/latest/marshalling.html#skip-fields-which-value-is-none" target="_blank" rel="noopener">Flask-RESTX: Response marshalling</a><span class="b v">✅</span></p>
+</details></div>
+
+<div class="q"><p class="tag"><span>Q5</span> · Task 2.3 · 5.5</p>
+<pre><code>authorizations = {"apikey": {"type": "apiKey", "in": "header", "name": "X-API-Key"}}
+api = Api(app, authorizations=authorizations, security="apikey")</code></pre>
+<p>Swagger shows a lock, but <code>curl</code> with no header gets 200. Why? Enforce the key so a missing or wrong one gets 401.</p>
+<details><summary>Answer</summary>
+<p><code>authorizations</code> only writes Swagger <code>securityDefinitions</code>. Enforce in code:</p>
+<pre><code>def require_key(f):
+    @wraps(f)
+    def wrapper(*a, **kw):
+        if not hmac.compare_digest(request.headers.get("X-API-Key", ""), API_KEY):
+            abort(401, "missing or invalid API key")
+        return f(*a, **kw)
+    return wrapper
+
+class Devices(Resource):
+    method_decorators = [require_key]</code></pre>
+<p class="why">Tested: no key 401, wrong key 401, right key 200. Load <code>API_KEY</code> from env or Vault. <a href="https://flask-restx.readthedocs.io/en/latest/swagger.html#documenting-authorizations" target="_blank" rel="noopener">Flask-RESTX: Documenting authorizations</a><span class="b v">✅</span></p>
+</details></div>
+</section>
+
+<section id="ch1" aria-labelledby="ch1-h">
+<h2 id="ch1-h">Chapter 1: Click, Typer, REST, GraphQL</h2>
+
+<div class="q"><p class="tag"><span>Q6</span> · Task 1.1 / Quiz 1 · 2.2</p>
+<pre><code>@click.command()
+@click.option("--host", required=True)
+@click.option("--fmt", type=click.Choice(["json", "yaml"]), default="json", show_default=True)
+def cli(host, fmt): ...</code></pre>
+<p>CI runs <code>cli --fmt json</code>, then <code>cli --host r1 --fmt xml</code>. Exit code and error line for each? And for <code>--help</code>?</p>
+<details><summary>Answer</summary>
+<p>Both exit 2: <code>Error: Missing option '--host'.</code> and <code>Error: Invalid value for '--fmt': 'xml' is not one of 'json', 'yaml'.</code> <code>--help</code> exits 0; <code>Abort</code> exits 1.</p>
+<p class="why"><a href="https://click.palletsprojects.com/en/stable/exceptions/#help-pages-and-exit-codes" target="_blank" rel="noopener">Click: Exception Handling and Exit Codes</a><span class="b v">✅</span></p>
+</details></div>
+
+<div class="q"><p class="tag"><span>Q7</span> · Task 1.3 · 2.2</p>
+<p>Requirement: <code>--token</code> reads <code>LAB_TOKEN</code>, else prompts with hidden input, and help shows the env var. Write the option. With <code>LAB_TOKEN</code> set <em>and</em> <code>--token cli</code> passed, which wins? Any prompt?</p>
+<details><summary>Answer</summary>
+<pre><code>@click.option("--token", envvar="LAB_TOKEN", prompt=True,
+              hide_input=True, show_envvar=True)</code></pre>
+<p>Command line beats env var, then <code>default_map</code>, then default. Click prompts only if neither command line nor env var gave a value: <code>cli</code> wins, no prompt.</p>
+<p class="why"><a href="https://click.palletsprojects.com/en/stable/options/#value-sources" target="_blank" rel="noopener">Click: Value sources</a><span class="b v">✅</span> · <a href="https://click.palletsprojects.com/en/stable/api/#click.Option" target="_blank" rel="noopener">click.Option</a><span class="b v">✅</span></p>
+</details></div>
+
+<div class="q"><p class="tag"><span>Q8</span> · Task 1.4 · 2.2</p>
+<pre><code>@click.group()
+@click.option("--base-url", default="https://sandbox.local")
+@click.pass_context
+def cli(ctx, base_url):
+    ctx.obj["base_url"] = base_url
+
+@cli.command()
+@click.pass_obj
+def show(obj):
+    click.echo(obj["base_url"])</code></pre>
+<p><code>cli show</code> crashes. Exception and fix? After the fix, why does <code>cli show --base-url https://x</code> fail?</p>
+<details><summary>Answer</summary>
+<p><code>TypeError: 'NoneType' object does not support item assignment</code>: <code>ctx.obj</code> starts as <code>None</code>. Call <code>ctx.ensure_object(dict)</code> first, or run <code>cli(obj={})</code>. Group options go before the subcommand; otherwise <code>Error: No such option '--base-url'.</code>, exit 2.</p>
+<p class="why"><a href="https://click.palletsprojects.com/en/stable/api/#click.Context.ensure_object" target="_blank" rel="noopener">Click: Context.ensure_object</a><span class="b v">✅</span></p>
+</details></div>
+
+<div class="q"><p class="tag"><span>Q9</span> · Task 1.5 · 2.2</p>
+<pre><code>@app.command()
+def main(hostname: str, port: int = 830, verbose: bool = False): ...</code></pre>
+<p><code>python app.py --hostname r1</code> fails. Error and right invocation? How do you make <code>--hostname</code> a required option?</p>
+<details><summary>Answer</summary>
+<p><code>No such option: --hostname</code>, exit 2. No default makes a required positional argument; a default makes an option; a bool makes <code>--verbose/--no-verbose</code>. Run <code>python app.py r1 --port 22 --verbose</code>. Required option: <code>hostname: Annotated[str, typer.Option()]</code>, no default.</p>
+<p class="why"><a href="https://typer.tiangolo.com/tutorial/first-steps/#what-is-a-cli-argument" target="_blank" rel="noopener">Typer: First Steps</a><span class="b v">✅</span> · <a href="https://typer.tiangolo.com/tutorial/options/required/" target="_blank" rel="noopener">Required CLI Options</a><span class="b v">✅</span></p>
+</details></div>
+
+<div class="q"><p class="tag"><span>Q10</span> · Task 1.2 · 2.3.a</p>
+<pre><code>r = requests.post(f"{base}/api/v1/devices", data={"hostname": "r1"}, headers=auth)
+print(r.json())</code></pre>
+<p>The API returns 415 and the script prints the error as if it worked. Two bugs?</p>
+<details><summary>Answer</summary>
+<p><code>data=</code> form-encodes the dict; <code>json=</code> serializes it and sets <code>Content-Type: application/json</code> (ignored if <code>data</code> or <code>files</code> is also passed). And decodable JSON isn't success: call <code>r.raise_for_status()</code>, which raises <code>415 Client Error: Unsupported Media Type</code>.</p>
+<p class="why"><a href="https://requests.readthedocs.io/en/latest/user/quickstart/#more-complicated-post-requests" target="_blank" rel="noopener">Requests: Quickstart</a><span class="b v">✅</span> · <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.5.16" target="_blank" rel="noopener">RFC 9110 §15.5.16, 415</a><span class="b v">✅</span></p>
+</details></div>
+
+<div class="q"><p class="tag"><span>Q11</span> · Video 1b / Task 1.7 · 2.3.b</p>
+<pre><code>r = requests.post(GQL_URL, json={"query": q, "variables": v}, headers=h)
+if r.status_code == 200:
+    for d in r.json()["data"]["device_list"]:
+        click.echo(d["name"])</code></pre>
+<p>The server answers <code>application/json</code>. A typo in <code>q</code> (<code>hostname</code> for <code>name</code>) gives <code>KeyError: 'data'</code>. Why doesn't the status check catch it? What should the code check?</p>
+<details><summary>Answer</summary>
+<p>Legacy <code>application/json</code> servers may send 2xx for validation errors. The body holds <code>"errors": [{"message": "Cannot query field 'hostname' on type 'Device'. Did you mean 'name'?"}]</code> and no <code>data</code> key, since execution never started. Check <code>body.get("errors")</code> first and raise <code>click.ClickException</code>.</p>
+<p class="why"><a href="https://graphql.org/learn/serving-over-http/#status-codes" target="_blank" rel="noopener">GraphQL: Serving over HTTP, Status Codes</a><span class="b v">✅</span></p>
+</details></div>
+
+<div class="q"><p class="tag"><span>Q12</span> · Task 1.6 · 2.3.b</p>
+<p>Bruno Query: <code>{ device_list(name: $name) { id name } }</code>; Variables: <code>{"name": "r1"}</code>. Response: <code>Variable '$name' is not defined.</code> Fix it. If the argument is <code>String!</code>, what does declaring <code>$name: String</code> do?</p>
+<details><summary>Answer</summary>
+<p>Declare it in the operation signature; the <code>{ }</code> shorthand can't: <code>query DeviceByName($name: String!) { ... }</code>. The pane only supplies values. A nullable declaration fails: <code>Variable '$name' of type 'String' used in position expecting type 'String!'.</code></p>
+<p class="why"><a href="https://graphql.org/learn/queries/#variables" target="_blank" rel="noopener">GraphQL: Queries, Variables</a><span class="b v">✅</span> · <a href="https://docs.usebruno.com/send-requests/graphql/graphql-variables" target="_blank" rel="noopener">Bruno: GraphQL Variables</a><span class="b v">✅</span></p>
+</details></div>
+</section>
+
+<section id="pass2" aria-labelledby="pass2-h">
+<h2 id="pass2-h">Pass 2 self-check</h2>
+<p>Tick anything you missed, peeked at, or spent over 2 minutes on, then note Pass 2 on that row in <code>workbook-tracker.md</code>.</p>
+<div class="checks">
+<label><input type="checkbox" id="p2-21">Task 2.1 API routes (Q1)</label>
+<label><input type="checkbox" id="p2-22">Task 2.2 Request methods (Q2)</label>
+<label><input type="checkbox" id="p2-23">Task 2.3 Flask-RESTX features (Q3–Q5)</label>
+<label><input type="checkbox" id="p2-13">Tasks 1.1, 1.3 Click options (Q6–Q7)</label>
+<label><input type="checkbox" id="p2-14">Task 1.4 Click context (Q8)</label>
+<label><input type="checkbox" id="p2-15">Task 1.5 Typer (Q9)</label>
+<label><input type="checkbox" id="p2-12">Task 1.2 RESTful JSON API (Q10)</label>
+<label><input type="checkbox" id="p2-16">Tasks 1.6–1.7 GraphQL (Q11–Q12)</label>
+</div>
+<p class="note">Checkboxes don't save.</p>
+</section>
+
+<footer id="audit">
+<p><b>Links: 17 ✅ · 1 🔎 · 0 removed</b> (✅ fetched this run, anchors confirmed; 🔎 JavaScript-only page, matched in this run's search).</p>
+<p><b>Run against:</b> Python 3.13.18 (pin 3.13.9), click 8.5.1 (docs 8.6.x), typer 0.29.3, Flask 3.1.3, flask-restx 1.3.2 (docs 1.1.1.dev), requests 2.34.2, graphql-core 3.3.2. Every snippet and error string here ran.</p>
+<p class="warn">⚠ Unverified, so test in the lab:</p>
+<ul class="tight">
+<li>Workstation versions are unpublished; error wording (Typer, graphql-core quoting) varies by version.</li>
+<li>Q11 status behavior not tested against NetBox 4.5.8.</li>
+<li>Bruno pane names from docs; app not run.</li>
+</ul>
+<p><b>v1.2 package list:</b> not visible yet; the page renders only in JavaScript (<a href="https://ciscolearningservices.my.site.com/cln/s/article/CCIE-Automation-v1-2-Equipment-and-Software-List" target="_blank" rel="noopener">CCIE Automation (v1.2) Equipment and Software List</a><span class="b i">🔎</span>) and search shows no pyproject.toml or uv.lock. MCP SDK stays unpinned.</p>
+<p><b>Next:</b> gap lab Tue 8 Dec, 2.4-core (MCP server fundamentals), with a JSON Schema/OpenAPI primer unless Ch 2 is done by then.</p>
+</footer>
+</div>
