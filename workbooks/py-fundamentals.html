@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Fundamentals Workbook</title>
+<style>
+  /* VOICE: lab workbook, terse. IDEA: the field notebook you keep next to the CWS.
+     PICTURE: the operations matrix. COLOUR/TYPE: repo workbook template (dark, system sans).
+     LAYOUT: Part A reference, Part B drills with collapsed hints/solutions. */
+  :root {
+    --bg: #0f1115; --panel: #171a21; --border: #2a2e38; --text: #dfe3ea; --muted: #9aa3b2;
+    --accent: #4fb0ff; --hint: #d9a441; --solution: #4caf7d; --code-bg: #0b0d11; --warn: #e5736b;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; padding: 0 16px 60px; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55; font-size: 16px; overflow-x: clip; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+  header { padding: 28px 0 16px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+  h1 { font-size: 1.6rem; margin: 0 0 6px; line-height: 1.15; }
+  .meta { color: var(--muted); font-size: 0.92rem; }
+  .meta strong { color: var(--text); }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
+  nav.toc a { color: var(--accent); text-decoration: none; font-size: 0.86rem; border: 1px solid var(--border);
+    border-radius: 999px; padding: 4px 11px; }
+  nav.toc a:hover, nav.toc a:focus-visible { border-color: var(--accent); }
+  html { scroll-padding-top: 16px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 4px; margin: 14px 0; font-size: 0.94rem; color: var(--muted); }
+  .note strong { color: var(--text); }
+  .note.warn { border-left-color: var(--hint); }
+  a { color: var(--accent); }
+</style>
+
+<header>
+  <h1>Python fundamentals for the lab: types, the dot, and JSON</h1>
+  <div class="meta">
+    <strong>Target:</strong> <code>python3</code> on the CWS. Drills 1–10 run offline; the stretch task uses Cat8000V RESTCONF in CML &nbsp;·&nbsp;
+    <strong>Feeds:</strong> every Python-based v1.2 item: 2.1, 2.2, 2.3, 2.4, 3.1, 3.3 and the Python side of 1.2 and 5.x
+  </div>
+  <nav class="toc" aria-label="Sections">
+    <a href="#toolkit">A0 Toolkit</a><a href="#types">A1 Types</a><a href="#matrix">A2 Operations matrix</a>
+    <a href="#dot">A3 The dot</a><a href="#json">A4 JSON</a><a href="#errors">A5 Error decoder</a>
+    <a href="#docsmap">A6 Docs map</a><a href="#drills">Part B drills</a><a href="#recall">Recall check</a><a href="#next">What's next</a>
+  </nav>
+</header>
+
+<div class="note warn">
+  <strong>How to use this.</strong> Part A is reference: read it once, then use it to look things up. Part B is what fixes recall. Type every solution yourself, with no copy and paste.
+  Two drills per session works well. Write down every drill where you opened <em>Solution</em>, and redo it cold two days later.
+  If you only read Part A, you'll forget it in the same places as before.
+</div>
+
+<div class="note">
+  <strong>Docs on exam day.</strong> The workbook README notes that the lab is closed-book: you work against a curated internal docs site, not the open internet. So the <code>docs.python.org</code> URLs below won't be the URLs you see on exam day.
+  The pages and sections are the same Sphinx docs, so learn the <strong>path</strong> column (<em>page › section</em>), not the URL.
+  Two things always work with no docs site at all: <code>help()</code>/<code>dir()</code> in the interpreter, and the <code>help("TOPIC")</code> pages in A0, which contain the full Built-in Types text.
+  Ubuntu 24.04's system Python is 3.12. Everything here works on 3.9+. All code on this page was run on Python 3.12.13 with requests 2.34.2.
+</div>
+
+<style>
+  h2 { font-size: 1.2rem; margin-top: 38px; padding-bottom: 6px; border-bottom: 1px solid var(--border); line-height: 1.25; }
+  h2 .num { display: inline-block; background: var(--accent); color: #0b0d11; font-weight: 700; border-radius: 4px; padding: 1px 8px; margin-right: 8px; font-size: 0.85rem; vertical-align: 2px; }
+  h3 { font-size: 0.95rem; margin: 18px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .part { margin: 48px 0 0; font-size: 1.45rem; color: var(--accent); }
+  ul, ol { padding-left: 22px; margin: 8px 0; }
+  li { margin: 4px 0; }
+  code { background: var(--code-bg); padding: 1px 6px; border-radius: 3px; font-size: 0.88em; font-family: "SF Mono", Consolas, Menlo, monospace; overflow-wrap: anywhere; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; overflow-x: auto; font-size: 0.84rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; overflow-wrap: normal; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.88rem; margin: 10px 0; }
+  th, td { border: 1px solid var(--border); padding: 7px 9px; vertical-align: top; text-align: left; }
+  th { background: var(--panel); color: var(--muted); font-weight: 600; }
+  td code { font-size: 0.86em; }
+  .matrix td:first-child { color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .tag { display: inline-block; font-size: 0.68rem; font-weight: 700; border-radius: 3px; padding: 0 5px; margin-left: 3px; vertical-align: 1px; letter-spacing: 0.02em; }
+  .tag.new { background: rgba(76,175,125,0.18); color: var(--solution); }
+  .tag.ip { background: rgba(229,115,107,0.18); color: var(--warn); }
+  .docs { font-size: 0.88rem; }
+  .path { color: var(--muted); font-size: 0.85rem; }
+  .task-block { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; margin-bottom: 8px; }
+  @media (max-width: 600px) { table { font-size: 13px; } th, td { padding: 6px; } }
+</style>
+
+<h2 class="part">Part A: Reference</h2>
+
+<h2 id="toolkit"><span class="num">A0</span>Inspect before you type</h2>
+<p>Most "I forgot how" moments come down to one thing: you don't know what type you're holding. Find that out before you go to the docs.</p>
+<pre><code>Stuck on a line?
+  │
+  ├─ What IS it?            type(x)
+  ├─ What's INSIDE it?      print(json.dumps(x, indent=2))      # or: import pprint; pprint.pp(x)
+  ├─ What can it DO?        [m for m in dir(x) if not m.startswith("_")]
+  ├─ HOW does that work?    help(x.split)   help(str.split)   help(dict.get)
+  └─ Still unsure?          that TYPE's docs page (A6 docs map)</code></pre>
+<h3>Work inside the running script, not by guesswork</h3>
+<ul>
+  <li><code>python3 -i script.py</code> runs the script, then leaves you at <code>&gt;&gt;&gt;</code> with every variable still live, even after a crash. This is the fastest way to explore an API response.</li>
+  <li><code>breakpoint()</code> pauses mid-script in pdb: <code>p var</code> prints, <code>pp var</code> pretty-prints, <code>n</code> next line, <code>c</code> continue, <code>q</code> quit.</li>
+</ul>
+<h3>Offline docs inside the interpreter</h3>
+<p>These <code>help()</code> topics hold the <em>same text</em> as the web docs sections. Press <code>q</code> to quit and <code>/word</code> to search.</p>
+<div class="scroll"><table>
+  <tr><th>Type this</th><th>You get this docs section</th></tr>
+  <tr><td><code>help("STRINGMETHODS")</code></td><td>Built-in Types › String Methods</td></tr>
+  <tr><td><code>help("LISTS")</code></td><td>Built-in Types › Mutable Sequence Types (append, extend, insert, pop, remove…)</td></tr>
+  <tr><td><code>help("SEQUENCES")</code></td><td>Built-in Types › Sequence Types: list, tuple, range</td></tr>
+  <tr><td><code>help("DICTIONARIES")</code></td><td>Built-in Types › Mapping Types: dict</td></tr>
+  <tr><td><code>help("SLICINGS")</code> · <code>help("TRUTHVALUE")</code></td><td>Slicing syntax · Truth Value Testing</td></tr>
+  <tr><td><code>help("FORMATTING")</code></td><td>string › Format String Syntax (the <code>{x:&lt;20}</code> format spec for f-strings)</td></tr>
+  <tr><td><code>help(set)</code> · <code>help(json)</code> · <code>help(json.dumps)</code></td><td>Docstrings (there's no SETS topic)</td></tr>
+</table></div>
+<p class="docs">Docs: <a href="https://docs.python.org/3/library/functions.html#dir">dir()</a> · <a href="https://docs.python.org/3/library/functions.html#help">help()</a> · <a href="https://docs.python.org/3/library/functions.html#type">type()</a> · <a href="https://docs.python.org/3/library/pprint.html#pprint.pp">pprint.pp</a> · <a href="https://docs.python.org/3/using/cmdline.html#cmdoption-i">python3 -i</a> · <a href="https://docs.python.org/3/library/functions.html#breakpoint">breakpoint()</a> · <a href="https://docs.python.org/3/library/pdb.html#debugger-commands">pdb commands</a> · <a href="https://docs.python.org/3/tutorial/modules.html#tut-dir">Tutorial: the dir() function</a></p>
+
+<h2 id="types"><span class="num">A1</span>The types you'll actually touch</h2>
+<div class="scroll"><table>
+  <tr><th>Type</th><th>Literal</th><th>Mutable?</th><th>Access by</th><th>JSON equivalent</th><th>Typical lab use</th></tr>
+  <tr><td><code>str</code></td><td><code>"Gi1"</code></td><td>No</td><td>position <code>s[0]</code></td><td>string</td><td>hostnames, URLs, CLI output</td></tr>
+  <tr><td><code>int</code> / <code>float</code></td><td><code>10</code> / <code>1.5</code></td><td>No</td><td>n/a</td><td>number</td><td>VLAN IDs, ports, counters</td></tr>
+  <tr><td><code>bool</code></td><td><code>True</code> / <code>False</code></td><td>No</td><td>n/a</td><td><code>true</code> / <code>false</code></td><td><code>"enabled": true</code></td></tr>
+  <tr><td><code>None</code></td><td><code>None</code></td><td>n/a</td><td>n/a</td><td><code>null</code></td><td>missing values, <code>.get()</code> misses</td></tr>
+  <tr><td><code>list</code></td><td><code>[10, 20]</code></td><td><strong>Yes</strong></td><td>position <code>l[0]</code></td><td>array</td><td>device lists, <code>"response": [...]</code></td></tr>
+  <tr><td><code>tuple</code></td><td><code>(10, 20)</code> · one item: <code>(10,)</code></td><td>No</td><td>position</td><td>array</td><td>fixed records, pairs from <code>d.items()</code></td></tr>
+  <tr><td><code>dict</code></td><td><code>{"ip": "10.1.1.1"}</code></td><td><strong>Yes</strong></td><td>key <code>d["ip"]</code></td><td>object</td><td>JSON bodies, payloads, headers</td></tr>
+  <tr><td><code>set</code></td><td><code>{10, 20}</code> · empty: <code>set()</code></td><td><strong>Yes</strong></td><td>membership only</td><td>none (not serializable)</td><td>dedupe, desired-vs-actual diffs</td></tr>
+</table></div>
+<ul>
+  <li><strong>Falsy values:</strong> <code>""</code>, <code>[]</code>, <code>{}</code>, <code>set()</code>, <code>0</code>, <code>None</code>. So <code>if not intfs:</code> means "is the list empty?". Note that the string <code>"False"</code> is truthy.</li>
+  <li>Test for None with <code>if x is None:</code>, not <code>== None</code>.</li>
+  <li><code>{}</code> is an empty <strong>dict</strong>, not an empty set.</li>
+</ul>
+<p class="docs">Docs: <a href="https://docs.python.org/3/library/stdtypes.html">Built-in Types</a> · <a href="https://docs.python.org/3/library/stdtypes.html#truth">Truth Value Testing</a> · <a href="https://docs.python.org/3/library/stdtypes.html#bltin-null-object">The Null Object</a> · <a href="https://docs.python.org/3/glossary.html#term-mutable">Glossary: mutable</a> · <a href="https://docs.python.org/3/glossary.html#term-immutable">immutable</a></p>
+
+<h2 id="matrix"><span class="num">A2</span>Operations matrix: create, read, add, combine, remove</h2>
+<p><span class="tag new">NEW</span> returns a new object, so you must assign it: <code>s = s.strip()</code>. &nbsp;<span class="tag ip">IN PLACE</span> changes the object and returns <code>None</code>, so never assign it: <code>l.append(x)</code>.</p>
+<div class="scroll"><table class="matrix">
+  <tr><th>Operation</th><th>str</th><th>list</th><th>dict</th><th>set</th></tr>
+  <tr><td>Create empty</td><td><code>""</code></td><td><code>[]</code></td><td><code>{}</code></td><td><code>set()</code></td></tr>
+  <tr><td>Build from other</td><td><code>str(10)</code></td><td><code>list(x)</code> · <code>s.split(",")</code></td><td><code>dict(zip(keys, vals))</code></td><td><code>set(vlan_list)</code></td></tr>
+  <tr><td>Read one</td><td><code>s[0]</code> · <code>s[-1]</code></td><td><code>l[0]</code> · <code>l[-1]</code></td><td><code>d["k"]</code> (KeyError if missing)<br><code>d.get("k", default)</code></td><td>none; test with <code>in</code></td></tr>
+  <tr><td>Read a range</td><td><code>s[2:5]</code></td><td><code>l[1:3]</code></td><td>n/a</td><td>n/a</td></tr>
+  <tr><td>Add one</td><td><code>s + "x"</code><span class="tag new">NEW</span></td><td><code>l.append(x)</code><span class="tag ip">IN PLACE</span><br><code>l.insert(0, x)</code><span class="tag ip">IN PLACE</span></td><td><code>d["k"] = v</code></td><td><code>st.add(x)</code><span class="tag ip">IN PLACE</span></td></tr>
+  <tr><td>Combine</td><td><code>a + b</code> · <code>f"{a}-{b}"</code><br><code>"-".join(parts)</code><span class="tag new">NEW</span></td><td><code>l1 + l2</code><span class="tag new">NEW</span><br><code>l1.extend(l2)</code><span class="tag ip">IN PLACE</span></td><td><code>{**d1, **d2}</code> · <code>d1 | d2</code><span class="tag new">NEW</span><br><code>d1.update(d2)</code><span class="tag ip">IN PLACE</span><br>right side wins on duplicate keys</td><td><code>a | b</code><span class="tag new">NEW</span><br><code>a.update(b)</code><span class="tag ip">IN PLACE</span></td></tr>
+  <tr><td>Change one</td><td><code>s.replace("old", "new")</code><span class="tag new">NEW</span></td><td><code>l[0] = x</code></td><td><code>d["k"] = new</code></td><td>remove, then add</td></tr>
+  <tr><td>Remove</td><td><code>s.strip()</code> · <code>s.replace("x", "")</code><br><code>s.removeprefix("ietf-interfaces:")</code><span class="tag new">NEW</span></td><td><code>l.remove(x)</code>: first match only, ValueError if absent<br><code>l.pop()</code> / <code>l.pop(i)</code>: <strong>returns</strong> the item<br><code>del l[i]</code></td><td><code>d.pop("k")</code>: <strong>returns</strong> the value, KeyError if absent<br><code>d.pop("k", None)</code>: safe<br><code>del d["k"]</code></td><td><code>st.discard(x)</code>: safe<br><code>st.remove(x)</code>: KeyError if absent</td></tr>
+  <tr><td>Membership</td><td><code>"Gi" in s</code> (substring)</td><td><code>x in l</code></td><td><code>"k" in d</code> (<strong>keys only</strong>)</td><td><code>x in st</code></td></tr>
+  <tr><td>Size</td><td colspan="4"><code>len(x)</code> works on all of them. It's a function, not a method.</td></tr>
+  <tr><td>Loop</td><td><code>for line in s.splitlines():</code></td><td><code>for x in l:</code><br><code>for i, x in enumerate(l):</code></td><td><code>for k, v in d.items():</code><br>(<code>for k in d:</code> gives keys only)</td><td><code>for x in st:</code></td></tr>
+  <tr><td>Sort</td><td><code>sorted(s)</code> → list of chars</td><td><code>l.sort()</code><span class="tag ip">IN PLACE</span><br><code>sorted(l)</code><span class="tag new">NEW</span></td><td><code>sorted(d)</code> → sorted list of keys</td><td><code>sorted(st)</code> → list</td></tr>
+  <tr><td>Find position</td><td><code>s.find("x")</code> (−1 if absent)<br><code>s.index("x")</code> (ValueError)</td><td><code>l.index(x)</code></td><td>n/a</td><td>n/a</td></tr>
+  <tr><td>Copy</td><td>not needed (immutable)</td><td><code>l.copy()</code> (shallow)</td><td><code>d.copy()</code> (shallow)<br><code>copy.deepcopy(d)</code> for nested data</td><td><code>st.copy()</code></td></tr>
+  <tr><td>Docs</td><td><a href="https://docs.python.org/3/library/stdtypes.html#string-methods">String Methods</a></td><td><a href="https://docs.python.org/3/library/stdtypes.html#typesseq-mutable">Mutable Sequence Types</a> · <a href="https://docs.python.org/3/tutorial/datastructures.html#tut-morelists">More on Lists</a></td><td><a href="https://docs.python.org/3/library/stdtypes.html#typesmapping">Mapping Types: dict</a></td><td><a href="https://docs.python.org/3/library/stdtypes.html#types-set">Set Types</a></td></tr>
+</table></div>
+<p class="path"><code>d1 | d2</code> and <code>str.removeprefix()</code> need Python 3.9+. Tuples behave like read-only lists: index, slice, <code>in</code>, <code>len</code>, and <code>t1 + t2</code> for a new tuple.</p>
+
+<h3>Conversions you reach for constantly</h3>
+<div class="scroll"><table>
+  <tr><th>You have</th><th>You want</th><th>Code</th></tr>
+  <tr><td><code>"10"</code></td><td><code>10</code></td><td><code>int("10")</code> (<code>int("10.5")</code> raises ValueError)</td></tr>
+  <tr><td><code>10</code></td><td><code>"10"</code></td><td><code>str(10)</code> or <code>f"{10}"</code></td></tr>
+  <tr><td>CLI output block</td><td>list of lines</td><td><code>output.splitlines()</code></td></tr>
+  <tr><td><code>"Gi1   up   up"</code></td><td>fields</td><td><code>line.split()</code>: no argument means any run of whitespace, with no empty strings</td></tr>
+  <tr><td><code>"a,b,,c"</code></td><td>fields</td><td><code>.split(",")</code> → <code>['a', 'b', '', 'c']</code> (an explicit separator keeps empty fields)</td></tr>
+  <tr><td><code>"Gi1/0/1"</code></td><td>split once</td><td><code>.split("/", 1)</code> → <code>['Gi1', '0/1']</code></td></tr>
+  <tr><td>list of str</td><td><code>"a,b,c"</code></td><td><code>",".join(items)</code></td></tr>
+  <tr><td>list of int</td><td><code>"10,20"</code></td><td><code>",".join(str(v) for v in vlans)</code></td></tr>
+  <tr><td>two lists</td><td>dict</td><td><code>dict(zip(names, ips))</code></td></tr>
+  <tr><td>dict</td><td>keys / pairs</td><td><code>list(d)</code> · <code>list(d.items())</code> → list of (key, value) tuples</td></tr>
+  <tr><td>list with duplicates</td><td>deduped</td><td>keep order: <code>list(dict.fromkeys(items))</code> · order doesn't matter: <code>set(items)</code></td></tr>
+  <tr><td><code>"r1.lab.local"</code></td><td><code>"r1"</code></td><td><code>.split(".")[0]</code> or <code>.partition(".")[0]</code></td></tr>
+</table></div>
+<p class="docs">Docs: <a href="https://docs.python.org/3/library/stdtypes.html#str.split">str.split</a> · <a href="https://docs.python.org/3/library/stdtypes.html#str.join">str.join</a> · <a href="https://docs.python.org/3/library/stdtypes.html#str.splitlines">str.splitlines</a> · <a href="https://docs.python.org/3/library/stdtypes.html#typesseq-common">Common Sequence Operations</a> (slicing, <code>in</code>, <code>len</code>) · <a href="https://docs.python.org/3/library/stdtypes.html#dict-views">Dictionary view objects</a> · <a href="https://docs.python.org/3/library/functions.html#zip">zip()</a> · <a href="https://docs.python.org/3/library/functions.html#enumerate">enumerate()</a> · <a href="https://docs.python.org/3/library/functions.html#sorted">sorted()</a> · <a href="https://docs.python.org/3/tutorial/datastructures.html#tut-loopidioms">Looping Techniques</a></p>
+
+<style>
+  .dotgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 12px 0; }
+  .dotcard { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+  .dotcard .ex { font-family: "SF Mono", Consolas, Menlo, monospace; font-size: 1.02rem; color: var(--text); margin: 2px 0 6px; }
+  .dotcard .ex b { color: var(--accent); }
+  .dotcard .what { font-size: 0.9rem; }
+  .dotcard .where { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+  .dotcard h4 { margin: 0; font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+</style>
+<h2 id="dot"><span class="num">A3</span>The dot: read what's on its left first</h2>
+<p>The dot means "look this up inside the thing on my left." <strong>What</strong> it looks up depends on what's on the left. Name that first, and you'll know which docs page to open.</p>
+<div class="dotgrid">
+  <div class="dotcard"><h4>Left side is a module</h4><div class="ex"><b>json</b>.loads(raw)</div><div class="what">The <code>loads</code> function that lives in the <code>json</code> module. It needs <code>import json</code> first.</div><div class="where">Look up: the module's page (json)</div></div>
+  <div class="dotcard"><h4>Object + parentheses</h4><div class="ex"><b>line</b>.strip()</div><div class="what">A <strong>method</strong>: a function that belongs to that object's type. <code>strip</code> exists because <code>line</code> is a str.</div><div class="where">Look up: the type's page (Built-in Types › String Methods)</div></div>
+  <div class="dotcard"><h4>Object, no parentheses</h4><div class="ex"><b>resp</b>.status_code</div><div class="what">An <strong>attribute</strong>: data stored on the object. Don't call it: <code>resp.status_code()</code> → <code>TypeError: 'int' object is not callable</code>.</div><div class="where">Look up: the class's page (requests › Response)</div></div>
+  <div class="dotcard"><h4>Left side is a class</h4><div class="ex"><b>dict</b>.fromkeys(vlans)</div><div class="what">A method looked up on the class itself. The docs name <em>every</em> method this way: <code>str.split</code> in the docs means you call <code>my_string.split()</code>.</div><div class="where">Look up: same type page</div></div>
+</div>
+
+<h3>Function or method?</h3>
+<pre><code>Works on many different types?   → built-in FUNCTION, object goes inside the parentheses:
+                                    len(x)  sorted(x)  type(x)  isinstance(x, dict)  str(x)  int(x)
+                                    list(x)  sum(x)  min(x)  max(x)  enumerate(x)  zip(a, b)  print(x)
+
+Specific to one type's shape?    → METHOD, object goes left of the dot:
+                                    line.split()  vlans.append(40)  d.items()  d.get("k")  resp.json()
+
+Not sure?                        → if it's in dir(x), it's x.name(...). If not, it's a built-in
+                                    function or it lives in a module (json.dumps, os.getenv).</code></pre>
+
+<h3>The return rule (the #1 source of silent bugs)</h3>
+<div class="scroll"><table>
+  <tr><th></th><th>Immutable: <code>str</code>, <code>int</code>, <code>float</code>, <code>tuple</code></th><th>Mutable: <code>list</code>, <code>dict</code>, <code>set</code></th></tr>
+  <tr><td>Methods…</td><td>return a <strong>new</strong> object; the original never changes</td><td>change the object <strong>in place</strong> and return <code>None</code></td></tr>
+  <tr><td>So write</td><td><code>s = s.strip()</code> · <code>name = name.upper()</code></td><td><code>vlans.append(40)</code> · <code>d.update(other)</code> (no <code>=</code>)</td></tr>
+  <tr><td>Classic bug</td><td><code>s.strip()</code> on its own line: nothing happens and there's <strong>no error</strong></td><td><code>vlans = vlans.append(40)</code>: <code>vlans</code> is now <code>None</code> and it crashes later</td></tr>
+</table></div>
+<p>Exceptions worth knowing: <code>pop()</code> returns the removed item (list and dict); <code>get()</code> and <code>setdefault()</code> return a value; <code>.copy()</code> returns a new object; <code>sorted()</code> is a function and returns a new list.</p>
+
+<h3>Chaining: each dot acts on the previous result</h3>
+<pre><code>line = "  Gi1   up   up "
+line.strip().split()[0].lower()
+
+  "  Gi1   up   up "
+     .strip()    →  "Gi1   up   up"
+     .split()    →  ["Gi1", "up", "up"]
+     [0]         →  "Gi1"
+     .lower()    →  "gi1"</code></pre>
+<p>A chain breaks the moment a step returns <code>None</code>: <code>[1].append(2).sort()</code> → <code>AttributeError: 'NoneType' object has no attribute 'sort'</code>.</p>
+
+<h3>Dict keys never take a dot</h3>
+<p>Parsed JSON is plain dicts and lists, so it's always <code>data["hostname"]</code>, never <code>data.hostname</code>. Keys like <code>"ietf-interfaces:interfaces"</code> couldn't be attribute names anyway. Dots on data only show up on <em>library objects</em>: <code>resp.status_code</code>, <code>resp.json()</code>, <code>os.environ</code>.</p>
+
+<h3>Reading a signature in the docs</h3>
+<div class="scroll"><table>
+  <tr><th>Docs signature</th><th>What it tells you</th><th>Works</th><th>Fails</th></tr>
+  <tr><td><code>str.split(sep=None, maxsplit=-1)</code></td><td>Call it on a string; both arguments are optional</td><td><code>line.split()</code> · <code>name.split("/", 1)</code></td><td></td></tr>
+  <tr><td><code>dict.pop(key[, default])</code></td><td><code>[ ]</code> = optional argument</td><td><code>d.pop("k")</code> · <code>d.pop("k", None)</code></td><td></td></tr>
+  <tr><td><code>dict.get(key, default=None, /)</code></td><td><code>/</code> = everything before it is positional only</td><td><code>d.get("port", 22)</code></td><td><code>d.get(key="port")</code> → <code>TypeError: dict.get() takes no keyword arguments</code></td></tr>
+  <tr><td><code>sorted(iterable, /, *, key=None, reverse=False)</code></td><td><code>*</code> = everything after it must be passed by name</td><td><code>sorted(v, reverse=True)</code></td><td><code>sorted(v, None, True)</code> → <code>TypeError: sorted expected 1 argument, got 3</code></td></tr>
+</table></div>
+<p class="docs">Docs: <a href="https://docs.python.org/3/tutorial/classes.html#tut-methodobjects">Tutorial › Classes › Method Objects</a> · <a href="https://docs.python.org/3/library/stdtypes.html#typesmethods">Built-in Types › Methods</a> · <a href="https://docs.python.org/3/tutorial/modules.html#tut-modules">Tutorial › Modules</a> · <a href="https://docs.python.org/3/library/functions.html">Built-in Functions</a> · <a href="https://docs.python.org/3/glossary.html#term-method">Glossary: method</a> · <a href="https://docs.python.org/3/glossary.html#term-attribute">attribute</a> · <a href="https://docs.python.org/3/library/stdtypes.html#list.sort">list.sort</a> (its docs explain why it returns None)</p>
+
+<h2 id="json"><span class="num">A4</span>JSON: text on the wire, dicts and lists in Python</h2>
+<pre><code>        TEXT (str / bytes)                            PYTHON OBJECTS
+   '{"enabled": true, "vlans": [10]}'             {'enabled': True, 'vlans': [10]}
+
+   json.loads(text)        ───────────────────▶   dict / list
+   resp.json()             ───────────────────▶   (same thing as json.loads(resp.text))
+   json.load(f)            ── file on disk ────▶
+
+   text          ◀─────────  json.dumps(obj, indent=2)
+   file          ◀─────────  json.dump(obj, f, indent=2)
+   request body  ◀─────────  requests.post(url, json=obj)</code></pre>
+<p><strong>Memory hook: s = string, no s = file.</strong> Once it's parsed it isn't JSON anymore. It's ordinary dicts and lists, and everything in A2 applies.</p>
+
+<h3>Type mapping (from the json module's conversion tables)</h3>
+<div class="scroll"><table>
+  <tr><th>JSON</th><th>→ Python (loads)</th><th>Python</th><th>→ JSON (dumps)</th></tr>
+  <tr><td>object</td><td><code>dict</code></td><td><code>dict</code></td><td>object</td></tr>
+  <tr><td>array</td><td><code>list</code></td><td><code>list</code>, <code>tuple</code></td><td>array</td></tr>
+  <tr><td>string</td><td><code>str</code></td><td><code>str</code></td><td>string</td></tr>
+  <tr><td>number (int / real)</td><td><code>int</code> / <code>float</code></td><td><code>int</code>, <code>float</code></td><td>number</td></tr>
+  <tr><td><code>true</code> / <code>false</code></td><td><code>True</code> / <code>False</code></td><td><code>True</code> / <code>False</code></td><td><code>true</code> / <code>false</code></td></tr>
+  <tr><td><code>null</code></td><td><code>None</code></td><td><code>None</code></td><td><code>null</code></td></tr>
+</table></div>
+<ul>
+  <li><strong>Int keys become strings:</strong> <code>{10: "users"}</code> round-trips to <code>{'10': 'users'}</code> (drill 8).</li>
+  <li><strong>Tuples come back as lists.</strong> <strong>Sets don't serialize at all</strong>, so convert them first with <code>sorted(the_set)</code>.</li>
+  <li><strong><code>str(payload)</code> is not JSON.</strong> It prints single quotes and <code>True</code>. Never build JSON by hand in an f-string; build a dict and let <code>json=</code> or <code>json.dumps()</code> serialize it.</li>
+</ul>
+
+<h3>JSON with requests</h3>
+<div class="scroll"><table>
+  <tr><th>Task</th><th>Code</th><th>Behavior (checked against requests 2.34)</th></tr>
+  <tr><td>Parse the response body</td><td><code>data = resp.json()</code></td><td>Raises <code>requests.exceptions.JSONDecodeError</code> on an empty or non-JSON body. That exception is also a <code>ValueError</code>.</td></tr>
+  <tr><td>See what actually came back</td><td><code>print(resp.status_code, resp.text)</code></td><td>Check this first whenever <code>.json()</code> fails.</td></tr>
+  <tr><td>Send a JSON body</td><td><code>requests.post(url, json=payload)</code></td><td>Serializes for you and sets <code>Content-Type: application/json</code>, but only if you didn't set a Content-Type yourself.</td></tr>
+  <tr><td>RESTCONF</td><td><code>headers = {"Content-Type": "application/yang-data+json",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Accept": "application/yang-data+json"}</code><br><code>requests.patch(url, headers=headers, json=payload, ...)</code></td><td>Your Content-Type is kept, and <code>json=</code> still does the serializing.</td></tr>
+  <tr><td>Already a string</td><td><code>data=json.dumps(payload)</code></td><td>No Content-Type is added, so set it yourself.</td></tr>
+  <tr><td><strong>Trap</strong></td><td><code>data=payload</code> (a dict)</td><td>Sent as <strong>form fields</strong>: <code>application/x-www-form-urlencoded</code> with body <code>name=Loopback100&amp;enabled=True</code></td></tr>
+</table></div>
+
+<h3>Navigating nested data: one bracket at a time</h3>
+<p>Sample shaped like a Catalyst Center device list:</p>
+<pre><code>data = {"response": [{"hostname": "edge-1", "managementIpAddress": "10.10.20.81"},
+                     {"hostname": "edge-2", "managementIpAddress": "10.10.20.82"}],
+        "version": "1.0"}
+
+data                               dict  → next step uses ["key"]
+data["response"]                   list  → next step uses [index], or loop over it
+data["response"][0]                dict
+data["response"][0]["hostname"]    str   'edge-1'
+
+for dev in data["response"]:                         # all of them
+    print(dev["hostname"], dev["managementIpAddress"])
+names = [dev["hostname"] for dev in data["response"]]   # ['edge-1', 'edge-2']</code></pre>
+<p><strong>Rule:</strong> pretty-print it, then read it from the outside in. <code>{</code> means a dict, so use <code>["key"]</code>. <code>[</code> means a list, so use <code>[n]</code> or a loop. Check <code>type()</code> at each step while you build the path in <code>python3 -i</code>. Don't assume one URL returns the same shape as another; check.</p>
+
+<h3>Safe access</h3>
+<div class="scroll"><table>
+  <tr><th>Situation</th><th>Pattern</th></tr>
+  <tr><td>Key may be missing</td><td><code>intf.get("description", "(none)")</code></td></tr>
+  <tr><td>Nested key may be missing</td><td><code>intf.get("ietf-ip:ipv4", {}).get("address", [])</code>: each default is the right <em>type</em> for the next step</td></tr>
+  <tr><td>List may be empty</td><td><code>addrs[0]["ip"] if addrs else None</code></td></tr>
+  <tr><td>Test first</td><td><code>if "response" in data:</code></td></tr>
+  <tr><td>Must exist; fail clearly</td><td><code>try: ... except KeyError as e: print("missing key:", e)</code></td></tr>
+</table></div>
+
+<h3>Files</h3>
+<pre><code>import json
+with open("inventory.json") as f:          # read
+    inv = json.load(f)
+with open("out.json", "w") as f:           # write (overwrites)
+    json.dump(inv, f, indent=2)</code></pre>
+<p class="docs">Docs: <a href="https://docs.python.org/3/library/json.html">json</a> › <a href="https://docs.python.org/3/library/json.html#json.loads">json.loads</a> · <a href="https://docs.python.org/3/library/json.html#json.dumps">json.dumps</a> (indent, sort_keys) · <a href="https://docs.python.org/3/library/json.html#json.load">json.load</a> · <a href="https://docs.python.org/3/library/json.html#json.dump">json.dump</a> · <a href="https://docs.python.org/3/library/json.html#json-to-py-table">JSON → Python table</a> · <a href="https://docs.python.org/3/library/json.html#py-to-json-table">Python → JSON table</a> · <a href="https://docs.python.org/3/library/json.html#json.JSONDecodeError">JSONDecodeError</a> · <a href="https://docs.python.org/3/tutorial/inputoutput.html#tut-json">Tutorial: Saving structured data with json</a> · <a href="https://docs.python.org/3/tutorial/inputoutput.html#tut-files">Reading and Writing Files</a> · requests: <a href="https://requests.readthedocs.io/en/latest/user/quickstart/#json-response-content">JSON Response Content</a> · <a href="https://requests.readthedocs.io/en/latest/user/quickstart/#more-complicated-post-requests">More complicated POST requests</a> · <a href="https://requests.readthedocs.io/en/latest/user/quickstart/#custom-headers">Custom Headers</a> · <a href="https://requests.readthedocs.io/en/latest/api/#requests.Response.json">Response.json()</a></p>
+
+<h2 id="errors"><span class="num">A5</span>Error decoder: the message tells you the type</h2>
+<p>Every message below was produced on Python 3.12. The quoted type name in the message (<code>'str'</code>, <code>'dict'</code>, <code>'NoneType'</code>) tells you what you were <em>actually</em> holding.</p>
+<div class="scroll"><table>
+  <tr><th>Message</th><th>What it means</th><th>Fix</th></tr>
+  <tr><td><code>TypeError: string indices must be integers, not 'str'</code></td><td>You indexed a str as if it were a dict. This is usually unparsed JSON text (<code>resp.text</code>).</td><td><code>data = resp.json()</code> / <code>json.loads(text)</code></td></tr>
+  <tr><td><code>TypeError: list indices must be integers or slices, not str</code></td><td>The object is a list, but you used a key.</td><td><code>[0]</code> or a loop</td></tr>
+  <tr><td><code>AttributeError: 'dict' object has no attribute 'hostname'</code></td><td>You used a dot for a dict key.</td><td><code>data["hostname"]</code></td></tr>
+  <tr><td><code>AttributeError: 'list' object has no attribute 'get'</code></td><td>You called a dict method on a list.</td><td>Index or loop first.</td></tr>
+  <tr><td><code>AttributeError: 'NoneType' object has no attribute 'append'</code><br><code>TypeError: object of type 'NoneType' has no len()</code></td><td>The variable holds None, usually from <code>x = x.append(...)</code>, <code>.sort()</code> or <code>.update()</code>, or from a <code>.get()</code> that missed.</td><td>Don't assign in-place results. Find out which step returned None.</td></tr>
+  <tr><td><code>AttributeError: 'builtin_function_or_method' object has no attribute 'upper'</code></td><td>You forgot <code>()</code>, so you're holding the method, not its result.</td><td><code>s.strip().upper()</code></td></tr>
+  <tr><td><code>TypeError: 'int' object is not callable</code></td><td>You put <code>()</code> on an attribute, e.g. <code>resp.status_code()</code>.</td><td><code>resp.status_code</code></td></tr>
+  <tr><td><code>TypeError: can only concatenate str (not "int") to str</code></td><td><code>"Vlan" + 10</code></td><td><code>f"Vlan{vid}"</code> or <code>"Vlan" + str(vid)</code></td></tr>
+  <tr><td><code>TypeError: sequence item 0: expected str instance, int found</code></td><td><code>",".join()</code> on ints</td><td><code>",".join(str(v) for v in vlans)</code></td></tr>
+  <tr><td><code>KeyError: 'b'</code></td><td>The key isn't there: a typo, wrong case, or a missing module prefix (<code>ietf-interfaces:</code>).</td><td><code>print(list(d))</code>, then fix the key or use <code>.get()</code>.</td></tr>
+  <tr><td><code>IndexError: list index out of range</code></td><td>The list is shorter than you think, often empty.</td><td><code>if items:</code> / check <code>len()</code></td></tr>
+  <tr><td><code>ValueError: too many values to unpack (expected 2)</code></td><td><code>for k, v in d:</code> is missing <code>.items()</code>.</td><td><code>for k, v in d.items():</code></td></tr>
+  <tr><td><code>ValueError: list.remove(x): x not in list</code></td><td><code>remove()</code> on a value that isn't in the list.</td><td>Check <code>in</code> first, or use a comprehension.</td></tr>
+  <tr><td><code>ValueError: invalid literal for int() with base 10: '10.5'</code></td><td><code>int()</code> on text that isn't an integer.</td><td><code>int(float(s))</code>, or fix the input.</td></tr>
+  <tr><td><code>RuntimeError: dictionary changed size during iteration</code></td><td>You deleted keys while looping over the same dict.</td><td>Loop over <code>list(d)</code>, or build a new dict.</td></tr>
+  <tr><td><code>JSONDecodeError: Expecting value: line 1 column 1 (char 0)</code><br>(<code>requests.exceptions.</code> or <code>json.</code>)</td><td>The body is empty (e.g. 204 No Content) or isn't JSON (an HTML login/error page, XML).</td><td><code>print(resp.status_code, resp.text[:200])</code>; check auth and the Accept header.</td></tr>
+  <tr><td><code>JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)</code></td><td>Single-quoted pseudo-JSON, usually from <code>str(dict)</code>.</td><td>Use <code>json.dumps()</code>, never <code>str()</code>.</td></tr>
+  <tr><td><code>TypeError: Object of type set is not JSON serializable</code></td><td>A set (or another non-JSON type) is in the payload.</td><td><code>sorted(the_set)</code></td></tr>
+  <tr><td><code>TypeError: the JSON object must be str, bytes or bytearray, not dict</code></td><td><code>json.loads()</code> on data that's already parsed.</td><td>Drop the <code>loads</code>; it's already a dict.</td></tr>
+</table></div>
+<p class="docs">Docs: <a href="https://docs.python.org/3/library/exceptions.html#KeyError">KeyError</a> · <a href="https://docs.python.org/3/library/exceptions.html#TypeError">TypeError</a> · <a href="https://docs.python.org/3/library/exceptions.html#AttributeError">AttributeError</a> · <a href="https://docs.python.org/3/library/exceptions.html#ValueError">ValueError</a> · <a href="https://docs.python.org/3/library/exceptions.html#IndexError">IndexError</a> · <a href="https://docs.python.org/3/tutorial/errors.html#tut-handling">Tutorial › Handling Exceptions</a></p>
+
+<h2 id="docsmap"><span class="num">A6</span>Docs map: what you need → where it lives</h2>
+<p>The path column is what transfers to the exam's docs site. All links point at <code>docs.python.org/3</code> unless noted.</p>
+<div class="scroll"><table>
+  <tr><th>I need…</th><th>Path</th><th>Link</th></tr>
+  <tr><td>String methods (split, strip, join, replace, startswith…)</td><td>Library Reference › Built-in Types › String Methods</td><td><a href="https://docs.python.org/3/library/stdtypes.html#string-methods">#string-methods</a></td></tr>
+  <tr><td>Indexing, slicing, <code>in</code>, <code>len</code> for str/list/tuple</td><td>Built-in Types › Common Sequence Operations</td><td><a href="https://docs.python.org/3/library/stdtypes.html#typesseq-common">#typesseq-common</a></td></tr>
+  <tr><td>List methods (append, extend, insert, pop, remove)</td><td>Built-in Types › Mutable Sequence Types (table) · Tutorial › Data Structures › More on Lists</td><td><a href="https://docs.python.org/3/library/stdtypes.html#typesseq-mutable">#typesseq-mutable</a> · <a href="https://docs.python.org/3/tutorial/datastructures.html#tut-morelists">#tut-morelists</a></td></tr>
+  <tr><td>Dict methods (get, pop, update, items, setdefault)</td><td>Built-in Types › Mapping Types: dict</td><td><a href="https://docs.python.org/3/library/stdtypes.html#typesmapping">#typesmapping</a> · <a href="https://docs.python.org/3/library/stdtypes.html#dict.get">dict.get</a></td></tr>
+  <tr><td>Set operations</td><td>Built-in Types › Set Types</td><td><a href="https://docs.python.org/3/library/stdtypes.html#types-set">#types-set</a> · <a href="https://docs.python.org/3/tutorial/datastructures.html#tut-sets">Tutorial › Sets</a></td></tr>
+  <tr><td>int / float conversion and math</td><td>Built-in Types › Numeric Types</td><td><a href="https://docs.python.org/3/library/stdtypes.html#typesnumeric">#typesnumeric</a></td></tr>
+  <tr><td>len, type, isinstance, sorted, enumerate, zip, open, print</td><td>Library Reference › Built-in Functions</td><td><a href="https://docs.python.org/3/library/functions.html">functions.html</a></td></tr>
+  <tr><td>f-strings and alignment / padding</td><td>Tutorial › Input and Output › Formatted String Literals · string › Format Specification Mini-Language</td><td><a href="https://docs.python.org/3/tutorial/inputoutput.html#tut-f-strings">#tut-f-strings</a> · <a href="https://docs.python.org/3/library/string.html#formatspec">#formatspec</a></td></tr>
+  <tr><td>List / dict / set comprehensions</td><td>Tutorial › Data Structures › List Comprehensions</td><td><a href="https://docs.python.org/3/tutorial/datastructures.html#tut-listcomps">#tut-listcomps</a></td></tr>
+  <tr><td>Looping with items(), enumerate(), zip()</td><td>Tutorial › Data Structures › Looping Techniques</td><td><a href="https://docs.python.org/3/tutorial/datastructures.html#tut-loopidioms">#tut-loopidioms</a></td></tr>
+  <tr><td>json functions and arguments</td><td>Library Reference › json › Basic Usage</td><td><a href="https://docs.python.org/3/library/json.html#json.dumps">#json.dumps</a></td></tr>
+  <tr><td>Reading / writing files</td><td>Tutorial › Input and Output › Reading and Writing Files</td><td><a href="https://docs.python.org/3/tutorial/inputoutput.html#tut-files">#tut-files</a></td></tr>
+  <tr><td>try / except</td><td>Tutorial › Errors and Exceptions › Handling Exceptions</td><td><a href="https://docs.python.org/3/tutorial/errors.html#tut-handling">#tut-handling</a></td></tr>
+  <tr><td>Nested copy</td><td>Library Reference › copy</td><td><a href="https://docs.python.org/3/library/copy.html#copy.deepcopy">copy.deepcopy</a></td></tr>
+  <tr><td>Percent-encode a URL piece (<code>/</code> in interface names)</td><td>Library Reference › urllib.parse › URL Quoting</td><td><a href="https://docs.python.org/3/library/urllib.parse.html#urllib.parse.quote">urllib.parse.quote</a></td></tr>
+  <tr><td>requests: response JSON, headers, POST bodies</td><td>requests docs › Quickstart</td><td><a href="https://requests.readthedocs.io/en/latest/user/quickstart/">quickstart</a> · <a href="https://requests.readthedocs.io/en/latest/api/#requests.Response">API › Response</a></td></tr>
+</table></div>
+
+<style>
+  .mode-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-left: 8px; vertical-align: middle; }
+  .mode-build { background: rgba(79,176,255,0.15); color: var(--accent); }
+  .mode-troubleshoot { background: rgba(217,164,65,0.15); color: var(--hint); }
+  .mode-consume { background: rgba(255,255,255,0.1); color: var(--muted); }
+  .tb { color: var(--muted); font-size: 0.85rem; font-weight: 400; }
+  details { margin: 10px 0; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  summary { cursor: pointer; padding: 9px 14px; font-weight: 600; font-size: 0.9rem; list-style: none; display: flex; align-items: center; gap: 8px; min-height: 40px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "▸"; transition: transform 0.15s; }
+  details[open] summary::before { transform: rotate(90deg); }
+  summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  details.hint summary { color: var(--hint); background: rgba(217,164,65,0.08); }
+  details.solution summary { color: var(--solution); background: rgba(76,175,125,0.08); }
+  details > div.content { padding: 4px 14px 14px; }
+  .checklist label { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0; }
+  .checklist input { margin-top: 5px; width: 16px; height: 16px; }
+</style>
+
+<h2 class="part" id="drills">Part B: Drills</h2>
+<div class="note">
+  <strong>Rules:</strong> no AI and no copy-paste. Docs are allowed, but use only the A6 paths or <code>help()</code>, the way you would on exam day. Attempt the drill, open the Hint if you're stuck past the time box, then <strong>diff</strong> your code against the Solution instead of just reading it.
+  Time boxes are study discipline, not exam timing; Cisco publishes no per-task timing.
+</div>
+
+<h2><span class="num">Prereq</span>Before drill 1</h2>
+<div class="task-block checklist">
+  <label><input type="checkbox"> <span>On the CWS, run <code>python3 --version</code> and note it. You need 3.9+ for <code>d1 | d2</code> and <code>removeprefix()</code>.</span></label>
+  <label><input type="checkbox"> <span><code>python3 -c 'help("DICTIONARIES")'</code> shows the dict docs, which confirms the offline help topics exist on your CWS. Press <code>q</code> to quit.</span></label>
+  <label><input type="checkbox"> <span><code>python3 -c 'import requests; print(requests.__version__)'</code> runs without error.</span></label>
+  <label><input type="checkbox"> <span><code>mkdir -p ~/pyfund &amp;&amp; cd ~/pyfund</code>. Use one file per drill (<code>d1.py</code>…) and run each with <code>python3 -i dN.py</code>.</span></label>
+</div>
+
+<!-- DRILL 1 -->
+<h2><span class="num">1</span>Strings: parse CLI output <span class="mode-badge mode-build">Build</span> <span class="tb">15 min</span></h2>
+<div class="task-block">
+  <h3>Starting data</h3>
+<pre data-run="d1-setup"><code>output = """Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       10.10.20.48     YES NVRAM  up                    up
+GigabitEthernet2       unassigned      YES NVRAM  administratively down down
+GigabitEthernet3       unassigned      YES NVRAM  up                    down
+Loopback0              1.1.1.1         YES manual up                    up
+"""</code></pre>
+  <h3>Requirement</h3>
+  <ol>
+    <li>Print one line per interface: the short name (<code>Gi1</code>, <code>Lo0</code>) left-aligned in 6 characters, then <code>status/protocol</code>.</li>
+    <li>Build a list <code>up_up</code> of the interfaces whose status and protocol are both <code>up</code>, then print it.</li>
+    <li>Build a dict <code>ips</code> mapping name → IP, skipping <code>unassigned</code>, then print it.</li>
+  </ol>
+  <h3>Reference</h3>
+  <ul>
+    <li><code>"administratively down"</code> is two words, so field positions after <code>Method</code> shift. Count the protocol from the right instead.</li>
+    <li><code>str.replace()</code> returns a new string. Format spec <code>{x:&lt;6}</code> left-aligns in 6 characters.</li>
+  </ul>
+  <h3>Docs</h3>
+  <ul class="docs"><li><a href="https://docs.python.org/3/library/stdtypes.html#str.splitlines">str.splitlines</a> · <a href="https://docs.python.org/3/library/stdtypes.html#str.split">str.split</a> · <a href="https://docs.python.org/3/library/stdtypes.html#str.join">str.join</a> · <a href="https://docs.python.org/3/library/stdtypes.html#str.replace">str.replace</a> · <a href="https://docs.python.org/3/library/string.html#formatspec">Format Spec Mini-Language</a></li></ul>
+  <h3>Verification: exact output</h3>
+<pre data-expect="d1"><code>Gi1   up/up
+Gi2   administratively down/down
+Gi3   up/down
+Lo0   up/up
+['GigabitEthernet1', 'Loopback0']
+{'GigabitEthernet1': '10.10.20.48', 'Loopback0': '1.1.1.1'}</code></pre>
+  <details class="hint"><summary>Hint</summary><div class="content">
+    <p>Skip the header with <code>[1:]</code> on <code>splitlines()</code>. After <code>parts = line.split()</code>: name is <code>parts[0]</code>, IP is <code>parts[1]</code>, protocol is <code>parts[-1]</code>, and status is everything from index 4 up to (not including) the last field. Glue it back together with <code>" ".join(...)</code>.</p>
+  </div></details>
+  <details class="solution"><summary>Solution</summary><div class="content">
+<pre data-run="d1"><code>up_up = []
+ips = {}
+for line in output.splitlines()[1:]:      # [1:] skips the header row
+    parts = line.split()                  # no argument = split on any run of whitespace
+    name, ip, proto = parts[0], parts[1], parts[-1]
+    status = " ".join(parts[4:-1])        # "administratively down" is two words
+    if status == "up" and proto == "up":
+        up_up.append(name)
+    if ip != "unassigned":
+        ips[name] = ip
+    short = name.replace("GigabitEthernet", "Gi").replace("Loopback", "Lo")
+    print(f"{short:&lt;6}{status}/{proto}")
+print(up_up)
+print(ips)</code></pre>
+  </div></details>
+</div>
+
+<!-- DRILL 2 -->
+<h2><span class="num">2</span>Lists: the trunk VLAN list <span class="mode-badge mode-build">Build</span> <span class="tb">10 min</span></h2>
+<div class="task-block">
+  <h3>Starting data</h3>
+<pre data-run="d2-setup"><code>vlans = [10, 20, 30]
+extra = [50, 60, 20]</code></pre>
+  <h3>Requirement (in order)</h3>
+  <ol>
+    <li>Add <code>40</code> to the end.</li>
+    <li>Add every item of <code>extra</code> as individual items, not as a nested list. Print <code>vlans</code>.</li>
+    <li>Remove <em>every</em> <code>20</code> (there are two). Print <code>vlans</code>.</li>
+    <li>Print three things on one line: whether 30 is present, how many times it appears, and the list length.</li>
+    <li>Print <code>switchport trunk allowed vlan 10,30,40,50,60</code>, built from the list in ascending order, <strong>without</strong> changing the list's own order.</li>
+    <li>Sort the list itself in descending order and print it.</li>
+  </ol>
+  <h3>Reference</h3>
+  <ul>
+    <li><code>append([50, 60])</code> would nest a list; <code>extend()</code> adds the items one by one. <code>remove()</code> drops only the first match.</li>
+    <li><code>sorted()</code> returns a new list; <code>.sort()</code> sorts in place and returns None. <code>join()</code> only accepts strings.</li>
+  </ul>
+  <h3>Docs</h3>
+  <ul class="docs"><li><a href="https://docs.python.org/3/library/stdtypes.html#typesseq-mutable">Mutable Sequence Types</a> · <a href="https://docs.python.org/3/library/stdtypes.html#list.sort">list.sort</a> · <a href="https://docs.python.org/3/library/functions.html#sorted">sorted()</a> · <a href="https://docs.python.org/3/tutorial/datastructures.html#tut-listcomps">List Comprehensions</a></li></ul>
+  <h3>Verification: exact output</h3>
+<pre data-expect="d2"><code>[10, 20, 30, 40, 50, 60, 20]
+[10, 30, 40, 50, 60]
+True 1 5
+switchport trunk allowed vlan 10,30,40,50,60
+[60, 50, 40, 30, 10]</code></pre>
+  <details class="hint"><summary>Hint</summary><div class="content">
+    <p>Step 3: <code>remove()</code> only takes out the first 20. Rebuild the list with a comprehension that keeps everything <code>!= 20</code>. Step 5: <code>sorted()</code>, then convert each item to <code>str</code> inside <code>join()</code>.</p>
+  </div></details>
+  <details class="solution"><summary>Solution</summary><div class="content">
+<pre data-run="d2"><code>vlans.append(40)                          # in place, returns None
+vlans.extend(extra)                       # in place
+print(vlans)
+vlans = [v for v in vlans if v != 20]     # remove() only drops the FIRST match
+print(vlans)
+print(30 in vlans, vlans.count(30), len(vlans))
+allowed = ",".join(str(v) for v in sorted(vlans))   # sorted() = new list; join needs str items
+print(f"switchport trunk allowed vlan {allowed}")
+vlans.sort(reverse=True)                  # in place, returns None
+print(vlans)</code></pre>
+  </div></details>
+</div>
+
+<!-- DRILL 3 -->
+<h2><span class="num">3</span>Dicts: device inventory <span class="mode-badge mode-build">Build</span> <span class="tb">15 min</span></h2>
+<div class="task-block">
+  <h3>Starting data</h3>
+<pre data-run="d3-setup"><code>devices = {
+    "r1": {"ip": "10.10.20.48", "platform": "iosxe", "port": 443},
+    "sw1": {"ip": "10.10.20.50", "platform": "ios"},
+}
+defaults = {"port": 22, "username": "admin"}</code></pre>
+  <h3>Requirement (in order)</h3>
+  <ol>
+    <li>Add <code>n9k1</code> with ip <code>10.10.20.60</code> and platform <code>nxos</code>.</li>
+    <li>Change r1's ip to <code>10.10.20.49</code>.</li>
+    <li>Remove <code>sw1</code>, keeping its data in a variable <code>removed</code>, then print <code>removed</code>.</li>
+    <li>For every device print <code>name -&gt; ip port N</code>, using 22 when a device has no port. No KeyError allowed.</li>
+    <li>Build <code>merged</code>: <code>defaults</code> overridden by r1's own values. Print it.</li>
+    <li>Build a list of the names whose platform is iosxe or nxos, and print it. Then print <code>list(devices)</code>.</li>
+  </ol>
+  <h3>Docs</h3>
+  <ul class="docs"><li><a href="https://docs.python.org/3/library/stdtypes.html#typesmapping">Mapping Types: dict</a> · <a href="https://docs.python.org/3/library/stdtypes.html#dict.pop">dict.pop</a> · <a href="https://docs.python.org/3/library/stdtypes.html#dict.get">dict.get</a> · <a href="https://docs.python.org/3/library/stdtypes.html#dict.items">dict.items</a> · <a href="https://docs.python.org/3/tutorial/datastructures.html#tut-dictionaries">Tutorial › Dictionaries</a></li></ul>
+  <h3>Verification: exact output</h3>
+<pre data-expect="d3"><code>{'ip': '10.10.20.50', 'platform': 'ios'}
+r1 -&gt; 10.10.20.49 port 443
+n9k1 -&gt; 10.10.20.60 port 22
+{'port': 443, 'username': 'admin', 'ip': '10.10.20.49', 'platform': 'iosxe'}
+['r1', 'n9k1']
+['r1', 'n9k1']</code></pre>
+  <details class="hint"><summary>Hint</summary><div class="content">
+    <p><code>pop()</code> removes the key and returns its value. <code>info.get("port", 22)</code> handles the missing key. When merging with <code>{**a, **b}</code>, the right side wins, so put the defaults on the left.</p>
+  </div></details>
+  <details class="solution"><summary>Solution</summary><div class="content">
+<pre data-run="d3"><code>devices["n9k1"] = {"ip": "10.10.20.60", "platform": "nxos"}   # add
+devices["r1"]["ip"] = "10.10.20.49"                            # change a nested value
+removed = devices.pop("sw1")                                   # remove + keep the value
+print(removed)
+for name, info in devices.items():
+    print(f"{name} -&gt; {info['ip']} port {info.get('port', 22)}")
+merged = {**defaults, **devices["r1"]}    # right side wins; 3.9+: defaults | devices["r1"]
+print(merged)
+model_driven = [n for n, i in devices.items() if i["platform"] in ("iosxe", "nxos")]
+print(model_driven)
+print(list(devices))</code></pre>
+  </div></details>
+</div>
+
+<!-- DRILL 4 -->
+<h2><span class="num">4</span>Sets: desired vs actual <span class="mode-badge mode-build">Build</span> <span class="tb">10 min</span></h2>
+<div class="task-block">
+  <h3>Starting data</h3>
+<pre data-run="d4-setup"><code>desired = [10, 20, 30, 40]                       # source of truth
+actual_raw = {"vlans": [{"id": 1, "name": "default"}, {"id": 10, "name": "users"},
+                        {"id": 30, "name": "voice"}, {"id": 99, "name": "old"}]}</code></pre>
+  <h3>Requirement</h3>
+  <ol>
+    <li>Build <code>actual</code>, a set of the VLAN IDs present, ignoring VLAN 1.</li>
+    <li>Print three sorted lists: <code>add:</code> (desired but not present), <code>remove:</code> (present but not desired), <code>ok:</code> (both).</li>
+  </ol>
+  <h3>Reference</h3>
+  <ul><li><code>a - b</code> difference · <code>a &amp; b</code> intersection · <code>a | b</code> union. Sets are unordered, so sort them for display. This is the core of idempotent config: v1.2 item 1.2 (gap analysis against a source of truth), and what Ansible and Terraform work out for you.</li></ul>
+  <h3>Docs</h3>
+  <ul class="docs"><li><a href="https://docs.python.org/3/library/stdtypes.html#types-set">Set Types</a> · <a href="https://docs.python.org/3/tutorial/datastructures.html#tut-sets">Tutorial › Sets</a></li></ul>
+  <h3>Verification: exact output</h3>
+<pre data-expect="d4"><code>add: [20, 40]
+remove: [99]
+ok: [10, 30]</code></pre>
+  <details class="hint"><summary>Hint</summary><div class="content"><p>Use a set comprehension: <code>{v["id"] for v in actual_raw["vlans"] if ...}</code>. Convert <code>desired</code> with <code>set()</code>.</p></div></details>
+  <details class="solution"><summary>Solution</summary><div class="content">
+<pre data-run="d4"><code>actual = {v["id"] for v in actual_raw["vlans"] if v["id"] != 1}   # set comprehension
+want = set(desired)
+print("add:", sorted(want - actual))
+print("remove:", sorted(actual - want))
+print("ok:", sorted(want &amp; actual))</code></pre>
+  </div></details>
+</div>
+
+<!-- DRILL 5 -->
+<h2><span class="num">5</span>The dot: four bugs, one script <span class="mode-badge mode-troubleshoot">Troubleshoot</span> <span class="tb">10 min</span></h2>
+<div class="task-block">
+  <h3>Scenario / symptom</h3>
+  <p>This script should print exactly the two lines below. It crashes instead. There are four bugs, and <strong>one of them raises no error at all</strong>.</p>
+<pre><code>R1-CORE has 3 VLANs
+Mgmt IP: 10.10.20.48</code></pre>
+  <h3>Given evidence: <code>dot_bugs.py</code> and its first traceback</h3>
+<pre><code>import json
+
+raw = '{"hostname": "  R1-Core ", "vlans": [10, 20], "mgmt": {"ip": "10.10.20.48"}}'
+data = json.loads(raw)
+
+name = data["hostname"].strip
+name.upper()
+vlans = data["vlans"].append(30)
+print(f"{name} has {len(vlans)} VLANs")
+print("Mgmt IP:", data.mgmt.ip)</code></pre>
+<pre><code>Traceback (most recent call last):
+  File "~/pyfund/dot_bugs.py", line 7, in &lt;module&gt;
+    name.upper()
+    ^^^^^^^^^^
+AttributeError: 'builtin_function_or_method' object has no attribute 'upper'</code></pre>
+  <h3>Diagnostic verification</h3>
+  <p>Run <code>python3 -i dot_bugs.py</code>, then <code>type(name)</code>, <code>type(data)</code>, <code>type(data["vlans"].append(99))</code>.</p>
+  <details class="hint"><summary>Hint</summary><div class="content"><p>For every dot, ask three things: is this a method or a dict key? If it's a method, did I call it? Does it return a new object or change this one in place?</p></div></details>
+  <details class="solution"><summary>Solution</summary><div class="content">
+    <h3>Root cause</h3>
+    <ol>
+      <li>Line 6: <code>.strip</code> without <code>()</code> stores the method itself, not the stripped string.</li>
+      <li>Line 7: <code>name.upper()</code> returns a new string that's thrown away, because strings are immutable. This one is <strong>silent</strong>: once bug 1 is fixed it prints <code>R1-Core</code> with no error.</li>
+      <li>Line 8: <code>append()</code> works in place and returns None, so <code>vlans</code> is None → <code>TypeError: object of type 'NoneType' has no len()</code>.</li>
+      <li>Line 10: <code>data</code> is a dict, so <code>.mgmt</code> fails with <code>AttributeError: 'dict' object has no attribute 'mgmt'</code>.</li>
+    </ol>
+    <h3>Fix</h3>
+<pre data-run="d5"><code>import json
+
+raw = '{"hostname": "  R1-Core ", "vlans": [10, 20], "mgmt": {"ip": "10.10.20.48"}}'
+data = json.loads(raw)
+
+name = data["hostname"].strip()
+name = name.upper()
+data["vlans"].append(30)
+vlans = data["vlans"]
+print(f"{name} has {len(vlans)} VLANs")
+print("Mgmt IP:", data["mgmt"]["ip"])</code></pre>
+    <h3>Verification</h3>
+<pre data-expect="d5"><code>R1-CORE has 3 VLANs
+Mgmt IP: 10.10.20.48</code></pre>
+  </div></details>
+</div>
+
+<!-- DRILL 6 -->
+<h2><span class="num">6</span>JSON parse: RESTCONF interfaces <span class="mode-badge mode-build">Build</span> <span class="tb">15 min</span></h2>
+<div class="task-block">
+  <h3>Starting data: <code>raw</code> plays the part of <code>resp.text</code></h3>
+  <p class="path">Trimmed sample modeled on IOS XE <code>ietf-interfaces</code> RESTCONF output.</p>
+<pre data-run="d6-setup"><code>raw = '''{
+  "ietf-interfaces:interfaces": {
+    "interface": [
+      {
+        "name": "GigabitEthernet1",
+        "description": "MGMT",
+        "type": "iana-if-type:ethernetCsmacd",
+        "enabled": true,
+        "ietf-ip:ipv4": {"address": [{"ip": "10.10.20.48", "netmask": "255.255.255.0"}]},
+        "ietf-ip:ipv6": {}
+      },
+      {
+        "name": "GigabitEthernet2",
+        "type": "iana-if-type:ethernetCsmacd",
+        "enabled": false,
+        "ietf-ip:ipv4": {},
+        "ietf-ip:ipv6": {}
+      },
+      {
+        "name": "Loopback0",
+        "description": "Router ID",
+        "type": "iana-if-type:softwareLoopback",
+        "enabled": true,
+        "ietf-ip:ipv4": {"address": [{"ip": "1.1.1.1", "netmask": "255.255.255.255"}]},
+        "ietf-ip:ipv6": {}
+      }
+    ]
+  }
+}'''</code></pre>
+  <h3>Requirement</h3>
+  <ol>
+    <li>Parse <code>raw</code> into Python and print the type of the top level.</li>
+    <li>Get the interface list, then print its type and length.</li>
+    <li>For each interface print the name, <code>enabled</code>, and the description, or <code>(none)</code> when there isn't one.</li>
+    <li>Build and print a list of disabled interface names.</li>
+    <li>Build and print a dict of name → first IPv4 address, using <code>None</code> when the interface has no address.</li>
+  </ol>
+  <h3>Reference</h3>
+  <ul><li><code>true</code>/<code>false</code> parse to <code>True</code>/<code>False</code>. <code>description</code> is absent when it isn't set, and <code>ietf-ip:ipv4</code> is <code>{}</code> when there's no address. Module-prefixed keys need brackets and the exact string.</li></ul>
+  <h3>Docs</h3>
+  <ul class="docs"><li><a href="https://docs.python.org/3/library/json.html#json.loads">json.loads</a> · <a href="https://docs.python.org/3/library/json.html#json-to-py-table">JSON → Python table</a> · <a href="https://docs.python.org/3/library/stdtypes.html#dict.get">dict.get</a> · <a href="https://docs.python.org/3/tutorial/datastructures.html#tut-listcomps">List Comprehensions</a></li></ul>
+  <h3>Verification: exact output</h3>
+<pre data-expect="d6"><code>&lt;class 'dict'&gt;
+&lt;class 'list'&gt; 3
+GigabitEthernet1 True MGMT
+GigabitEthernet2 False (none)
+Loopback0 True Router ID
+['GigabitEthernet2']
+{'GigabitEthernet1': '10.10.20.48', 'GigabitEthernet2': None, 'Loopback0': '1.1.1.1'}</code></pre>
+  <details class="hint"><summary>Hint</summary><div class="content"><p>Build the path in <code>python3 -i</code> one bracket at a time, checking <code>type()</code> after each step. For item 5, chain <code>.get()</code> calls with <code>{}</code> and <code>[]</code> as defaults, then take <code>[0]</code> only if the list isn't empty.</p></div></details>
+  <details class="solution"><summary>Solution</summary><div class="content">
+<pre data-run="d6"><code>import json
+data = json.loads(raw)                    # with requests: data = resp.json()
+print(type(data))
+intfs = data["ietf-interfaces:interfaces"]["interface"]
+print(type(intfs), len(intfs))
+for intf in intfs:
+    print(intf["name"], intf["enabled"], intf.get("description", "(none)"))
+disabled = [i["name"] for i in intfs if not i["enabled"]]
+print(disabled)
+ipv4 = {}
+for intf in intfs:
+    addrs = intf.get("ietf-ip:ipv4", {}).get("address", [])
+    ipv4[intf["name"]] = addrs[0]["ip"] if addrs else None
+print(ipv4)</code></pre>
+  </div></details>
+</div>
+
+<!-- DRILL 7 -->
+<h2><span class="num">7</span>JSON build: a RESTCONF PATCH payload <span class="mode-badge mode-build">Build</span> <span class="tb">15 min</span></h2>
+<div class="task-block">
+  <h3>Requirement</h3>
+  <ol>
+    <li>Build <code>payload</code> as a Python dict for interface <code>Loopback100</code>: description <code>Built by Python</code>, type <code>iana-if-type:softwareLoopback</code>, enabled, IPv4 <code>10.100.100.1</code> with mask <code>255.255.255.255</code>. Wrap it in the <code>ietf-interfaces:interface</code> key.</li>
+    <li>Print <code>json.dumps(payload, indent=2)</code>. It must match the expected output exactly.</li>
+    <li>Build and print the URL <code>https://10.10.20.48/restconf/data/ietf-interfaces:interfaces/interface=Loopback100</code> from a <code>name</code> variable.</li>
+    <li>Print the URL-safe form of <code>GigabitEthernet1/0/1</code>.</li>
+    <li>Live (optional, against Cat8000V in CML): send it with <code>requests.patch</code>, then GET the same URL to confirm.</li>
+  </ol>
+  <h3>Reference</h3>
+  <ul>
+    <li>Build the dict, then let <code>json.dumps</code>/<code>json=</code> serialize it, so Python <code>True</code> becomes <code>true</code>. Never hand-write JSON in an f-string.</li>
+    <li>RESTCONF media type: <code>application/yang-data+json</code> (RFC 8040). A <code>/</code> inside a key value must be percent-encoded in the URL: <code>quote(name, safe="")</code>.</li>
+    <li>A RESTCONF PATCH that succeeds can return <code>204 No Content</code>. That response has no body, so <code>resp.json()</code> would raise.</li>
+  </ul>
+  <h3>Docs</h3>
+  <ul class="docs"><li><a href="https://docs.python.org/3/library/json.html#json.dumps">json.dumps</a> · <a href="https://docs.python.org/3/library/urllib.parse.html#urllib.parse.quote">urllib.parse.quote</a> · <a href="https://requests.readthedocs.io/en/latest/user/quickstart/#more-complicated-post-requests">requests: More complicated POST requests</a> · <a href="https://www.rfc-editor.org/rfc/rfc8040#section-3.5.3">RFC 8040 §3.5.3 (encoding resource identifiers)</a></li></ul>
+  <h3>Verification: exact output (steps 2–4)</h3>
+<pre data-expect="d7"><code>{
+  "ietf-interfaces:interface": {
+    "name": "Loopback100",
+    "description": "Built by Python",
+    "type": "iana-if-type:softwareLoopback",
+    "enabled": true,
+    "ietf-ip:ipv4": {
+      "address": [
+        {
+          "ip": "10.100.100.1",
+          "netmask": "255.255.255.255"
+        }
+      ]
+    }
+  }
+}
+https://10.10.20.48/restconf/data/ietf-interfaces:interfaces/interface=Loopback100
+GigabitEthernet1%2F0%2F1</code></pre>
+  <details class="hint"><summary>Hint</summary><div class="content"><p>Build it inside-out: the address dict, then a list holding it, then the <code>ietf-ip:ipv4</code> dict, then the interface dict, then the wrapper key. Keys keep insertion order, so add them in the order the expected output shows.</p></div></details>
+  <details class="solution"><summary>Solution</summary><div class="content">
+<pre data-run="d7"><code>import json
+from urllib.parse import quote
+
+name = "Loopback100"
+payload = {
+    "ietf-interfaces:interface": {
+        "name": name,
+        "description": "Built by Python",
+        "type": "iana-if-type:softwareLoopback",
+        "enabled": True,
+        "ietf-ip:ipv4": {
+            "address": [{"ip": "10.100.100.1", "netmask": "255.255.255.255"}]
+        },
+    }
+}
+print(json.dumps(payload, indent=2))
+url = f"https://10.10.20.48/restconf/data/ietf-interfaces:interfaces/interface={quote(name, safe='')}"
+print(url)
+print(quote("GigabitEthernet1/0/1", safe=""))</code></pre>
+    <p>Live part (step 5). Not run here; confirm it against your Cat8000V:</p>
+<pre><code>import requests, urllib3
+urllib3.disable_warnings()                 # lab only: self-signed cert
+headers = {"Content-Type": "application/yang-data+json",
+           "Accept": "application/yang-data+json"}
+auth = (user, password)                    # from env vars, not hard-coded (5.4 / 5.5)
+resp = requests.patch(url, headers=headers, json=payload, auth=auth, verify=False)
+print(resp.status_code)                    # 2xx = success; 204 has no body
+check = requests.get(url, headers=headers, auth=auth, verify=False)
+print(check.json()["ietf-interfaces:interface"]["description"])</code></pre>
+  </div></details>
+</div>
+
+<!-- DRILL 8 -->
+<h2><span class="num">8</span>JSON files and round-trip surprises <span class="mode-badge mode-build">Build</span> <span class="tb">10 min</span></h2>
+<div class="task-block">
+  <h3>Starting data</h3>
+<pre data-run="d8-setup"><code>devices = {"r1": {"ip": "10.10.20.49", "platform": "iosxe", "port": 443},
+           "n9k1": {"ip": "10.10.20.60", "platform": "nxos"}}
+vlan_names = {10: "users", 20: "voice"}
+trunk = {"allowed": (10, 20)}</code></pre>
+  <h3>Requirement</h3>
+  <ol>
+    <li>Write <code>devices</code> to <code>inventory.json</code> with 2-space indent and sorted keys. Read it back into <code>loaded</code> and print <code>loaded == devices</code>.</li>
+    <li><strong>Predict first, then run:</strong> round-trip <code>vlan_names</code> through <code>dumps</code>/<code>loads</code> and print the result and whether it equals the original.</li>
+    <li><strong>Predict, then run:</strong> round-trip <code>trunk</code> the same way and print it.</li>
+    <li>Fix #2 so the comparison prints <code>True</code>.</li>
+  </ol>
+  <h3>Docs</h3>
+  <ul class="docs"><li><a href="https://docs.python.org/3/library/json.html#json.dump">json.dump</a> (indent, sort_keys) · <a href="https://docs.python.org/3/library/json.html#json.load">json.load</a> · <a href="https://docs.python.org/3/library/json.html#py-to-json-table">Python → JSON table</a> · <a href="https://docs.python.org/3/tutorial/inputoutput.html#tut-files">Reading and Writing Files</a></li></ul>
+  <h3>Verification: exact output</h3>
+<pre data-expect="d8"><code>True
+{'10': 'users', '20': 'voice'} False
+{'allowed': [10, 20]}
+True</code></pre>
+  <details class="hint"><summary>Hint</summary><div class="content"><p>JSON object keys are always strings. Rebuild the dict with a dict comprehension that applies <code>int()</code> to each key.</p></div></details>
+  <details class="solution"><summary>Solution</summary><div class="content">
+<pre data-run="d8"><code>import json
+with open("inventory.json", "w") as f:
+    json.dump(devices, f, indent=2, sort_keys=True)
+with open("inventory.json") as f:
+    loaded = json.load(f)
+print(loaded == devices)                  # key order doesn't matter for dict equality
+
+back = json.loads(json.dumps(vlan_names))
+print(back, back == vlan_names)           # int keys came back as strings
+print(json.loads(json.dumps(trunk)))      # tuple came back as a list
+
+fixed = {int(k): v for k, v in back.items()}
+print(fixed == vlan_names)</code></pre>
+  </div></details>
+</div>
+
+<!-- DRILL 9 -->
+<h2><span class="num">9</span>JSON failures: four tracebacks <span class="mode-badge mode-troubleshoot">Troubleshoot</span> <span class="tb">15 min</span></h2>
+<div class="task-block">
+  <h3>Scenario / symptom</h3>
+  <p>Four scripts against a REST API, and each one fails. For each, name the root cause and the one-line fix. The evidence is the last line of real output; the response bodies are samples.</p>
+  <h3>Given evidence</h3>
+  <p><strong>(a)</strong></p>
+<pre><code>resp = requests.get(url, headers=headers, verify=False)
+data = resp.text
+for d in data["response"]:
+    print(d["hostname"])
+
+TypeError: string indices must be integers, not 'str'</code></pre>
+  <p><strong>(b)</strong></p>
+<pre><code>resp = requests.get(url, headers=headers, verify=False)
+data = resp.json()
+
+requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+&gt;&gt;&gt; print(resp.status_code, resp.text)
+401 &lt;html&gt;&lt;body&gt;Session expired. Please log in.&lt;/body&gt;&lt;/html&gt;</code></pre>
+  <p><strong>(c)</strong></p>
+<pre><code>data = resp.json()
+print(data["response"]["hostname"])
+
+TypeError: list indices must be integers or slices, not str</code></pre>
+  <p><strong>(d)</strong> The API rejects the request with a 4xx.</p>
+<pre><code>payload = {"name": "Loopback100", "enabled": True}
+resp = requests.post(url, data=payload, headers={"X-Auth-Token": token})
+
+&gt;&gt;&gt; print(resp.request.headers["Content-Type"]); print(resp.request.body)
+application/x-www-form-urlencoded
+name=Loopback100&amp;enabled=True</code></pre>
+  <h3>Diagnostic verification</h3>
+  <p>In <code>python3 -i</code>: <code>type(data)</code>, <code>resp.status_code</code>, <code>resp.text[:200]</code>, <code>resp.request.headers</code>.</p>
+  <details class="hint"><summary>Hint</summary><div class="content"><p>Read the quoted type name in each message (A5): it tells you what you were actually holding. For (d), compare the Content-Type you sent with what a JSON API expects.</p></div></details>
+  <details class="solution"><summary>Solution</summary><div class="content">
+    <ol>
+      <li><strong>(a)</strong> Root cause: <code>resp.text</code> is a str, so <code>data["response"]</code> indexes a string. Fix: <code>data = resp.json()</code>.</li>
+      <li><strong>(b)</strong> Root cause: the body is an HTML page, not JSON, because the request isn't authenticated (401). Fix: get a fresh token or fix the auth, and check <code>resp.status_code</code> (or call <code>resp.raise_for_status()</code>) <em>before</em> <code>.json()</code>.</li>
+      <li><strong>(c)</strong> Root cause: <code>data["response"]</code> is a list of devices. Fix: <code>data["response"][0]["hostname"]</code>, or loop over the list.</li>
+      <li><strong>(d)</strong> Root cause: <code>data=</code> with a dict sends form fields, not JSON. Fix: <code>requests.post(url, json=payload, headers=...)</code>.</li>
+    </ol>
+  </div></details>
+</div>
+
+<!-- DRILL 10 -->
+<h2><span class="num">10</span>Docs sprint: find it in under 60 seconds <span class="mode-badge mode-consume">Consume</span> <span class="tb">10 min</span></h2>
+<div class="task-block">
+  <h3>Task</h3>
+  <p>Use only the docs (A6 paths) or <code>help()</code>. Don't answer from memory. The skill here is navigation speed.</p>
+  <ol>
+    <li>Why does <code>"a  b".split(" ")</code> give <code>['a', '', 'b']</code> while <code>"a  b".split()</code> gives <code>['a', 'b']</code>?</li>
+    <li>Which <code>json.dumps</code> arguments give sorted keys and a 2-space indent?</li>
+    <li>What does <code>d.pop("missing")</code> do without a default?</li>
+    <li>JSON <code>null</code> becomes which Python object?</li>
+    <li>Which string method removes a leading <code>ietf-interfaces:</code>, and only if it's there?</li>
+    <li>What format spec right-aligns a number in 8 characters inside an f-string?</li>
+    <li>Which built-in gives you the index and the item together while looping?</li>
+    <li>How do you copy a nested dict so that editing the copy doesn't touch the original?</li>
+    <li>What exception does <code>resp.json()</code> raise when the body isn't JSON?</li>
+    <li>Which <code>help()</code> topic opens the dict docs offline?</li>
+  </ol>
+  <details class="hint"><summary>Hint</summary><div class="content"><p>Start from the <strong>type</strong> you're working with: its page in Built-in Types, or its module page. Use the browser's find-in-page (Ctrl+F) on the method name.</p></div></details>
+  <details class="solution"><summary>Answers and where they live</summary><div class="content">
+    <div class="scroll"><table>
+      <tr><th>#</th><th>Answer</th><th>Path</th></tr>
+      <tr><td>1</td><td>With an explicit <code>sep</code>, consecutive separators produce empty strings. With no <code>sep</code>, runs of whitespace count as one separator.</td><td>Built-in Types › String Methods › <a href="https://docs.python.org/3/library/stdtypes.html#str.split">str.split</a></td></tr>
+      <tr><td>2</td><td><code>sort_keys=True, indent=2</code></td><td>json › Basic Usage › <a href="https://docs.python.org/3/library/json.html#json.dump">json.dump</a></td></tr>
+      <tr><td>3</td><td>Raises <code>KeyError</code></td><td>Built-in Types › Mapping Types › <a href="https://docs.python.org/3/library/stdtypes.html#dict.pop">pop</a></td></tr>
+      <tr><td>4</td><td><code>None</code></td><td>json › <a href="https://docs.python.org/3/library/json.html#json-to-py-table">JSONDecoder conversion table</a></td></tr>
+      <tr><td>5</td><td><code>s.removeprefix("ietf-interfaces:")</code> (3.9+)</td><td>String Methods › <a href="https://docs.python.org/3/library/stdtypes.html#str.removeprefix">str.removeprefix</a></td></tr>
+      <tr><td>6</td><td><code>f"{n:&gt;8}"</code></td><td>string › <a href="https://docs.python.org/3/library/string.html#formatspec">Format Specification Mini-Language</a></td></tr>
+      <tr><td>7</td><td><code>enumerate(iterable, start=0)</code></td><td>Built-in Functions › <a href="https://docs.python.org/3/library/functions.html#enumerate">enumerate</a></td></tr>
+      <tr><td>8</td><td><code>copy.deepcopy(d)</code>; <code>d.copy()</code> is shallow</td><td>Library Reference › <a href="https://docs.python.org/3/library/copy.html#copy.deepcopy">copy</a></td></tr>
+      <tr><td>9</td><td><code>requests.exceptions.JSONDecodeError</code>, which is also a <code>ValueError</code></td><td>requests › API › <a href="https://requests.readthedocs.io/en/latest/api/#requests.Response.json">Response.json</a></td></tr>
+      <tr><td>10</td><td><code>help("DICTIONARIES")</code></td><td>Interpreter (A0)</td></tr>
+    </table></div>
+  </div></details>
+</div>
+
+<!-- STRETCH -->
+<h2><span class="num">S</span>Stretch: live interface report <span class="mode-badge mode-build">Build</span> <span class="tb">30 min · no solution</span></h2>
+<div class="task-block">
+  <h3>Requirement</h3>
+  <p>Against your Cat8000V in CML, write <code>intf_report.py</code> that:</p>
+  <ol>
+    <li>GETs <code>ietf-interfaces:interfaces</code> over RESTCONF and prints an aligned table: name, enabled, first IPv4 address or <code>-</code>, and description or <code>-</code>.</li>
+    <li>Applies the drill 7 payload to Loopback100, then GETs only that interface and prints <code>PASS</code> if the description matches.</li>
+    <li>Never crashes on a bad password or an empty body. On any non-2xx, it prints the status code and the first 200 characters of the body, then exits non-zero.</li>
+    <li>Reads credentials from environment variables, not from the code.</li>
+  </ol>
+  <h3>Docs</h3>
+  <ul class="docs"><li><a href="https://docs.python.org/3/library/os.html#os.environ">os.environ</a> · <a href="https://docs.python.org/3/library/sys.html#sys.exit">sys.exit</a> · <a href="https://requests.readthedocs.io/en/latest/user/quickstart/#response-status-codes">Response Status Codes</a> · <a href="https://docs.python.org/3/library/string.html#formatspec">Format Spec</a></li></ul>
+  <h3>Verification</h3>
+  <ul>
+    <li>The table shows Loopback100 with <code>Built by Python</code>, and the script prints <code>PASS</code>.</li>
+    <li>Run it again with a wrong password exported. You should get a status line and body snippet, no traceback, and <code>echo $?</code> should be non-zero.</li>
+  </ul>
+</div>
+
+<h2 id="recall"><span class="num">R</span>60-second recall check</h2>
+<p>Do this at the start of every Python study session. Say the answer out loud, then open it. Any miss goes back into that day's drills.</p>
+<div class="task-block">
+  <details class="hint"><summary>Add one item to a list. What does the call return?</summary><div class="content"><p><code>l.append(x)</code> returns <code>None</code>.</p></div></details>
+  <details class="hint"><summary>Add every item of list b to list a, in place</summary><div class="content"><p><code>a.extend(b)</code></p></div></details>
+  <details class="hint"><summary>Remove a dict key and get its value back</summary><div class="content"><p><code>d.pop("k")</code>, or <code>d.pop("k", None)</code> if it may be missing</p></div></details>
+  <details class="hint"><summary>Read a dict key with no KeyError possible</summary><div class="content"><p><code>d.get("k", default)</code></p></div></details>
+  <details class="hint"><summary>Loop over a dict's keys and values</summary><div class="content"><p><code>for k, v in d.items():</code></p></div></details>
+  <details class="hint"><summary>JSON text → Python, and Python → JSON text</summary><div class="content"><p><code>json.loads(text)</code> / <code>resp.json()</code> · <code>json.dumps(obj)</code> (s = string)</p></div></details>
+  <details class="hint"><summary>Pretty-print any nested structure</summary><div class="content"><p><code>print(json.dumps(x, indent=2))</code></p></div></details>
+  <details class="hint"><summary>List of ints → "10,20,30"</summary><div class="content"><p><code>",".join(str(v) for v in vlans)</code></p></div></details>
+  <details class="hint"><summary>Strip whitespace from s and keep the result</summary><div class="content"><p><code>s = s.strip()</code>. Strings are immutable, so you have to assign.</p></div></details>
+  <details class="hint"><summary>Sorted copy vs sort in place</summary><div class="content"><p><code>sorted(x)</code> returns a new list · <code>x.sort()</code> returns None</p></div></details>
+  <details class="hint"><summary>Empty set literal</summary><div class="content"><p><code>set()</code>, because <code>{}</code> is a dict</p></div></details>
+  <details class="hint"><summary>Merge defaults with overrides into a new dict</summary><div class="content"><p><code>{**defaults, **overrides}</code> or <code>defaults | overrides</code>. The right side wins.</p></div></details>
+  <details class="hint"><summary>Send a dict as a JSON request body</summary><div class="content"><p><code>requests.post(url, json=payload)</code>, not <code>data=payload</code></p></div></details>
+  <details class="hint"><summary>What goes in brackets, and what goes after a dot?</summary><div class="content"><p>Brackets: dict keys and list indexes. Dot: methods and attributes of objects, and functions in modules.</p></div></details>
+  <details class="hint"><summary>"string indices must be integers": what are you holding?</summary><div class="content"><p>A str, usually unparsed JSON text. Call <code>.json()</code> or <code>json.loads()</code>.</p></div></details>
+</div>
+
+<h2 id="next"><span class="num">Next</span>Fundamentals to queue after this</h2>
+<div class="scroll"><table>
+  <tr><th>Topic</th><th>Why it matters for v1.2</th><th>Docs</th></tr>
+  <tr><td>f-strings and format spec</td><td>Readable output, URL building</td><td><a href="https://docs.python.org/3/tutorial/inputoutput.html#tut-f-strings">#tut-f-strings</a> · <a href="https://docs.python.org/3/library/string.html#formatspec">#formatspec</a></td></tr>
+  <tr><td>Comprehensions</td><td>Filtering API data in one line</td><td><a href="https://docs.python.org/3/tutorial/datastructures.html#tut-listcomps">#tut-listcomps</a></td></tr>
+  <tr><td>Functions: defaults, return, <code>**kwargs</code></td><td>2.1 / 2.2 code structure, passing option dicts to requests</td><td><a href="https://docs.python.org/3/tutorial/controlflow.html#tut-functions">#tut-functions</a> · <a href="https://docs.python.org/3/tutorial/controlflow.html#tut-unpacking-arguments">#tut-unpacking-arguments</a></td></tr>
+  <tr><td>try / except, <code>raise_for_status()</code></td><td>1.5 diagnosis, 5.1.e error handling</td><td><a href="https://docs.python.org/3/tutorial/errors.html#tut-handling">#tut-handling</a> · <a href="https://requests.readthedocs.io/en/latest/user/quickstart/#response-status-codes">requests status codes</a></td></tr>
+  <tr><td><code>os.environ</code> / <code>os.getenv</code></td><td>5.4 / 5.5: keep secrets out of code</td><td><a href="https://docs.python.org/3/library/os.html#os.environ">os.environ</a> · <a href="https://docs.python.org/3/library/os.html#os.getenv">os.getenv</a></td></tr>
+  <tr><td><code>argparse</code></td><td>2.2: Python CLI app (check which CLI library your workbook chapter 1 and the CWS use)</td><td><a href="https://docs.python.org/3/howto/argparse.html">argparse tutorial</a></td></tr>
+  <tr><td><code>logging</code></td><td>5.1.e logging, 2.4.c auditing</td><td><a href="https://docs.python.org/3/howto/logging.html">Logging HOWTO</a></td></tr>
+  <tr><td><code>if __name__ == "__main__":</code></td><td>Scripts that are also importable modules</td><td><a href="https://docs.python.org/3/tutorial/modules.html#tut-modulesasscripts">#tut-modulesasscripts</a></td></tr>
+</table></div>
+
+<style>
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
+  footer li { margin: 6px 0; }
+</style>
+<footer>
+  <h3>Self-check process</h3>
+  <ol>
+    <li>Attempt it cold within the time box.</li>
+    <li>If you're stuck, open the hint, not the solution.</li>
+    <li>Diff your code against the solution and name the gap in one line (e.g. "assigned an in-place result").</li>
+    <li>Log every drill where you opened Solution. Redo those cold in 48 hours.</li>
+  </ol>
+  <h3>Carry forward</h3>
+  <ul>
+    <li>Verified 2026-12-06: every drill solution and every error message was run on Python 3.12.13 with requests 2.34.2. Doc anchors were checked against the CPython 3.12 doc sources and the requests docs source.</li>
+    <li>Still to confirm on the real CWS: the Python version, and that the <code>help("TOPIC")</code> pages exist (prereq step 2).</li>
+    <li>Drill 7's live PATCH and the stretch task haven't been run against a Cat8000V yet.</li>
+  </ul>
+</footer>
+
+</div>
+</body>
+</html>
