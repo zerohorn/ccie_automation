@@ -5,7 +5,7 @@ Format: `- [ ] <unit> | <topic> | <task mode> | prereq: <workbook chapters>`
 
 ## Queue
 
-- [ ] 2.4-core | MCP server fundamentals: tools, resources, structured inputs/outputs (2.4.e) | Build | prereq: WB Ch 2
+- [x] 2.4-core | MCP server fundamentals: tools, resources, structured inputs/outputs (2.4.e) | Build | prereq: WB Ch 2 | done 2026-12-08 (ran with Ch 2 at 4/7 + JSON Schema primer)
 - [ ] 3.1-fmc | Secure Firewall Management Center API scripts | Modify/Troubleshoot | prereq: WB Ch 1-2
 - [ ] 2.4.a | MCP authentication and authorization | Build | prereq: 2.4-core
 - [ ] 3.1-splunk | Splunk Enterprise REST API and HEC scripts | Modify/Troubleshoot | prereq: WB Ch 1-2

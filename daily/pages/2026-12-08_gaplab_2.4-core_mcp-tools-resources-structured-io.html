@@ -1,0 +1,586 @@
+<title>MCP Server Fundamentals Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: a lab workbook page, terse and exact
+   IDEA a planning-office job sheet: spec on the left, contract stamped beside it
+   PICTURE the function-to-contract diagram: one Python signature, four wire artifacts
+   COLOUR stone ground, black ink, brick accent, white panels; night #171513
+   TYPE system sans, heavy titles, monospace for code only
+   LAYOUT title + facts grid across the top, then one reading column at 860px; diagrams full column width, capped */
+:root{--bg:#e7e4df;--panel:#ffffff;--ink:#141210;--muted:#57524b;--rule:#c9c4bc;--accent:#c8371e;--accent-soft:#f3d6cf;--on-accent:#ffffff;--code:#f4f2ee;--ok:#1f6f43;--warn:#8a5a00;--blue:#1d4f91;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--on-accent:#171513;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--blue:#8db8f0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--on-accent:#171513;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--blue:#8db8f0;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:11}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ink);color:var(--bg)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:2px 16px;padding-block:8px;font-size:14px}
+nav.toc a{color:var(--bg);text-decoration:none;font-weight:600}
+nav.toc a:hover,nav.toc a:focus-visible{text-decoration:underline}
+header{padding-block:26px 6px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:38px 0 12px;font-weight:800;scroll-margin-top:60px}
+h3{font-size:19px;margin:0 0 6px;line-height:1.2}
+h4{font-size:15px;margin:14px 0 4px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 14px}
+.meta div{padding:8px 10px 8px 0;font-size:14px}
+.meta b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.topic{background:var(--panel);border-left:6px solid var(--accent);padding:12px 16px;margin:0 0 12px;font-size:15px}
+.note{font-size:14px;color:var(--muted)}
+ul.tight{margin:8px 0;padding-left:20px}
+ul.tight li{margin:4px 0}
+.fig{background:var(--panel);border:1px solid var(--rule);padding:14px;margin:12px 0}
+.fig svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+.fig figcaption,.fig .cap{font-size:14px;color:var(--muted);margin-top:8px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+svg .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel)}
+th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--ink);font-size:13.5px}
+td code{font-size:13px}
+.task{background:var(--panel);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:14px 16px;margin:0 0 18px}
+.task .tb{float:right;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;margin-left:10px}
+.task h4{color:var(--muted);font-size:13.5px;margin:14px 0 4px}
+.task p{margin:6px 0}
+pre{background:var(--code);border:1px solid var(--rule);padding:10px 12px;overflow-x:auto;font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal;font-size:inherit}
+details{margin-top:10px;border-top:1px dashed var(--rule);padding-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:28px}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.checks{background:var(--panel);border:1px solid var(--rule);padding:4px 16px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--rule);font-size:15px}
+.checks label:first-child{border-top:0}
+.checks input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.q{background:var(--panel);border:1px solid var(--rule);padding:12px 16px;margin:0 0 12px}
+.q .tag{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 4px}
+.q p{margin:4px 0}
+.why{color:var(--muted);font-size:15px}
+a{color:var(--accent)}
+.b{display:inline-block;font-size:12px;font-weight:700;padding:0 5px;margin-left:4px;border:1px solid currentColor;border-radius:3px;white-space:nowrap;vertical-align:1px;text-decoration:none}
+.b.v{color:var(--ok)}
+.b.i{color:var(--warn)}
+.warn{color:var(--warn);font-weight:600}
+.links h3{font-size:16px;margin:14px 0 4px}
+.links ul{margin:0;padding-left:20px}
+.links li{margin:5px 0}
+footer{margin:36px 0 0;padding-block:16px 40px;border-top:2px solid var(--ink);font-size:14px}
+footer p{margin:6px 0}
+.s-panel{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}
+.s-ink{fill:var(--ink)}
+.s-bg{fill:var(--bg)}
+.s-muted{fill:var(--muted)}
+.s-acc{fill:var(--accent)}
+.s-onacc{fill:var(--on-accent)}
+.s-soft{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.s-line{stroke:var(--ink);stroke-width:2;fill:none}
+.s-arrow{fill:var(--ink)}
+.s-code{fill:var(--code);stroke:var(--rule);stroke-width:1.5}
+@media (max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.task .tb{float:none;display:block;margin:0 0 4px}}
+</style>
+
+<nav class="toc" aria-label="Contents"><div class="wrap"><a href="#snap">Snapshot</a><a href="#fit">Fit</a><a href="#concepts">Concepts</a><a href="#setup">Setup</a><a href="#tasks">Tasks</a><a href="#speed">Speed</a><a href="#recall">Recall</a><a href="#deeper">Deeper</a><a href="#audit">Audit</a></div></nav>
+
+<div class="wrap">
+<header>
+<h1>MCP server fundamentals: tools, resources and structured I/O</h1>
+<div class="meta">
+<div><b>Date</b>Tuesday 8 December 2026</div>
+<div><b>Domain</b>2.0 Infrastructure as Code (30%)</div>
+<div><b>Task mode</b>Build</div>
+<div><b>Time box</b>60 min + 15 min stretch</div>
+<div><b>Platform</b>Candidate Workstation, Python 3, mcp 2.3.0 (v1 path: 1.30.0)</div>
+<div><b>Queue</b>Gap unit 1 of 14 (2.4-core)</div>
+</div>
+<div class="topic"><b>2.4</b> Create Python based Model Context Protocol (MCP) servers that include the following capabilities to enable Large Language Models (LLMs) to integrate with network automation systems. <b>Today: 2.4.e</b> Structured data inputs/outputs, plus the server core that 2.4.a–d build on.</div>
+<p class="note">WB Ch 2 is 4 of 7 done (OpenAPI items open), so Concepts opens with a JSON Schema primer. Wording from the exam topics PDF in <code>reference/</code>; online: <a href="https://learningnetwork.cisco.com/s/ccie-automation-v1-2-exam-topics" target="_blank" rel="noopener">CCIE Automation v1.2 Exam Topics</a><span class="b i">🔎</span></p>
+</header>
+
+<section id="snap">
+<h2>Mental snapshot</h2>
+<ul class="tight">
+<li>An MCP server is a JSON-RPC 2.0 service. Clients discover with <code>tools/list</code> and <code>resources/list</code>, and act with <code>tools/call</code> and <code>resources/read</code>.</li>
+<li>Tools are model-controlled actions with a JSON Schema contract. Resources are application-driven data at a URI.</li>
+<li>In the SDK the signature is the contract: hints become <code>inputSchema</code>, the return annotation <code>outputSchema</code>, the docstring the description.</li>
+<li>Structured output goes out twice: <code>structuredContent</code> plus a JSON text copy.</li>
+<li>Errors the model can fix are results with <code>isError: true</code>. Protocol faults are JSON-RPC errors.</li>
+<li>Two SDK lines: v1 <code>FastMCP</code> (spec 2025-11-25, handshake) and v2 <code>MCPServer</code> (2026-07-28, no handshake). The exam's version isn't published.</li>
+<li>stdio for a local subprocess, Streamable HTTP (one <code>/mcp</code> POST endpoint) for remote.</li>
+</ul>
+</section>
+
+<section id="fit">
+<h2>Where this fits</h2>
+<figure class="fig">
+<svg viewBox="0 0 440 600" role="img" aria-label="Blueprint 2.0 contains 2.4 MCP servers with sub-items a to e; today covers the core and 2.4.e. Below, the tool chain: LLM host, MCP client, JSON-RPC over stdio or HTTP, the netinv MCP server you build, and the automation systems behind it.">
+<text x="0" y="16" class="s-muted" font-size="15" font-weight="700">Blueprint</text>
+<rect x="0" y="26" width="440" height="40" class="s-ink"/>
+<text x="14" y="52" class="s-bg" font-size="17" font-weight="700">2.0 Infrastructure as Code (30%)</text>
+<rect x="0" y="74" width="440" height="40" class="s-panel"/>
+<text x="14" y="100" class="s-ink" font-size="17" font-weight="700">2.4 Python MCP servers</text>
+<g font-size="15" text-anchor="middle">
+<rect x="0" y="122" width="80" height="50" class="s-panel"/><text x="40" y="143" class="s-muted">2.4.a</text><text x="40" y="163" class="s-ink">Auth</text>
+<rect x="90" y="122" width="80" height="50" class="s-panel"/><text x="130" y="143" class="s-muted">2.4.b</text><text x="130" y="163" class="s-ink">Elicit</text>
+<rect x="180" y="122" width="80" height="50" class="s-panel"/><text x="220" y="143" class="s-muted">2.4.c</text><text x="220" y="163" class="s-ink">Audit</text>
+<rect x="270" y="122" width="80" height="50" class="s-panel"/><text x="310" y="143" class="s-muted">2.4.d</text><text x="310" y="163" class="s-ink">_meta</text>
+<rect x="360" y="122" width="80" height="50" class="s-acc"/><text x="400" y="143" class="s-onacc">2.4.e</text><text x="400" y="163" class="s-onacc" font-weight="700">I/O</text>
+</g>
+<rect x="0" y="180" width="440" height="36" class="s-soft"/>
+<text x="14" y="204" class="s-ink" font-size="16" font-weight="700">Today: server core + 2.4.e. a–d build on it.</text>
+<text x="0" y="252" class="s-muted" font-size="15" font-weight="700">Tool chain</text>
+<rect x="20" y="262" width="400" height="54" class="s-panel"/>
+<text x="34" y="284" class="s-ink" font-size="17" font-weight="700">LLM host</text>
+<text x="34" y="305" class="s-muted" font-size="15">Claude Desktop, an IDE agent, your app</text>
+<path d="M220 316 V334" class="s-line"/><path d="M214 330 L220 340 L226 330 Z" class="s-arrow"/>
+<rect x="20" y="340" width="400" height="54" class="s-panel"/>
+<text x="34" y="362" class="s-ink" font-size="17" font-weight="700">MCP client (inside the host)</text>
+<text x="34" y="383" class="s-muted" font-size="15">today: check.py</text>
+<path d="M220 394 V428" class="s-line"/><path d="M214 424 L220 434 L226 424 Z" class="s-arrow"/>
+<text x="232" y="412" class="s-ink" font-size="14">JSON-RPC 2.0</text>
+<text x="232" y="428" class="s-muted" font-size="14">stdio or HTTP /mcp</text>
+<rect x="20" y="434" width="400" height="80" fill="var(--panel)" stroke="var(--accent)" stroke-width="3"/>
+<text x="34" y="457" class="s-ink" font-size="17" font-weight="700">MCP server: netinv (you build it)</text>
+<text x="34" y="479" class="s-ink mono" font-size="14">tools: list_devices, get_device, add_vlan</text>
+<text x="34" y="500" class="s-ink mono" font-size="14">resources: inventory://devices[/…]</text>
+<path d="M220 514 V532" class="s-line"/><path d="M214 528 L220 538 L226 528 Z" class="s-arrow"/>
+<rect x="20" y="538" width="400" height="58" class="s-panel"/>
+<text x="34" y="560" class="s-ink" font-size="17" font-weight="700">Automation systems</text>
+<text x="34" y="582" class="s-muted" font-size="15">inventory, RESTCONF (stretch), 3.1 APIs</text>
+</svg>
+<figcaption>2.4.a–d each add a capability to today's server; the 3.1 units give it real APIs to wrap.</figcaption>
+</figure>
+</section>
+
+<section id="concepts">
+<h2>Concepts to exam depth</h2>
+<h3>Primer: JSON Schema, the contract language</h3>
+<p>OpenAPI and MCP share one contract language. Flask-RESTX emits Swagger 2.0. OpenAPI 3.1's Schema Object is a superset of JSON Schema 2020-12, and MCP defaults to 2020-12 when there's no <code>$schema</code>. Learn the keywords once.</p>
+<div class="scroll"><table>
+<thead><tr><th>Python (MCP SDK)</th><th>JSON Schema emitted</th><th>Flask-RESTX (WB Ch 2)</th></tr></thead>
+<tbody>
+<tr><td><code>hostname: str</code> (no default)</td><td><code>"type": "string"</code>, listed in <code>required</code></td><td><code>fields.String(required=True)</code></td></tr>
+<tr><td><code>Annotated[int, Field(ge=1, le=4094)]</code></td><td><code>"minimum": 1, "maximum": 4094</code></td><td><code>fields.Integer(min=1, max=4094)</code></td></tr>
+<tr><td><code>Field(max_length=32, pattern=…)</code></td><td><code>"maxLength"</code>, <code>"pattern"</code></td><td><code>fields.String(max_length=32, pattern=…)</code></td></tr>
+<tr><td><code>Literal["cat8000v", …]</code></td><td><code>"enum": [...]</code></td><td><code>fields.String(enum=[...])</code></td></tr>
+<tr><td><code>Platform | None = None</code></td><td><code>anyOf</code> [enum, null], <code>"default": null</code>, not required</td><td>optional by default</td></tr>
+<tr><td>nested <code>BaseModel</code></td><td><code>"$ref": "#/$defs/Vlan"</code></td><td><code>fields.Nested(vlan)</code> → <code>#/definitions/Vlan</code></td></tr>
+</tbody></table></div>
+<p class="note">Every row ran here: mcp 2.3.0 (pydantic 2.13.5), flask-restx 1.3.2.</p>
+
+<h3>L1: two primitives today</h3>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Tools</th><th>Resources</th></tr></thead>
+<tbody>
+<tr><td>Who uses it</td><td>The model ("model-controlled")</td><td>The host ("application-driven")</td></tr>
+<tr><td>Discover</td><td><code>tools/list</code></td><td><code>resources/list</code>, <code>resources/templates/list</code></td></tr>
+<tr><td>Use</td><td><code>tools/call</code> {name, arguments}</td><td><code>resources/read</code> {uri}</td></tr>
+<tr><td>Addressed by</td><td>Name: 1–128 chars, A–Z a–z 0–9 <code>_ - .</code> (SHOULD)</td><td>URI, or an RFC 6570 template like <code>inventory://devices/{hostname}</code></td></tr>
+<tr><td>Input contract</td><td><code>inputSchema</code> (JSON Schema object)</td><td>Template variables</td></tr>
+<tr><td>Output</td><td><code>content[]</code>, <code>structuredContent</code>, <code>isError</code></td><td><code>contents[]</code>, each <code>text</code> or base64 <code>blob</code></td></tr>
+<tr><td>Not found / failure</td><td>Result with <code>isError: true</code></td><td>JSON-RPC error <code>-32602</code></td></tr>
+<tr><td>Good for</td><td>Parameterised queries, changes</td><td>Context: inventory, configs, docs</td></tr>
+</tbody></table></div>
+
+<h3>L2: what one call looks like on the wire</h3>
+<p>2026-07-28 has no <code>initialize</code>. Each request carries version and capabilities in <code>params._meta</code>. HTTP POSTs add <code>MCP-Protocol-Version</code>, <code>Mcp-Method</code> and <code>Mcp-Name</code> headers. Captured from the Task 5 server:</p>
+<pre><code>→ {"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"add_vlan",
+    "arguments":{"hostname":"switch2","vlan_id":30,"name":"LAB"},
+    "_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28",
+             "io.modelcontextprotocol/clientInfo":{"name":"curl","version":"1"},
+             "io.modelcontextprotocol/clientCapabilities":{}}}}
+← {"jsonrpc":"2.0","id":7,"result":{
+    "content":[{"type":"text","text":"{\n  \"hostname\": \"switch2\", ... }"}],
+    "isError":false,"resultType":"complete",
+    "structuredContent":{"hostname":"switch2","vlan_id":30,"name":"LAB","changed":true},
+    "_meta":{"io.modelcontextprotocol/serverInfo":{"name":"netinv","version":""}}}}</code></pre>
+<p>A v1 client (or v2 <code>mode="legacy"</code>) sends <code>initialize</code> and gets 2025-11-25. The v2 server answers both.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 440 468" role="img" aria-label="The get_device function. Its parameter becomes inputSchema, its docstring the description, its return annotation the outputSchema, and its return value becomes structuredContent plus a JSON text copy.">
+<rect x="0" y="0" width="440" height="112" class="s-code"/>
+<text x="14" y="28" class="s-muted mono" font-size="15">@mcp.tool()</text>
+<text x="14" y="52" class="s-ink mono" font-size="15">def get_device(<tspan fill="var(--blue)" font-weight="700">hostname: str</tspan>) <tspan fill="var(--accent)" font-weight="700">-&gt; Device</tspan>:</text>
+<text x="50" y="76" class="mono" font-size="15" fill="var(--warn)" font-weight="700">"""Return one device's record."""</text>
+<text x="50" y="100" class="mono" font-size="15" fill="var(--ok)" font-weight="700">return Device(**_lookup(hostname))</text>
+<g font-size="15">
+<rect x="0" y="126" width="6" height="70" fill="var(--blue)"/><rect x="6" y="126" width="434" height="70" class="s-panel"/>
+<text x="20" y="150" class="s-ink" font-weight="700">inputSchema (tools/list)</text>
+<text x="20" y="176" class="s-ink mono" font-size="13.5">properties.hostname: {type: string}</text>
+<text x="20" y="192" class="s-ink mono" font-size="13.5">required: [hostname]</text>
+<rect x="0" y="206" width="6" height="56" fill="var(--warn)"/><rect x="6" y="206" width="434" height="56" class="s-panel"/>
+<text x="20" y="230" class="s-ink" font-weight="700">description (tools/list)</text>
+<text x="20" y="252" class="s-ink mono" font-size="13.5">"Return one device's record."</text>
+<rect x="0" y="272" width="6" height="70" fill="var(--accent)"/><rect x="6" y="272" width="434" height="70" class="s-panel"/>
+<text x="20" y="296" class="s-ink" font-weight="700">outputSchema (tools/list)</text>
+<text x="20" y="320" class="s-ink mono" font-size="13.5">title: Device, $defs: {Vlan}</text>
+<text x="20" y="336" class="s-ink mono" font-size="13.5">required: hostname, platform, …</text>
+<rect x="0" y="352" width="6" height="110" fill="var(--ok)"/><rect x="6" y="352" width="434" height="110" class="s-panel"/>
+<text x="20" y="376" class="s-ink" font-weight="700">CallToolResult (tools/call)</text>
+<text x="20" y="400" class="s-ink mono" font-size="13.5">structuredContent: {hostname: router1, …}</text>
+<text x="20" y="422" class="s-ink mono" font-size="13.5">content[0].text: same object as JSON</text>
+<text x="20" y="444" class="s-ink mono" font-size="13.5">isError: false</text>
+</g>
+</svg>
+<figcaption>One Python function, four contract pieces. Schemas are an excerpt of what <code>check.py tools</code> prints.</figcaption>
+</figure>
+
+<h3>L3: exam-depth details (all ran here)</h3>
+<ul class="tight">
+<li><b>Wrapping.</b> Models, TypedDicts, dataclasses and <code>dict[str, X]</code> go out as is. Scalars, lists and unions are wrapped as <code>{"result": ...}</code>, one text block per list item.</li>
+<li><b>Output validation.</b> With an <code>outputSchema</code> the server MUST conform. On a mismatch the SDK returns <code>isError: true</code>, "Error executing tool &lt;name&gt;" and no <code>structuredContent</code>. Details go to the server log only.</li>
+<li><b>Input validation.</b> Bad arguments are a tool execution error, not a protocol error. Pydantic is lax: <code>"20"</code> passes as <code>20</code> unless the field has <code>strict=True</code>. Extra arguments are ignored.</li>
+<li><b>No-parameter tools.</b> The SDK emits <code>{"type": "object", "properties": {}}</code>. The spec recommends <code>"additionalProperties": false</code>.</li>
+<li><b>Unknown tool.</b> The spec's example is JSON-RPC <code>-32602</code>, but both SDK lines return <code>isError: true</code>, "Unknown tool: &lt;name&gt;".</li>
+<li><b>Resource not found.</b> Now <code>-32602</code> (was <code>-32002</code>), never empty <code>contents</code>. v1.30.0's <code>ResourceError</code> came back as code <code>0</code>.</li>
+<li><b>stdio.</b> Only MCP messages on stdout. Logs go to stderr. A stray <code>print()</code> made the v2 client log <code>Invalid JSON … 'DEBUG called hello'</code>. It survived; don't rely on that.</li>
+</ul>
+</section>
+
+<section id="setup">
+<h2>Lab setup</h2>
+<div class="checks">
+<label><input type="checkbox" id="pre1"> <span>Candidate Workstation, or any Linux host with Python 3 (tested on 3.13). <code>python3 --version</code></span></label>
+<label><input type="checkbox" id="pre2"> <span>Repo pulled: <code>cd ~/ccie_automation &amp;&amp; git pull</code></span></label>
+<label><input type="checkbox" id="pre3"> <span>venv with the tested SDK: <code>cd daily/labs/2026-12-08_2.4-core &amp;&amp; python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -r requirements.txt</code></span></label>
+<label><input type="checkbox" id="pre4"> <span>Starter runs: <code>python check.py tools</code> prints <code># mcp 2.3.0 | protocol 2026-07-28</code> and no tools</span></label>
+<label><input type="checkbox" id="pre5"> <span>Stretch only: router1 (Cat8000V, 10.0.0.251) up in HORNLAB01 with RESTCONF enabled</span></label>
+</div>
+<p><b>Lab context.</b> Tasks 1–5 need no CML nodes or dCloud. <code>inventory.json</code> is sample data (only router1's address is real). Files: <code>server.py</code> (starter), <code>check.py</code> (verification client for mcp 1.x and 2.x), <code>inventory.json</code>, <code>README.md</code>.</p>
+<h3>SDK v1 vs v2: the lines that change</h3>
+<div class="scroll"><table>
+<thead><tr><th></th><th>v1 (tested 1.30.0)</th><th>v2 (tested 2.3.0)</th></tr></thead>
+<tbody>
+<tr><td>Server class</td><td><code>from mcp.server.fastmcp import FastMCP</code></td><td><code>from mcp.server import MCPServer</code></td></tr>
+<tr><td>Errors import</td><td><code>mcp.server.fastmcp.exceptions</code>: <code>ToolError</code>, <code>ResourceError</code></td><td><code>mcp.server.mcpserver.exceptions</code>: adds <code>ResourceNotFoundError</code></td></tr>
+<tr><td>HTTP host/port</td><td><code>FastMCP("x", host=…, port=…)</code></td><td><code>run("streamable-http", host=…, port=…)</code>; constructor <code>port=</code> is a TypeError</td></tr>
+<tr><td>Spec and handshake</td><td>2025-11-25, <code>initialize</code> first</td><td>2026-07-28, <code>_meta</code> on every request; also serves 2025-11-25</td></tr>
+<tr><td>Test client</td><td><code>create_connected_server_and_client_session(app._mcp_server)</code></td><td><code>async with Client(app) as c:</code></td></tr>
+<tr><td>Result fields</td><td><code>isError</code>, <code>structuredContent</code>, <code>outputSchema</code></td><td><code>is_error</code>, <code>structured_content</code>, <code>output_schema</code> (wire stays camelCase)</td></tr>
+<tr><td>Crash text to model</td><td>"Error executing tool X: &lt;str(exc)&gt;" (leaks)</td><td>"Error executing tool X" only</td></tr>
+</tbody></table></div>
+<p class="note"><code>from fastmcp import FastMCP</code> in some Cisco samples is a separate PyPI package (<code>fastmcp</code> 4.2.7, PrefectHQ), not the official SDK.</p>
+</section>
+
+<section id="tasks">
+<h2>Tasks</h2>
+
+<div class="task" id="t1">
+<span class="tb">10 min</span>
+<h3>Task 1: first tool with a constrained input</h3>
+<h4>Requirement</h4>
+<p>Add a tool <code>list_devices</code> that returns inventory hostnames. An optional <code>platform</code> argument accepts only the three platform values (use the <code>Platform</code> alias); omit it for all devices.</p>
+<h4>Reference</h4>
+<ul class="tight">
+<li><code>@mcp.tool()</code> registers the function: name from the function, description from the docstring.</li>
+<li>A defaulted parameter isn't in <code>required</code>. <code>Literal[...]</code> becomes <code>enum</code>.</li>
+<li>A plain <code>def</code> runs on a worker thread; <code>async def</code> is awaited.</li>
+</ul>
+<h4>Docs</h4>
+<ul class="tight"><li><a href="https://py.sdk.modelcontextprotocol.io/servers/tools/" target="_blank" rel="noopener">Tools - MCP Python SDK</a><span class="b v">✅</span></li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" target="_blank" rel="noopener">MCP spec 2026-07-28: Tools</a><span class="b v">✅</span></li></ul>
+<h4>Verification</h4>
+<pre><code>python check.py tools
+# input_schema : {"type": "object", "properties": {"platform": {"anyOf": [{"enum": ["cat8000v", "iosvl2", "n9kv"], "type": "string"}, {"type": "null"}], "default": null, "title": "Platform"}}, "title": "list_devicesArguments"}
+python check.py call list_devices '{"platform": "iosvl2"}'
+# structured_content: {"result": ["switch1", "switch2"]}
+# content[0] text: switch1
+# content[1] text: switch2
+python check.py call list_devices '{"platform": "nexus"}'
+# is_error: True ... Input should be 'cat8000v', 'iosvl2' or 'n9kv' [type=literal_error ...</code></pre>
+<details><summary>Hint</summary><p>Annotate the parameter <code>Platform | None = None</code> and the return <code>list[str]</code>. The body is one comprehension over <code>DEVICES</code>.</p></details>
+<details><summary>Solution</summary>
+<pre><code>@mcp.tool()
+def list_devices(platform: Platform | None = None) -&gt; list[str]:
+    """List lab device hostnames, optionally filtered by platform."""
+    return [h for h, d in DEVICES.items() if platform is None or d["platform"] == platform]</code></pre>
+<p class="why">The <code>{"result": ...}</code> wrapper is the SDK's answer to a non-object return. Task 2 covers it.</p></details>
+</div>
+
+<div class="task" id="t2">
+<span class="tb">12 min</span>
+<h3>Task 2: structured output with a Pydantic model</h3>
+<h4>Requirement</h4>
+<p>Define <code>Vlan</code> and <code>Device</code> models matching an <code>inventory.json</code> record, and add <code>get_device(hostname: str) -&gt; Device</code>. An unknown hostname returns a tool error that says what's wrong and how to recover.</p>
+<h4>Reference</h4>
+<ul class="tight">
+<li>The return annotation becomes <code>outputSchema</code>. Models aren't wrapped; nested models land in <code>$defs</code>.</li>
+<li>Structured content SHOULD come with its JSON as text too. The SDK adds it.</li>
+<li><code>raise ToolError("…")</code> gives <code>isError: true</code> with your text after "Error executing tool get_device: ".</li>
+</ul>
+<h4>Docs</h4>
+<ul class="tight"><li><a href="https://py.sdk.modelcontextprotocol.io/v2/servers/structured-output/" target="_blank" rel="noopener">Structured Output - MCP Python SDK</a><span class="b v">✅</span></li><li><a href="https://py.sdk.modelcontextprotocol.io/servers/handling-errors/" target="_blank" rel="noopener">Handling errors - MCP Python SDK</a><span class="b v">✅</span></li></ul>
+<h4>Verification</h4>
+<pre><code>python check.py tools                 # get_device output_schema: "title": "Device", "$defs": {"Vlan": ...}
+python check.py call get_device '{"hostname": "router1"}'
+# structured_content: {"hostname": "router1", "platform": "cat8000v", "os_version": "17.16.01a", "mgmt_ip": "10.0.0.251", "apis": [...], "vlans": []}
+# content[0] text: {  (the same object, pretty-printed JSON)
+python check.py call get_device '{"hostname": "r9"}'
+# is_error: True
+# content[0] text: Error executing tool get_device: unknown device 'r9'; call list_devices for valid names</code></pre>
+<details><summary>Hint</summary><p><code>Device(**record)</code> builds the model. Reuse <code>Platform</code>; default <code>vlans</code> to <code>[]</code>. Turn the <code>KeyError</code> into a <code>ToolError</code> in a helper.</p></details>
+<details><summary>Solution</summary>
+<pre><code>class Vlan(BaseModel):
+    vlan_id: int
+    name: str
+
+
+class Device(BaseModel):
+    hostname: str
+    platform: Platform
+    os_version: str
+    mgmt_ip: str
+    apis: list[str]
+    vlans: list[Vlan] = []
+
+
+def _lookup(hostname: str) -&gt; dict:
+    try:
+        return DEVICES[hostname]
+    except KeyError:
+        raise ToolError(f"unknown device '{hostname}'; call list_devices for valid names") from None
+
+
+@mcp.tool()
+def get_device(hostname: str) -&gt; Device:
+    """Return one device's inventory record."""
+    return Device(**_lookup(hostname))</code></pre></details>
+</div>
+
+<div class="task" id="t3">
+<span class="tb">15 min</span>
+<h3>Task 3: constrained inputs and the error ladder</h3>
+<h4>Requirement</h4>
+<p>Add <code>add_vlan(hostname, vlan_id, name) -&gt; VlanChange</code>: append a VLAN to an iosvl2 switch's in-memory record, return <code>{hostname, vlan_id, name, changed}</code>. Constraints live in the schema: <code>vlan_id</code> 1–4094 and a real integer (<code>"20"</code> rejected); <code>name</code> 1–32 of letters, digits, <code>_</code>, <code>-</code>. Non-switch: <code>ToolError</code>. Existing VLAN ID: <code>changed: false</code>.</p>
+<h4>Reference</h4>
+<ul class="tight">
+<li><code>Field(ge=, le=, min_length=, max_length=, pattern=)</code> map to <code>minimum</code>, <code>maximum</code>, <code>minLength</code>, <code>maxLength</code>, <code>pattern</code>.</li>
+<li>Lax mode coerces <code>"20"</code> to <code>20</code>; <code>strict=True</code> stops it.</li>
+<li><code>MCPError</code> (from <code>mcp</code>) is for protocol failures: a JSON-RPC error, no result.</li>
+</ul>
+<figure class="fig" style="margin:10px 0">
+<svg viewBox="0 0 440 492" role="img" aria-label="Error ladder for tools/call. Unknown tool, invalid arguments, ToolError, other exceptions and output mismatch all return a result with isError true. MCPError returns a JSON-RPC error. A valid return gives structuredContent plus a text copy.">
+<g font-size="15">
+<rect x="0" y="0" width="200" height="50" class="s-panel"/><text x="12" y="31" class="s-ink" font-weight="700">tools/call arrives</text>
+<path d="M100 50 V66" class="s-line"/><path d="M94 62 L100 72 L106 62 Z" class="s-arrow"/>
+<rect x="0" y="72" width="200" height="50" class="s-panel"/><text x="12" y="102" class="s-ink">Tool name known?</text>
+<path d="M200 97 H230" class="s-line"/><text x="204" y="90" class="s-muted" font-size="13">no</text>
+<rect x="236" y="72" width="204" height="50" fill="var(--panel)" stroke="var(--warn)" stroke-width="2.5"/><text x="248" y="93" class="s-ink" font-weight="700">isError</text><text x="248" y="113" class="s-ink" font-size="14">"Unknown tool: X"</text>
+<path d="M100 122 V138" class="s-line"/><path d="M94 134 L100 144 L106 134 Z" class="s-arrow"/>
+<rect x="0" y="144" width="200" height="50" class="s-panel"/><text x="12" y="174" class="s-ink">Arguments valid?</text>
+<path d="M200 169 H230" class="s-line"/><text x="204" y="162" class="s-muted" font-size="13">no</text>
+<rect x="236" y="144" width="204" height="50" fill="var(--panel)" stroke="var(--warn)" stroke-width="2.5"/><text x="248" y="165" class="s-ink" font-weight="700">isError</text><text x="248" y="185" class="s-ink" font-size="14">Pydantic message</text>
+<path d="M100 194 V210" class="s-line"/><path d="M94 206 L100 216 L106 206 Z" class="s-arrow"/>
+<rect x="0" y="216" width="200" height="170" class="s-panel"/><text x="12" y="241" class="s-ink">Function runs,</text><text x="12" y="261" class="s-muted" font-size="14">raises:</text>
+<path d="M200 241 H230" class="s-line"/><text x="190" y="246" class="s-ink" font-size="14" text-anchor="end" font-weight="700">ToolError</text>
+<rect x="236" y="216" width="204" height="50" fill="var(--panel)" stroke="var(--warn)" stroke-width="2.5"/><text x="248" y="237" class="s-ink" font-weight="700">isError</text><text x="248" y="257" class="s-ink" font-size="14">your message</text>
+<path d="M200 301 H230" class="s-line"/><text x="190" y="306" class="s-ink" font-size="14" text-anchor="end" font-weight="700">MCPError</text>
+<rect x="236" y="276" width="204" height="50" fill="var(--panel)" stroke="var(--accent)" stroke-width="2.5"/><text x="248" y="297" class="s-ink" font-weight="700">JSON-RPC error</text><text x="248" y="317" class="s-ink" font-size="14">no result at all</text>
+<path d="M200 361 H230" class="s-line"/><text x="190" y="366" class="s-ink" font-size="14" text-anchor="end" font-weight="700">anything else</text>
+<rect x="236" y="336" width="204" height="50" fill="var(--panel)" stroke="var(--warn)" stroke-width="2.5"/><text x="248" y="357" class="s-ink" font-weight="700">isError</text><text x="248" y="377" class="s-ink" font-size="14">"Error executing tool X"</text>
+<path d="M100 386 V402" class="s-line"/><path d="M94 398 L100 408 L106 398 Z" class="s-arrow"/>
+<rect x="0" y="408" width="200" height="50" class="s-panel"/><text x="12" y="430" class="s-ink">Return matches</text><text x="12" y="449" class="s-ink">outputSchema?</text>
+<path d="M200 433 H230" class="s-line"/><text x="204" y="426" class="s-muted" font-size="13">yes</text>
+<rect x="236" y="408" width="204" height="50" fill="var(--panel)" stroke="var(--ok)" stroke-width="2.5"/><text x="248" y="429" class="s-ink" font-weight="700">Result</text><text x="248" y="449" class="s-ink" font-size="14">structured + text copy</text>
+<text x="12" y="482" class="s-muted" font-size="14">no: isError "Error executing tool X"</text>
+</g>
+</svg>
+<figcaption>Amber: <code>isError: true</code> result the model reads. Red: JSON-RPC error. Green: success. Every path ran on mcp 2.3.0; on 1.30.0 "anything else" adds <code>str(exc)</code>.</figcaption>
+</figure>
+<h4>Docs</h4>
+<ul class="tight"><li><a href="https://py.sdk.modelcontextprotocol.io/servers/tools/" target="_blank" rel="noopener">Tools - MCP Python SDK</a><span class="b v">✅</span> (constraints)</li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" target="_blank" rel="noopener">MCP spec: Tools, error handling</a><span class="b v">✅</span></li></ul>
+<h4>Verification</h4>
+<pre><code>python check.py call add_vlan '{"hostname": "switch1", "vlan_id": 5000, "name": "LAB"}'
+# is_error: True ... Input should be less than or equal to 4094 [type=less_than_equal ...
+python check.py call add_vlan '{"hostname": "switch1", "vlan_id": "20", "name": "LAB"}'
+# is_error: True ... Input should be a valid integer [type=int_type, input_value='20', ...
+python check.py call add_vlan '{"hostname": "switch1", "vlan_id": 20, "name": "LAB"}'
+# structured_content: {"hostname": "switch1", "vlan_id": 20, "name": "LAB", "changed": true}
+python check.py call add_vlan '{"hostname": "switch1", "vlan_id": 10, "name": "USERS"}'
+# structured_content: {... "vlan_id": 10, "name": "USERS", "changed": false}
+python check.py call add_vlan '{"hostname": "router1", "vlan_id": 20, "name": "LAB"}'
+# content[0] text: Error executing tool add_vlan: router1 is a cat8000v; VLANs live on iosvl2 switches only</code></pre>
+<p class="note">Each <code>check.py</code> run is a fresh process, so changes don't persist; VLAN 10 is in the sample data.</p>
+<details><summary>Hint</summary><p>Constraints go in <code>Annotated[..., Field(...)]</code>. For <code>"20"</code>, check what else <code>Field</code> accepts. Reuse <code>_lookup</code>.</p></details>
+<details><summary>Solution</summary>
+<pre><code>class VlanChange(BaseModel):
+    hostname: str
+    vlan_id: int
+    name: str
+    changed: bool
+
+
+@mcp.tool()
+def add_vlan(
+    hostname: str,
+    vlan_id: Annotated[int, Field(ge=1, le=4094, strict=True, description="802.1Q VLAN ID")],
+    name: Annotated[str, Field(min_length=1, max_length=32, pattern=r"^[A-Za-z0-9_-]+$")],
+) -&gt; VlanChange:
+    """Add a VLAN to a switch's in-memory record. Idempotent."""
+    dev = _lookup(hostname)
+    if dev["platform"] != "iosvl2":
+        raise ToolError(f"{hostname} is a {dev['platform']}; VLANs live on iosvl2 switches only")
+    if any(v["vlan_id"] == vlan_id for v in dev["vlans"]):
+        return VlanChange(hostname=hostname, vlan_id=vlan_id, name=name, changed=False)
+    dev["vlans"].append({"vlan_id": vlan_id, "name": name})
+    return VlanChange(hostname=hostname, vlan_id=vlan_id, name=name, changed=True)</code></pre>
+<p class="why">Let a bare <code>KeyError('r9')</code> escape and v2 shows only "Error executing tool add_vlan", while v1.30.0 shows "…: 'r9'". One hides context, the other can leak internals. Use <code>ToolError</code>.</p></details>
+</div>
+
+<div class="task" id="t4">
+<span class="tb">12 min</span>
+<h3>Task 4: a resource and a resource template</h3>
+<h4>Requirement</h4>
+<p>Serve the inventory at <code>inventory://devices</code> and one device at <code>inventory://devices/{hostname}</code>, both <code>application/json</code>. A missing hostname gets the spec's not-found error, not an empty read.</p>
+<h4>Reference</h4>
+<ul class="tight">
+<li>Fixed URIs appear in <code>resources/list</code>; URIs with <code>{param}</code> in <code>resources/templates/list</code>. The placeholder must match the parameter name.</li>
+<li>RFC 6570 subset: <code>{name}</code> stops at <code>/</code>, <code>{+name}</code> keeps slashes. Values with <code>..</code>, absolute paths or null bytes are rejected by default.</li>
+<li><code>mime_type</code> defaults to <code>text/plain</code>; the SDK doesn't guess.</li>
+</ul>
+<h4>Docs</h4>
+<ul class="tight"><li><a href="https://py.sdk.modelcontextprotocol.io/servers/resources/" target="_blank" rel="noopener">Resources - MCP Python SDK</a><span class="b v">✅</span></li><li><a href="https://py.sdk.modelcontextprotocol.io/servers/uri-templates/index.md" target="_blank" rel="noopener">URI templates and path safety</a><span class="b v">✅</span></li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/resources" target="_blank" rel="noopener">MCP spec 2026-07-28: Resources</a><span class="b v">✅</span></li></ul>
+<h4>Verification</h4>
+<pre><code>python check.py resources
+# resource: inventory://devices | name=all-devices | mime=application/json
+# template: inventory://devices/{hostname} | name=device | mime=application/json
+python check.py read inventory://devices/switch1     # [application/json] { "hostname": "switch1", ...
+python check.py read inventory://devices/r9
+# JSON-RPC error -32602: no device r9</code></pre>
+<details><summary>Hint</summary><p>Use <code>@mcp.resource(uri, name=..., mime_type=...)</code> and return <code>json.dumps(...)</code>. The not-found exception is already imported in the starter.</p></details>
+<details><summary>Solution</summary>
+<pre><code>@mcp.resource("inventory://devices", name="all-devices", mime_type="application/json")
+def all_devices() -&gt; str:
+    """Full inventory as JSON."""
+    return json.dumps(list(DEVICES.values()), indent=2)
+
+
+@mcp.resource("inventory://devices/{hostname}", name="device", mime_type="application/json")
+def device_resource(hostname: str) -&gt; str:
+    """One device record as JSON."""
+    if hostname not in DEVICES:
+        raise ResourceNotFoundError(f"no device {hostname}")
+    return json.dumps(DEVICES[hostname], indent=2)</code></pre>
+<p class="why">On v1, raise <code>ResourceError</code>. It surfaced as code <code>0</code> on 1.30.0, so a client can't tell not-found from a crash.</p></details>
+</div>
+
+<div class="task" id="t5">
+<span class="tb">10 min</span>
+<h3>Task 5: stdio, Streamable HTTP and the raw wire</h3>
+<h4>Requirement</h4>
+<p><code>python server.py</code> stays on stdio; <code>python server.py http</code> serves Streamable HTTP at <code>http://127.0.0.1:8000/mcp</code>. Then send one raw <code>tools/call</code> with curl.</p>
+<h4>Reference</h4>
+<ul class="tight">
+<li>v2 takes transport options in <code>run()</code>, v1 in the constructor.</li>
+<li>One endpoint path, POST only. Clients send <code>Accept: application/json, text/event-stream</code>. A missing or mismatched <code>Mcp-Method</code>/<code>Mcp-Name</code> gets <code>-32020</code>.</li>
+<li>A stdio child gets an allow-listed environment (HOME, PATH, USER…) plus your <code>env=</code>.</li>
+</ul>
+<h4>Docs</h4>
+<ul class="tight"><li><a href="https://py.sdk.modelcontextprotocol.io/client/transports/" target="_blank" rel="noopener">Client transports - MCP Python SDK</a><span class="b v">✅</span></li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http.md" target="_blank" rel="noopener">MCP spec: Streamable HTTP</a><span class="b v">✅</span></li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio.md" target="_blank" rel="noopener">MCP spec: stdio</a><span class="b v">✅</span></li></ul>
+<h4>Verification</h4>
+<pre><code>python check.py --stdio tools                    # same three tools via a subprocess
+python server.py http                            # terminal 1
+python check.py --http http://127.0.0.1:8000/mcp call list_devices '{"platform": "cat8000v"}'
+# structured_content: {"result": ["router1", "router2"]}
+curl -s -X POST http://127.0.0.1:8000/mcp \
+  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+  -H 'MCP-Protocol-Version: 2026-07-28' -H 'Mcp-Method: tools/call' -H 'Mcp-Name: get_device' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_device","arguments":{"hostname":"router1"},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"curl","version":"1"},"io.modelcontextprotocol/clientCapabilities":{}}}}'
+# {"jsonrpc":"2.0","id":1,"result":{"content":[...],"isError":false,"resultType":"complete","structuredContent":{...}}}
+# Drop the Mcp-* headers: -32020 "mcp-method header does not match the request body's method"
+# Drop _meta: -32602 "params._meta must be an object carrying the required ..."</code></pre>
+<details><summary>Hint</summary><p>Branch on <code>sys.argv</code> under <code>if __name__ == "__main__":</code>. The v2 <code>run()</code> overload for <code>"streamable-http"</code> takes <code>host</code> and <code>port</code>.</p></details>
+<details><summary>Solution</summary>
+<pre><code>if __name__ == "__main__":
+    if sys.argv[1:] == ["http"]:
+        mcp.run(transport="streamable-http", host="127.0.0.1", port=8000)
+    else:
+        mcp.run()</code></pre>
+<p>v1 diff against the finished v2 file:</p>
+<pre><code>-from mcp.server import MCPServer
+-from mcp.server.mcpserver.exceptions import ResourceNotFoundError, ToolError
++from mcp.server.fastmcp import FastMCP
++from mcp.server.fastmcp.exceptions import ResourceError, ToolError
+-mcp = MCPServer("netinv", instructions="...")
++mcp = FastMCP("netinv", host="127.0.0.1", port=8000, instructions="...")
+-        raise ResourceNotFoundError(f"no device {hostname}")
++        raise ResourceError(f"no device {hostname}")
+-        mcp.run(transport="streamable-http", host="127.0.0.1", port=8000)
++        mcp.run(transport="streamable-http")</code></pre>
+<p class="why">Ran on 1.30.0: in-memory, stdio and HTTP all worked, negotiating 2025-11-25.</p></details>
+</div>
+
+<div class="task" id="stretch">
+<span class="tb">15 min, no solution</span>
+<h3>Stretch: wrap a real device</h3>
+<p>Add <code>get_interfaces(hostname)</code>: one RESTCONF GET of router1's interfaces, returned as <code>list[Interface]</code> (name, enabled, description). Check the <code>outputSchema</code> your design produces. Credentials come from environment variables. Non-RESTCONF platforms and unreachable devices get a <code>ToolError</code> the model can act on. Decide whether <code>verify=False</code> belongs in a tool an LLM can call. <span class="warn">⚠ unverified: test in lab</span> (RESTCONF is WB Ch 6).</p>
+</div>
+</section>
+
+<section id="speed">
+<h2>Speed notes (docs on the workstation only)</h2>
+<ul class="tight">
+<li><b>Which SDK line:</b> <code>python -c "import importlib.metadata as m; print(m.version('mcp'))"</code>. On 2.x, <code>import mcp.server.fastmcp</code> fails naming <code>MCPServer</code>.</li>
+<li><b>Signatures:</b> <code>python -m pydoc mcp.server.mcpserver.server.MCPServer.tool</code> (v2), <code>python -m pydoc mcp.server.fastmcp.FastMCP.tool</code> (v1).</li>
+<li><b>Error semantics:</b> <code>python -m pydoc mcp.server.mcpserver.exceptions</code>; the <code>ToolError</code> docstring says what the model sees.</li>
+<li><b>Schema preview:</b> <code>python -c "from typing import Annotated; from pydantic import Field, TypeAdapter; print(TypeAdapter(Annotated[int, Field(ge=1, le=4094)]).json_schema())"</code></li>
+<li><b>SDK source:</b> <code>python -c "import mcp, os; print(os.path.dirname(mcp.__file__))"</code>, then grep <code>server/mcpserver/</code> or <code>server/fastmcp/</code>.</li>
+<li><b>Error tags:</b> Pydantic's <code>[type=…]</code> (<code>literal_error</code>, <code>less_than_equal</code>, <code>int_type</code>, <code>missing</code>) names the failed constraint.</li>
+<li><b>Inspector:</b> <code>mcp dev server.py</code> needs <code>mcp[cli]</code> and Node.js. <span class="warn">⚠ unverified on the CWS.</span> <code>check.py tools</code> is faster.</li>
+</ul>
+</section>
+
+<section id="recall">
+<h2>Recall check</h2>
+<div class="q"><p class="tag">Today · 2.4.e</p><p>1. A tool is annotated <code>-&gt; list[str]</code> and returns three hostnames. What's in <code>outputSchema</code>, what's in <code>structuredContent</code>, and how many content blocks are there?</p>
+<details><summary>Answer</summary><p>Object schema with a required <code>result</code> string array; <code>{"result": [...]}</code>; three text blocks.</p><p class="why">Why: non-object returns are wrapped; lists give one block per item. <a href="https://py.sdk.modelcontextprotocol.io/v2/servers/structured-output/" target="_blank" rel="noopener">Structured Output</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">Today · 2.4.e</p><p>2. The model sends <code>vlan_id: 5000</code> to a tool bounded 1–4094. JSON-RPC error or result, and what does the model read?</p>
+<details><summary>Answer</summary><p>A result, <code>isError: true</code>, text "Input should be less than or equal to 4094".</p><p class="why">Why: input validation is a tool execution error, so the model can retry. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" target="_blank" rel="noopener">Tools</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">Today · 2.4 core</p><p>3. A tool raises <code>KeyError('secret')</code>. What reaches the client on mcp 2.3.0, and on 1.30.0?</p>
+<details><summary>Answer</summary><p>v2: "Error executing tool X". v1: "Error executing tool X: 'secret'".</p><p class="why">Why: v2 treats it as a crash and keeps the text server-side. Use <code>ToolError</code> for model-facing text. <a href="https://py.sdk.modelcontextprotocol.io/servers/handling-errors/" target="_blank" rel="noopener">Handling errors</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">Today · 2.4 core</p><p>4. Under 2026-07-28, <code>resources/read</code> hits a missing record. What must the server send, and never send?</p>
+<details><summary>Answer</summary><p>JSON-RPC error <code>-32602</code> (clients also accept old <code>-32002</code>); never an empty <code>contents</code> array.</p><p class="why">Why: 2026-07-28 moved not-found to <code>-32602</code>. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/resources" target="_blank" rel="noopener">Resources</a><span class="b v">✅</span></p></details></div>
+<p class="note">No history entries are 7–21 days old yet, so the spaced pair comes from done WB Ch 2 items.</p>
+<div class="q"><p class="tag">Spaced · WB Task 2.3 · 2.1</p><p>5. Flask-RESTX <code>fields.Integer(required=True, min=1, max=4094)</code>: what's in <code>swagger.json</code>, and which spec version is it?</p>
+<details><summary>Answer</summary><p><code>definitions</code> holds <code>{"type": "integer", "minimum": 1, "maximum": 4094}</code> with the field in <code>required</code>; the file is <code>"swagger": "2.0"</code>.</p><p class="why">Why: the same keywords the MCP SDK emits, in an older container. Ran on flask-restx 1.3.2.</p></details></div>
+<div class="q"><p class="tag">Spaced · WB Task 2.3 · 2.1, 5.1.a</p><p>6. <code>{"vlan_id": "20"}</code> goes to Flask-RESTX with <code>validate=True</code>, and to Task 3's tool without <code>strict=True</code>. Results?</p>
+<details><summary>Answer</summary><p>Flask-RESTX: <code>400</code>, <code>{"errors": {"vlan_id": "'20' is not of type 'integer'"}, "message": "Input payload validation failed"}</code>. MCP: accepted as <code>20</code>.</p><p class="why">Why: Flask-RESTX validates with jsonschema (strict types); Pydantic is lax by default. Both ran here.</p></details></div>
+</section>
+
+<section id="deeper" class="links">
+<h2>Go deeper</h2>
+<h3>Cisco</h3>
+<ul>
+<li><a href="https://developer.cisco.com/codeexchange/github/repo/CiscoDevNet/cisco-pyats-mcp-network-automation/" target="_blank" rel="noopener">Cisco pyATS MCP Server (Code Exchange)</a><span class="b v">✅</span>. Community stdio server over pyATS, not TAC-supported; a good tool-list reference.</li>
+<li><a href="https://www.cisco.com/c/en/us/support/docs/cloud-systems-management/catalyst-center/223278-harness-the-power-of-mcp-servers.pdf" target="_blank" rel="noopener">Harness the Power of MCP Servers (Catalyst Center, PDF)</a><span class="b v">✅</span>. Production architecture (OIDC, OPA, Vault, ELK) for the 2.4.a/c units. Uses third-party <code>fastmcp</code>.</li>
+<li><a href="https://developer.cisco.com/meraki/api-v1/mcp-server/" target="_blank" rel="noopener">Meraki MCP Server</a><span class="b v">✅</span>. Official hosted server, HTTP with a bearer key, two broad tools.</li>
+</ul>
+<h3>Standards</h3>
+<ul>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog.md" target="_blank" rel="noopener">MCP 2026-07-28: Key Changes</a><span class="b v">✅</span>. No sessions or handshake, <code>_meta</code> envelope, new error codes.</li>
+<li><a href="https://json-schema.org/draft/2020-12/" target="_blank" rel="noopener">JSON Schema Draft 2020-12</a><span class="b v">✅</span>. MCP's default dialect.</li>
+<li><a href="https://spec.openapis.org/oas/v3.1.0.html" target="_blank" rel="noopener">OpenAPI Specification v3.1.0</a><span class="b v">✅</span>. Bridge to WB Task 2.4.</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc6570" target="_blank" rel="noopener">RFC 6570: URI Template</a><span class="b v">✅</span></li>
+</ul>
+<h3>Third-party (official SDK)</h3>
+<ul>
+<li><a href="https://py.sdk.modelcontextprotocol.io/v2/migration/" target="_blank" rel="noopener">Migration Guide: v1 to v2</a><span class="b v">✅</span>. Full delta list, if the exam pins v1.</li>
+<li><a href="https://py.sdk.modelcontextprotocol.io/v1/" target="_blank" rel="noopener">MCP Python SDK v1.x docs</a><span class="b v">✅</span>. Maintenance line (<code>mcp&lt;2</code>).</li>
+<li><a href="https://py.sdk.modelcontextprotocol.io/get-started/testing/" target="_blank" rel="noopener">Testing - MCP Python SDK</a><span class="b v">✅</span>. <code>Client(app, raise_exceptions=True)</code> with pytest.</li>
+</ul>
+</section>
+
+<footer id="audit">
+<p><b>Links: 20 ✅ · 2 🔎 · 0 removed.</b> The two 🔎 are Cisco Learning Network JavaScript shells, matched by URL and title in this run's search. GitHub returned 403 from this container, so no repo pages are linked.</p>
+<p><b>⚠ Unverified claims:</b></p>
+<ul class="tight">
+<li>The v1.2 workstation's SDK version. The package list isn't published, and the <a href="https://ciscolearningservices.my.site.com/cln/s/article/CCIE-Automation-v1-2-Equipment-and-Software-List" target="_blank" rel="noopener">CCIE Automation (v1.2) Equipment and Software List</a><span class="b i">🔎</span> was unreadable.</li>
+<li><code>mcp dev</code> and Inspector (Node.js) on the CWS.</li>
+<li>The stretch RESTCONF tool against router1.</li>
+<li>Pydantic error wording on Python 3.13.9 (tested 3.13.18).</li>
+<li>The unknown-tool behavior is SDK-specific; another SDK may follow the spec's <code>-32602</code>.</li>
+</ul>
+<p><b>Next unit:</b> 3.1-fmc, Secure FMC API scripts (Modify/Troubleshoot), Thursday 10 December, with a Ch 2 primer if Ch 2 is still open. 2.4.a follows a non-MCP unit.</p>
+<p class="note">Worth keeping: <code>check.py</code> is a reusable MCP verification client for the later 2.4 units. It's in <code>daily/labs/2026-12-08_2.4-core/</code>.</p>
+</footer>
+</div>
