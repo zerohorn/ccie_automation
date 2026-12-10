@@ -1,0 +1,402 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "mock_fmc.py (3.1-fmc gap lab)",
+    "version": "0.1",
+    "description": "Describes the lab mock only, not Cisco's FMC API. On a real FMC use API Explorer > Download Spec."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:18443"
+    }
+  ],
+  "paths": {
+    "/api/fmc_platform/v1/auth/generatetoken": {
+      "post": {
+        "operationId": "generateToken",
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Get an access/refresh token pair (HTTP Basic, empty body).",
+        "security": [
+          {
+            "basic": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Tokens in response headers, body empty.",
+            "headers": {
+              "X-auth-access-token": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-auth-refresh-token": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "DOMAIN_UUID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/fmc_platform/v1/auth/refreshtoken": {
+      "post": {
+        "operationId": "refreshToken",
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Swap the current pair for a new one (up to three times).",
+        "parameters": [
+          {
+            "name": "X-auth-access-token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-auth-refresh-token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "New pair in response headers."
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/fmc_config/v1/domain/{domainUUID}/object/networks": {
+      "get": {
+        "operationId": "listNetworks",
+        "tags": [
+          "Object"
+        ],
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/domainUUID"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Index of first item to return.",
+            "schema": {
+              "type": "integer",
+              "default": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of items to return (default 25, max 1000).",
+            "schema": {
+              "type": "integer",
+              "default": 25,
+              "maximum": 1000
+            }
+          },
+          {
+            "name": "expanded",
+            "in": "query",
+            "description": "true returns full objects instead of references.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One page of network objects.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectList"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/fmc_config/v1/domain/{domainUUID}/object/hosts": {
+      "get": {
+        "operationId": "listHosts",
+        "tags": [
+          "Object"
+        ],
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/domainUUID"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Index of first item to return.",
+            "schema": {
+              "type": "integer",
+              "default": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of items to return (default 25, max 1000).",
+            "schema": {
+              "type": "integer",
+              "default": 25,
+              "maximum": 1000
+            }
+          },
+          {
+            "name": "expanded",
+            "in": "query",
+            "description": "true returns full objects instead of references.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One page of host objects.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectList"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createHosts",
+        "tags": [
+          "Object"
+        ],
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/domainUUID"
+          },
+          {
+            "name": "bulk",
+            "in": "query",
+            "description": "true to send a JSON list of objects in one request.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/Host"
+                  },
+                  {
+                    "type": "array",
+                    "maxItems": 1000,
+                    "items": {
+                      "$ref": "#/components/schemas/Host"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "basic": {
+        "type": "http",
+        "scheme": "basic"
+      },
+      "token": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-auth-access-token"
+      }
+    },
+    "parameters": {
+      "domainUUID": {
+        "name": "domainUUID",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "responses": {
+      "Error": {
+        "description": "Error body.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Host": {
+        "type": "object",
+        "required": [
+          "name",
+          "value"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string",
+            "description": "IPv4 or IPv6 address"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "Host"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "overridable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ObjectList": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": "object"
+          },
+          "paging": {
+            "type": "object",
+            "properties": {
+              "offset": {
+                "type": "integer"
+              },
+              "limit": {
+                "type": "integer"
+              },
+              "count": {
+                "type": "integer"
+              },
+              "pages": {
+                "type": "integer"
+              }
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              },
+              "messages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "description": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

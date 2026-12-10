@@ -1,0 +1,610 @@
+<title>FMC REST API Scripts Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: a lab workbook page, terse and exact
+   IDEA a change-ticket job sheet: symptom, evidence, fix as a diff
+   PICTURE the token ladder: generate, refresh three times, generate again
+   COLOUR stone ground, black ink, brick accent, white panels; night #171513 (shared with the 2.4-core page)
+   TYPE system sans, heavy titles, monospace for code only
+   LAYOUT title + facts grid across the top, then one reading column at 860px */
+:root{--bg:#e7e4df;--panel:#ffffff;--ink:#141210;--muted:#57524b;--rule:#c9c4bc;--accent:#c8371e;--accent-soft:#f3d6cf;--on-accent:#ffffff;--code:#f4f2ee;--ok:#1f6f43;--warn:#8a5a00;--blue:#1d4f91;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--on-accent:#171513;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--blue:#8db8f0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--on-accent:#171513;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--blue:#8db8f0;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:11}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ink);color:var(--bg)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:2px 16px;padding-block:8px;font-size:14px}
+nav.toc a{color:var(--bg);text-decoration:none;font-weight:600}
+nav.toc a:hover,nav.toc a:focus-visible{text-decoration:underline}
+header{padding-block:26px 6px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:38px 0 12px;font-weight:800;scroll-margin-top:60px}
+h3{font-size:19px;margin:0 0 6px;line-height:1.2}
+h4{font-size:15px;margin:14px 0 4px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 14px}
+.meta div{padding:8px 10px 8px 0;font-size:14px}
+.meta b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.topic{background:var(--panel);border-left:6px solid var(--accent);padding:12px 16px;margin:0 0 12px;font-size:15px}
+.note{font-size:14px;color:var(--muted)}
+ul.tight{margin:8px 0;padding-left:20px}
+ul.tight li{margin:4px 0}
+.fig{background:var(--panel);border:1px solid var(--rule);padding:14px;margin:12px 0}
+.fig svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+.fig figcaption,.fig .cap{font-size:14px;color:var(--muted);margin-top:8px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+svg .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel)}
+th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--ink);font-size:13.5px}
+td code{font-size:13px}
+.task{background:var(--panel);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:14px 16px;margin:0 0 18px}
+.task .tb{float:right;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;margin-left:10px}
+.task h4{color:var(--muted);font-size:13.5px;margin:14px 0 4px}
+.task p{margin:6px 0}
+pre{background:var(--code);border:1px solid var(--rule);padding:10px 12px;overflow-x:auto;font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal;font-size:inherit}
+details{margin-top:10px;border-top:1px dashed var(--rule);padding-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:28px}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.checks{background:var(--panel);border:1px solid var(--rule);padding:4px 16px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--rule);font-size:15px}
+.checks label:first-child{border-top:0}
+.checks input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.q{background:var(--panel);border:1px solid var(--rule);padding:12px 16px;margin:0 0 12px}
+.q .tag{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 4px}
+.q p{margin:4px 0}
+.why{color:var(--muted);font-size:15px}
+a{color:var(--accent)}
+.b{display:inline-block;font-size:12px;font-weight:700;padding:0 5px;margin-left:4px;border:1px solid currentColor;border-radius:3px;white-space:nowrap;vertical-align:1px;text-decoration:none}
+.b.v{color:var(--ok)}
+.b.i{color:var(--warn)}
+.warn{color:var(--warn);font-weight:600}
+.links h3{font-size:16px;margin:14px 0 4px}
+.links ul{margin:0;padding-left:20px}
+.links li{margin:5px 0}
+footer{margin:36px 0 0;padding-block:16px 40px;border-top:2px solid var(--ink);font-size:14px}
+footer p{margin:6px 0}
+.s-panel{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}
+.s-ink{fill:var(--ink)}
+.s-bg{fill:var(--bg)}
+.s-muted{fill:var(--muted)}
+.s-acc{fill:var(--accent)}
+.s-onacc{fill:var(--on-accent)}
+.s-soft{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.s-line{stroke:var(--ink);stroke-width:2;fill:none}
+.s-arrow{fill:var(--ink)}
+.s-code{fill:var(--code);stroke:var(--rule);stroke-width:1.5}
+@media (max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.task .tb{float:none;display:block;margin:0 0 4px}}
+.add{color:var(--ok)}
+.del{color:var(--accent)}
+.hunk{color:var(--blue)}
+</style>
+
+<nav class="toc" aria-label="Contents"><div class="wrap"><a href="#snap">Snapshot</a><a href="#fit">Fit</a><a href="#concepts">Concepts</a><a href="#setup">Setup</a><a href="#tasks">Tasks</a><a href="#speed">Speed</a><a href="#recall">Recall</a><a href="#deeper">Deeper</a><a href="#audit">Audit</a></div></nav>
+
+<div class="wrap">
+<header>
+<h1>FMC REST API scripts: tokens, paging and the three 429s</h1>
+<div class="meta">
+<div><b>Date</b>Thursday 10 December 2026</div>
+<div><b>Domain</b>3.0 Network Programmability and Automation (25%)</div>
+<div><b>Task mode</b>Troubleshoot (T1–T3), Modify (T4)</div>
+<div><b>Time box</b>60 min + 15 min stretch</div>
+<div><b>Platform</b>Candidate Workstation, Python 3 + requests, local FMC mock; FMC 10.0 in dCloud optional</div>
+<div><b>Queue</b>Gap unit 2 of 14 (3.1-fmc)</div>
+</div>
+<div class="topic"><b>3.1</b> Modify and troubleshoot Python scripts that automate against Cisco APIs using SDKs and libraries (ACI, Catalyst Center, Cisco Secure Firewall Management Center, Splunk, Catalyst SD-WAN). <b>Today: Secure Firewall Management Center.</b></div>
+<p class="note">Wording from <code>reference/CCIE_Automation_v1.2_Exam_Topics.pdf</code>. WB Ch 2 is 4 of 7 (OpenAPI items open), so Concepts opens with an OpenAPI primer. Pin: FMC 10.0; FMC facts come from its REST API Quick Start Guide unless tagged.</p>
+</header>
+
+<section id="snap">
+<h2>Mental snapshot</h2>
+<ul class="tight">
+<li>FMC auth is not OAuth. <code>POST /api/fmc_platform/v1/auth/generatetoken</code> with HTTP Basic returns <b>204, empty body</b>; the tokens and the domain UUID ride in <b>response headers</b>.</li>
+<li>Every later call sends <code>X-auth-access-token</code> and lives under <code>/api/fmc_config/v1/domain/{domainUUID}/…</code>.</li>
+<li>A token lives 30 minutes and can be refreshed three times (<code>POST …/auth/refreshtoken</code> with both token headers). After that, log in again.</li>
+<li>A GET-all returns 25 items unless you page: <code>limit</code> up to 1000, <code>offset</code>, and <code>expanded=true</code> for full objects instead of references.</li>
+<li>Three different 429s: 300 GETs/min per IP, one write at a time, 10 concurrent connections per IP. A payload over 2,048,000 bytes is a 422.</li>
+<li>A GUI login with the API account silently kills the script's session. Use a dedicated API user.</li>
+<li>On the box, <code>/api/api-explorer</code> is your reference and <b>Download Spec</b> hands you the OpenAPI JSON.</li>
+</ul>
+</section>
+
+<section id="fit">
+<h2>Where this fits</h2>
+<figure class="fig">
+<svg viewBox="0 0 440 560" role="img" aria-label="Blueprint 3.0 contains 3.1, Modify and troubleshoot Python scripts against five Cisco platforms: ACI, Catalyst Center, FMC (today), Splunk and Catalyst SD-WAN. Below, the tool chain: your scripts call fmc_client.py on requests, which sends HTTPS with the X-auth-access-token header to two FMC API trees: fmc_platform for auth, info and audit, and fmc_config under a domain UUID for objects, policy, devices and deployment. FMC then deploys to managed FTD devices.">
+<text x="0" y="16" class="s-muted" font-size="15" font-weight="700">Blueprint</text>
+<rect x="0" y="26" width="440" height="40" class="s-ink"/>
+<text x="14" y="52" class="s-bg" font-size="16" font-weight="700">3.0 Network Programmability and Automation (25%)</text>
+<rect x="0" y="74" width="440" height="58" class="s-panel"/>
+<text x="14" y="98" class="s-ink" font-size="15" font-weight="700">3.1 Modify / troubleshoot Python scripts</text>
+<text x="14" y="120" class="s-muted" font-size="14">against Cisco APIs with SDKs and libraries</text>
+<rect x="0" y="142" width="136" height="38" class="s-panel"/><text x="68" y="166" text-anchor="middle" class="s-ink" font-size="14">ACI (WB 18)</text>
+<rect x="152" y="142" width="136" height="38" class="s-panel"/><text x="220" y="166" text-anchor="middle" class="s-ink" font-size="14">Catalyst Center</text>
+<rect x="304" y="142" width="136" height="38" class="s-acc"/><text x="372" y="166" text-anchor="middle" class="s-onacc" font-size="14" font-weight="700">FMC · today</text>
+<rect x="76" y="190" width="136" height="38" class="s-panel"/><text x="144" y="214" text-anchor="middle" class="s-ink" font-size="14">Splunk</text>
+<rect x="228" y="190" width="136" height="38" class="s-panel"/><text x="296" y="214" text-anchor="middle" class="s-ink" font-size="14">Catalyst SD-WAN</text>
+<text x="0" y="268" class="s-muted" font-size="15" font-weight="700">Tool chain in this lab</text>
+<rect x="0" y="278" width="440" height="40" class="s-code"/>
+<text x="14" y="303" class="s-ink mono" font-size="13.5">list_networks.py · import_hosts.py · drift_watch.py</text>
+<path d="M220 318 V336" class="s-line"/><path d="M214 330 L220 340 L226 330 Z" class="s-arrow"/>
+<rect x="0" y="342" width="440" height="40" class="s-soft"/>
+<text x="14" y="367" class="s-ink mono" font-size="13.5">fmc_client.py  (requests.Session)</text>
+<path d="M220 382 V400" class="s-line"/><path d="M214 394 L220 404 L226 394 Z" class="s-arrow"/>
+<text x="232" y="397" class="s-muted mono" font-size="12.5">HTTPS + X-auth-access-token</text>
+<rect x="0" y="408" width="440" height="108" class="s-panel"/>
+<text x="14" y="430" class="s-ink" font-size="15" font-weight="700">FMC 10.0 REST API</text>
+<rect x="14" y="440" width="412" height="30" class="s-code"/>
+<text x="24" y="460" class="s-ink mono" font-size="12.5">/api/fmc_platform/v1 · auth, info, audit</text>
+<rect x="14" y="476" width="412" height="30" class="s-code"/>
+<text x="24" y="496" class="s-ink mono" font-size="12.5">/api/fmc_config/v1/domain/{uuid} · object, policy…</text>
+<path d="M220 516 V534" class="s-line"/><path d="M214 528 L220 538 L226 528 Z" class="s-arrow"/>
+<text x="220" y="556" text-anchor="middle" class="s-muted" font-size="14">deploy to managed FTDs</text>
+</svg>
+<figcaption>3.1 hands you someone else's script and a symptom. Of the five platforms, the workbook covers only ACI.</figcaption>
+</figure>
+</section>
+
+<section id="concepts">
+<h2>Concepts to exam depth</h2>
+
+<h3>Primer: reading an OpenAPI file in five keys</h3>
+<p>FMC's API Explorer documents every endpoint and its <b>Download Spec</b> button saves the description as a JSON file (<a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/10-0/API/REST/firepower_management_center_rest_api_quick_start_guide_10_0/About_The_API_Explorer.html" target="_blank" rel="noopener">About the API Explorer</a><span class="b v">✅</span>). In an OpenAPI 3.x file the route to any answer is the same: <code>paths</code> → the path → the method (an Operation Object) → <code>parameters</code> (each with <code>in</code>: path, query or header) → <code>requestBody</code> → <code>responses</code>, with <code>$ref</code> pointers into <code>components</code> (<a href="https://spec.openapis.org/oas/v3.1.1#operation-object" target="_blank" rel="noopener">OpenAPI Specification v3.1.1</a><span class="b v">✅</span>). The lab ships <code>mock_openapi.json</code>, a valid 3.0.3 file describing the <b>mock</b>, not FMC. Every query below ran here with jq 1.7:</p>
+<pre><code># which spec flavour? (do this first on a real download)
+jq -r '.openapi // .swagger' mock_openapi.json          # 3.0.3
+# find the path
+jq -r '.paths | keys[] | select(test("hosts"))' mock_openapi.json
+# every operation on one screen
+jq -r '.paths | to_entries[] | .key as $p | .value | to_entries[]
+       | "\(.key|ascii_upcase) \($p)  \(.value.operationId)"' mock_openapi.json
+# query parameters of one operation, then its body schema
+P='/api/fmc_config/v1/domain/{domainUUID}/object/hosts'
+jq --arg p "$P" '.paths[$p].post.parameters[] | .name? // ."$ref"' mock_openapi.json
+jq --arg p "$P" '.paths[$p].post.requestBody.content["application/json"].schema' mock_openapi.json</code></pre>
+<p class="note">If a real download says <code>"swagger": "2.0"</code>, the layout differs; that is what WB Video 2b and Task 2.4 cover. ⚠ unverified — test in lab: which flavour FMC 10.0 exports.</p>
+
+<h3>L1: two API trees, one header</h3>
+<p>Two URL trees matter for scripts. <code>/api/fmc_platform/v1</code> holds the platform services: token generation and refresh, <code>info/domain</code>, and audit records (<code>/api/fmc_platform/v1/domain/{domainUUID}/audit/auditrecords</code>). <code>/api/fmc_config/v1/domain/{domainUUID}</code> holds configuration: <code>object/hosts</code>, <code>object/networks</code>, access policies and rules, device records. The domain UUID comes from the token response and goes into every config URL.</p>
+
+<h3>L2: the token lifecycle</h3>
+<figure class="fig">
+<svg viewBox="0 0 440 420" role="img" aria-label="Token lifecycle. POST generatetoken with Basic auth returns pair 0, valid 30 minutes. POST refreshtoken with both headers returns pair 1, then pair 2, then pair 3; each refresh invalidates the old access token. After the third refresh the next renewal must be generatetoken again, which resets the count. Separately, a GUI login with the same account ends the API session without warning.">
+<text x="0" y="16" class="s-muted" font-size="15" font-weight="700">One account, one script</text>
+<rect x="0" y="28" width="200" height="50" class="s-acc"/>
+<text x="12" y="50" class="s-onacc" font-size="14" font-weight="700">POST generatetoken</text>
+<text x="12" y="69" class="s-onacc" font-size="13">Basic auth · 204 · headers</text>
+<rect x="216" y="28" width="224" height="50" class="s-panel"/>
+<text x="228" y="50" class="s-ink" font-size="14" font-weight="700">pair 0 · 30 min</text>
+<text x="228" y="69" class="s-muted" font-size="13">X-auth-access / -refresh-token</text>
+<g>
+<rect x="0" y="98" width="200" height="50" class="s-soft"/>
+<text x="12" y="120" class="s-ink" font-size="14" font-weight="700">POST refreshtoken #1</text>
+<text x="12" y="139" class="s-muted" font-size="13">send both token headers</text>
+<rect x="216" y="98" width="224" height="50" class="s-panel"/>
+<text x="228" y="120" class="s-ink" font-size="14" font-weight="700">pair 1 · 30 min</text>
+<text x="228" y="139" class="s-muted" font-size="13">old access token now invalid</text>
+</g>
+<rect x="0" y="168" width="200" height="40" class="s-soft"/>
+<text x="12" y="193" class="s-ink" font-size="14" font-weight="700">refreshtoken #2</text>
+<rect x="216" y="168" width="224" height="40" class="s-panel"/>
+<text x="228" y="193" class="s-ink" font-size="14" font-weight="700">pair 2 · 30 min</text>
+<rect x="0" y="228" width="200" height="40" class="s-soft"/>
+<text x="12" y="253" class="s-ink" font-size="14" font-weight="700">refreshtoken #3</text>
+<rect x="216" y="228" width="224" height="40" class="s-panel"/>
+<text x="228" y="253" class="s-ink" font-size="14" font-weight="700">pair 3 · 30 min</text>
+<path d="M100 78 V96 M100 148 V166 M100 208 V226" class="s-line"/>
+<rect x="0" y="288" width="440" height="50" class="s-acc"/>
+<text x="12" y="310" class="s-onacc" font-size="14" font-weight="700">Next 401: generatetoken again</text>
+<text x="12" y="329" class="s-onacc" font-size="13">refresh count back to 0</text>
+<path d="M100 268 V286" class="s-line"/>
+<rect x="0" y="358" width="440" height="56" class="s-code"/>
+<text x="12" y="381" class="s-ink" font-size="14" font-weight="700">Any time: GUI login with the same account</text>
+<text x="12" y="401" class="s-muted" font-size="13">logs the API session out, no warning → 401</text>
+</svg>
+<figcaption>30 minutes, three refreshes, then a fresh login. The GUI rule is why exam-style scripts take a separate API user.</figcaption>
+</figure>
+
+<h3>L3: the limits that turn into symptoms</h3>
+<div class="scroll"><table>
+<thead><tr><th>Limit (FMC 10.0)</th><th>Value</th><th>What the script sees</th><th>Script-side fix</th></tr></thead>
+<tbody>
+<tr><td>Page size</td><td>25 by default, <code>limit</code> up to 1000</td><td>200 OK, silently short list</td><td><code>offset</code>/<code>limit</code> loop</td></tr>
+<tr><td>List detail</td><td><code>expanded</code> false = references only</td><td>Fields such as <code>value</code> missing</td><td><code>expanded=true</code></td></tr>
+<tr><td>GET rate</td><td>300/min per source IP (120 before 7.6)</td><td>429, "Too many requests were sent to the API."</td><td>Bigger pages, back off and retry</td></tr>
+<tr><td>Writes</td><td>One PUT/POST/DELETE at a time</td><td>429, "Parallel add/update/delete operations are blocked…"</td><td>Serialize, or one bulk POST</td></tr>
+<tr><td>Connections</td><td>10 concurrent per IP</td><td>429</td><td>Cap the worker pool</td></tr>
+<tr><td>Payload</td><td>2,048,000 bytes</td><td>422, "The payload is too large."</td><td>Chunk bulk lists</td></tr>
+<tr><td>Token</td><td>30 min, 3 refreshes</td><td>401</td><td>Refresh, then log in again</td></tr>
+</tbody></table></div>
+<p class="note">Sources: <a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/10-0/API/REST/firepower_management_center_rest_api_quick_start_guide_10_0/Objects_In_The_REST_API.html" target="_blank" rel="noopener">Objects in the REST API</a><span class="b v">✅</span> (paging, limits, status codes) and <a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/10-0/API/REST/firepower_management_center_rest_api_quick_start_guide_10_0/Connecting_With_A_Client.html" target="_blank" rel="noopener">Connecting with a Client</a><span class="b v">✅</span> (tokens). The guide words the write limit both per device and per user; either way, parallel writes from one script collide. All limits are fixed, not tunable.</p>
+<ul class="tight">
+<li><code>r.json()</code> on a 204 raises <code>requests.exceptions.JSONDecodeError</code>; the Requests quickstart uses exactly that example.</li>
+<li><code>r.headers</code> is case-insensitive, so the guide's <code>Domain_UUID</code> and the tech note's <code>DOMAIN_UUID</code> are the same lookup.</li>
+<li><code>params={"expanded": True}</code> goes out as <code>expanded=True</code> (ran here). Send the string <code>"true"</code>. ⚠ unverified — test in lab: whether FMC 10.0 accepts <code>True</code>.</li>
+<li>Error bodies follow <code>{"error": {"category", "messages": [{"description"}], "severity"}}</code>. Print <code>r.text</code> on every failure.</li>
+</ul>
+</section>
+
+<section id="setup">
+<h2>Lab setup</h2>
+<div class="checks">
+<label><input type="checkbox"> <span><code>cd ~/ccie_automation &amp;&amp; git pull</code>, then <code>cd daily/labs/2026-12-10_3.1-fmc</code></span></label>
+<label><input type="checkbox"> <span><code>python3 -c "import requests"</code> works (else <code>python3 -m pip install -r requirements.txt</code>)</span></label>
+<label><input type="checkbox"> <span>Terminal 1: <code>python3 mock_fmc.py</code> (plain HTTP on 127.0.0.1:18443; knobs in the README)</span></label>
+<label><input type="checkbox"> <span>Terminal 2: <code>export FMC_HOST=http://127.0.0.1:18443 FMC_USER=apiuser FMC_PASS=C1sco12345</code></span></label>
+<label><input type="checkbox"> <span>Optional dCloud FMC: a dedicated API user, <code>FMC_HOST=https://&lt;session address&gt;</code>, and you stay out of the GUI with that account</span></label>
+<label><input type="checkbox"> <span><code>jq --version</code> for the primer and speed notes</span></label>
+</div>
+<p class="note">The mock follows the 10.0 guide and tags its guesses <code>[mock]</code> in the source. Tested here on Python 3.13.18, requests 2.34.2.</p>
+</section>
+
+<section id="tasks">
+<h2>Tasks</h2>
+<p class="note">Tasks 2–4 import <code>fmc_client.py</code>, so fix Task 1 first.</p>
+
+<div class="task" id="t1">
+<span class="tb">10 min · Troubleshoot</span>
+<h3>Task 1: the client can't log in</h3>
+<h4>Symptom</h4>
+<p>A colleague wrote <code>fmc_client.py</code> from memory of another product's API. <code>python3 fmc_client.py</code> should print the domain UUID and <code>networks reachable: True</code>. It crashes.</p>
+<h4>Given evidence</h4>
+<pre><code>$ python3 fmc_client.py
+Traceback (most recent call last):
+  ...
+  File ".../fmc_client.py", line 34, in login
+    tokens = r.json()
+  File ".../requests/models.py", line 1120, in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)</code></pre>
+<h4>Docs</h4>
+<p><a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/10-0/API/REST/firepower_management_center_rest_api_quick_start_guide_10_0/Connecting_With_A_Client.html" target="_blank" rel="noopener">Connecting with a Client</a><span class="b v">✅</span> · <a href="https://www.cisco.com/c/en/us/support/docs/security/firepower-management-center/215918-how-to-generate-authentication-token-for.html" target="_blank" rel="noopener">How To Generate Authentication Token For FMC REST API Interactions</a><span class="b v">✅</span> · <a href="https://docs.python-requests.org/en/stable/user/quickstart/#json-response-content" target="_blank" rel="noopener">Requests Quickstart: JSON Response Content</a><span class="b v">✅</span></p>
+<h4>Diagnostic verification</h4>
+<pre><code>curl -s -X POST -u "$FMC_USER:$FMC_PASS" -D - -o /dev/null \
+  "$FMC_HOST/api/fmc_platform/v1/auth/generatetoken"      # add -k on dCloud</code></pre>
+<p>Check the status, headers and <code>Content-Length</code>. A second failure appears after the first fix.</p>
+<details><summary>Hint</summary><p>Compare where the client looks for the token with what the endpoint actually returns. For the second failure, compare the header your session sends (<code>r.request.headers</code>) with the one the guide names.</p></details>
+<details><summary>Solution</summary>
+<p><b>Root cause 1:</b> <code>generatetoken</code> answers <b>204 with an empty body</b>; the tokens are in the <code>X-auth-access-token</code> and <code>X-auth-refresh-token</code> response headers. <code>r.json()</code> on an empty body raises <code>JSONDecodeError</code>. <b>Root cause 2</b> (shows up next as <code>401 Client Error: Unauthorized</code> on <code>object/networks</code>): the session sends <code>Authorization: Bearer …</code>, the OAuth habit. FMC reads <code>X-auth-access-token</code>.</p>
+<p><b>Fix:</b></p>
+<pre><code><span class="hunk">--- a/fmc_client.py</span>
+<span class="hunk">+++ b/fmc_client.py</span>
+<span class="hunk">@@ -31,11 +31,10 @@</span>
+     def login(self):
+         r = self.session.post(self.host + TOKEN_PATH, auth=self.auth, timeout=30)
+         r.raise_for_status()
+<span class="del">-        tokens = r.json()</span>
+<span class="del">-        self.access_token = tokens["access_token"]</span>
+<span class="del">-        self.refresh_token = tokens["refresh_token"]</span>
+<span class="add">+        self.access_token = r.headers["X-auth-access-token"]</span>
+<span class="add">+        self.refresh_token = r.headers["X-auth-refresh-token"]</span>
+         self.domain = r.headers["DOMAIN_UUID"]
+<span class="del">-        self.session.headers["Authorization"] = f"Bearer {self.access_token}"</span>
+<span class="add">+        self.session.headers["X-auth-access-token"] = self.access_token</span>
+ 
+     def url(self, path):
+         return f"{self.host}/api/fmc_config/v1/domain/{self.domain}/{path.lstrip('/')}"</code></pre>
+<p><b>Verification:</b> <code>python3 fmc_client.py</code> prints <code>domain 6b0c3a52-…</code> and <code>networks reachable: True</code> (ran on the mock).</p>
+</details>
+</div>
+
+<div class="task" id="t2">
+<span class="tb">10 min · Troubleshoot</span>
+<h3>Task 2: the report is short and half empty</h3>
+<h4>Symptom</h4>
+<p>The change board says <code>list_networks.py</code> lists 25 networks, but the GUI shows 60, and the value column is blank.</p>
+<h4>Given evidence</h4>
+<pre><code>$ python3 list_networks.py
+NET-001
+NET-002
+...
+NET-025
+total: 25</code></pre>
+<h4>Docs</h4>
+<p><a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/10-0/API/REST/firepower_management_center_rest_api_quick_start_guide_10_0/Objects_In_The_REST_API.html" target="_blank" rel="noopener">Objects in the REST API</a><span class="b v">✅</span> (query parameters, paging)</p>
+<h4>Diagnostic verification</h4>
+<pre><code>python3 - &lt;&lt;'EOF'
+from fmc_client import FMC
+page = FMC().get("object/networks")
+print(page.get("paging"), len(page.get("items", [])))
+print(page["items"][0])
+EOF</code></pre>
+<p>On the mock: <code>{'offset': 0, 'limit': 25, 'count': 60, 'pages': 3} 25</code>, and the first item has only <code>id</code>, <code>name</code>, <code>type</code>, <code>links</code>. ⚠ unverified — test in lab: the exact <code>paging</code> fields and reference shape on FMC 10.0.</p>
+<details><summary>Hint</summary><p>Two separate query parameters are missing. Look up what FMC returns when you set neither.</p></details>
+<details><summary>Solution</summary>
+<p><b>Root cause:</b> FMC serves 25 results per page unless <code>limit</code> says otherwise (max 1000), and without <code>expanded=true</code> each list item is a reference with no <code>value</code>. Nothing errors: it's a silent 200.</p>
+<p><b>Fix:</b> page until a short page comes back, and ask for full objects. <code>.get("items", [])</code> guards an empty page (⚠ unverified — test in lab).</p>
+<pre><code><span class="hunk">--- a/list_networks.py</span>
+<span class="hunk">+++ b/list_networks.py</span>
+<span class="hunk">@@ -3,11 +3,26 @@</span>
+ Prints every network object as NAME  VALUE, then a total line.
+ The FMC GUI (Objects &gt; Object Management &gt; Network) shows 60 objects on the mock.
+ """
+<span class="add">+import os</span>
+<span class="add">+</span>
+ from fmc_client import FMC
+ 
+<span class="add">+PAGE = int(os.environ.get("PAGE", 1000))  # FMC serves 25 by default, 1000 max</span>
+<span class="add">+</span>
+<span class="add">+</span>
+<span class="add">+def get_all(fmc, path):</span>
+<span class="add">+    items, offset = [], 0</span>
+<span class="add">+    while True:</span>
+<span class="add">+        page = fmc.get(path, offset=offset, limit=PAGE, expanded="true")</span>
+<span class="add">+        batch = page.get("items", [])  # an empty page may have no "items" key</span>
+<span class="add">+        items.extend(batch)</span>
+<span class="add">+        if len(batch) &lt; PAGE:</span>
+<span class="add">+            return items</span>
+<span class="add">+        offset += PAGE</span>
+<span class="add">+</span>
+<span class="add">+</span>
+ fmc = FMC()
+<span class="del">-data = fmc.get("object/networks")</span>
+<span class="del">-rows = data.get("items", [])</span>
+<span class="add">+rows = get_all(fmc, "object/networks")</span>
+ for obj in rows:
+     print(f"{obj['name']:&lt;12} {obj.get('value', '')}")
+ print(f"total: {len(rows)}")</code></pre>
+<p><b>Verification:</b> <code>total: 60</code> with values (<code>NET-001 10.1.0.0/24</code>). <code>PAGE=25</code> and <code>PAGE=20</code> also give 60; 20 exercises the empty fourth page.</p>
+</details>
+</div>
+
+<div class="task" id="t3">
+<span class="tb">12 min · Troubleshoot</span>
+<h3>Task 3: the "faster" import fails almost everywhere</h3>
+<h4>Symptom</h4>
+<p><code>import_hosts.py</code> loads 40 hosts from <code>hosts.csv</code>. Since a colleague added a thread pool, almost nothing gets created. (Reset the mock between runs: <code>curl -s -X POST $FMC_HOST/mock/reset</code>.)</p>
+<h4>Given evidence</h4>
+<pre><code>$ python3 import_hosts.py
+WEB-DMZ-01     created
+WEB-DMZ-02     FAILED 429 {"error": {"category": "FRAMEWORK", "messages": [{"description": "Parallel add/update/delete operations are blocked. Please retry the request."}], "severity": "ERROR"}}
+WEB-DMZ-03     FAILED 429 {"error": ...same body...}
+...
+created 1 of 40</code></pre>
+<h4>Docs</h4>
+<p><a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/10-0/API/REST/firepower_management_center_rest_api_quick_start_guide_10_0/Objects_In_The_REST_API.html" target="_blank" rel="noopener">Objects in the REST API</a><span class="b v">✅</span> (Rate Limiting, bulk) · <a href="https://docs.python.org/3.13/library/concurrent.futures.html" target="_blank" rel="noopener">concurrent.futures — Launching parallel tasks</a><span class="b v">✅</span></p>
+<h4>Diagnostic verification</h4>
+<pre><code>curl -s -X POST $FMC_HOST/mock/reset
+sed 's/max_workers=8/max_workers=1/' import_hosts.py &gt; diag_serial.py
+python3 diag_serial.py | tail -1        # created 40 of 40
+curl -s $FMC_HOST/mock/stats            # {"logins": 1, "writes": 40, "hosts_created": 40}</code></pre>
+<details><summary>Hint</summary><p>It is a 429, but not the GET rate limit: 40 requests is far under 300 a minute. Match the body text to the Rate Limiting section.</p></details>
+<details><summary>Solution</summary>
+<p><b>Root cause:</b> FMC accepts one write (PUT, POST, DELETE) at a time. Eight threads post at once; the first holds the write slot, the rest get 429 "Too Many Writes".</p>
+<p><b>Fix:</b> one bulk POST per chunk of up to 1000 objects (<code>?bulk=true</code>, JSON list body). <code>max_workers=1</code> also works but costs 40 round trips.</p>
+<pre><code><span class="hunk">--- a/import_hosts.py</span>
+<span class="hunk">+++ b/import_hosts.py</span>
+<span class="hunk">@@ -3,31 +3,24 @@</span>
+ A colleague added the thread pool "to make it faster".
+ """
+ import csv
+<span class="del">-from concurrent.futures import ThreadPoolExecutor</span>
+<span class="add">+import sys</span>
+ 
+ import requests
+ 
+ from fmc_client import FMC
+ 
+<span class="add">+CHUNK = 1000  # documented bulk list size limit</span>
+<span class="add">+</span>
+ fmc = FMC()
+ with open("hosts.csv", newline="") as f:
+     hosts = list(csv.DictReader(f))
+ 
+<span class="add">+payload = [{"name": h["name"], "value": h["value"], "type": "Host",</span>
+<span class="add">+            "description": h["description"]} for h in hosts]</span>
+ 
+<span class="del">-def create(h):</span>
+<span class="del">-    payload = {"name": h["name"], "value": h["value"], "type": "Host",</span>
+<span class="del">-               "description": h["description"]}</span>
+<span class="add">+for i in range(0, len(payload), CHUNK):</span>
+     try:
+<span class="del">-        fmc.post("object/hosts", payload)</span>
+<span class="del">-        return h["name"], "created"</span>
+<span class="add">+        fmc.post("object/hosts", payload[i:i + CHUNK], bulk="true")</span>
+     except requests.HTTPError as exc:
+<span class="del">-        return h["name"], f"FAILED {exc.response.status_code} {exc.response.text}"</span>
+<span class="del">-</span>
+<span class="del">-</span>
+<span class="del">-with ThreadPoolExecutor(max_workers=8) as pool:</span>
+<span class="del">-    results = list(pool.map(create, hosts))</span>
+<span class="del">-</span>
+<span class="del">-for name, result in results:</span>
+<span class="del">-    print(f"{name:&lt;14} {result}")</span>
+<span class="del">-ok = sum(r == "created" for _, r in results)</span>
+<span class="del">-print(f"created {ok} of {len(hosts)}")</span>
+<span class="add">+        sys.exit(f"FAILED {exc.response.status_code} {exc.response.text}")</span>
+<span class="add">+print(f"created {len(payload)} of {len(hosts)}")</span></code></pre>
+<p><b>Verification:</b> <code>created 40 of 40</code>; <code>/mock/stats</code> shows <code>"writes": 1</code>. A second run fails with 400 "already exists" on the mock: idempotency is the stretch. ⚠ unverified — test in lab: the bulk response body and duplicate handling on FMC 10.0.</p>
+</details>
+</div>
+
+<div class="task" id="t4">
+<span class="tb">18 min · Modify</span>
+<h3>Task 4: make the client survive a 45-minute job</h3>
+<h4>Starting point</h4>
+<p>Your T1-fixed <code>fmc_client.py</code> (apply the T1 diff if yours differs) and <code>drift_watch.py</code>, which polls hosts for 45 minutes by default. With the mock started as <code>MOCK_TOKEN_TTL=4 python3 mock_fmc.py</code>:</p>
+<pre><code>$ JOB_INTERVAL=1 JOB_SECONDS=30 python3 drift_watch.py
+06:01:33 poll 1 hosts=5
+...
+06:01:36 poll 4 hosts=5
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: .../object/hosts?limit=1000</code></pre>
+<h4>Change requirement</h4>
+<ul class="tight">
+<li>On a 401, renew once and retry the call: refresh with both token headers; after three refreshes, or if the refresh itself gets 401, call <code>generatetoken</code> again.</li>
+<li>On a 429, wait and retry, up to 5 times: honour <code>Retry-After</code> if present, else 1, 2, 4, 8, 16 s.</li>
+<li><code>get()</code> and <code>post()</code> keep their signatures; no caller changes.</li>
+</ul>
+<h4>Reference</h4>
+<ul class="tight">
+<li><code>POST /api/fmc_platform/v1/auth/refreshtoken</code>, headers <code>X-auth-access-token</code> and <code>X-auth-refresh-token</code>; up to three refreshes; the old token is invalid afterwards.</li>
+<li>429 may carry <code>Retry-After</code> (RFC 6585, a MAY). ⚠ unverified — test in lab: whether FMC sends it.</li>
+<li>⚠ unverified — test in lab: the refresh response (the mock returns 204 with a new pair in headers) and whether refresh accepts an already expired access token.</li>
+</ul>
+<h4>Docs</h4>
+<p><a href="https://ciscolearning.github.io/cisco-learning-codelabs/posts/fmc-rest-token-authentication" target="_blank" rel="noopener">Cisco Secure Firewall Management Center REST API Token Authentication</a><span class="b v">✅</span> · <a href="https://www.rfc-editor.org/rfc/rfc6585.html#section-4" target="_blank" rel="noopener">RFC 6585 §4, 429 Too Many Requests</a><span class="b v">✅</span></p>
+<h4>Verification</h4>
+<pre><code># token renewal: mock with MOCK_TOKEN_TTL=4
+curl -s -X POST $FMC_HOST/mock/reset
+JOB_INTERVAL=1 JOB_SECONDS=30 python3 drift_watch.py | tail -1   # completed 30 polls
+curl -s $FMC_HOST/mock/stats   # {"logins": 2, "gets": 30, "rejected_401": 7, "refreshes": 6}
+
+# rate limit: restart the mock as MOCK_GET_LIMIT=10 MOCK_RATE_WINDOW=5 python3 mock_fmc.py
+python3 -c "from fmc_client import FMC; f=FMC(); [f.get('object/hosts') for _ in range(40)]; print('ok')"
+curl -s $FMC_HOST/mock/stats   # "gets": 40, "rejected_429": about 9 (run took ~21 s)</code></pre>
+<details><summary>Hint</summary><p>Route <code>get()</code> and <code>post()</code> through one <code>request(method, path, **kwargs)</code> method. Keep a refresh counter that <code>login()</code> resets, and drop the stale token header before logging in.</p></details>
+<details><summary>Solution</summary>
+<pre><code><span class="hunk">--- a/fmc_client.py</span>
+<span class="hunk">+++ b/fmc_client.py</span>
+<span class="hunk">@@ -10,6 +10,7 @@</span>
+ "networks reachable: True".
+ """
+ import os
+<span class="add">+import time</span>
+ 
+ import requests
+ import urllib3
+<span class="hunk">@@ -17,6 +18,9 @@</span>
+ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+ 
+ TOKEN_PATH = "/api/fmc_platform/v1/auth/generatetoken"
+<span class="add">+REFRESH_PATH = "/api/fmc_platform/v1/auth/refreshtoken"</span>
+<span class="add">+MAX_REFRESH = 3      # documented: a token can be refreshed up to three times</span>
+<span class="add">+RETRIES_429 = 5</span>
+ 
+ 
+ class FMC:
+<span class="hunk">@@ -29,25 +33,54 @@</span>
+         self.login()
+ 
+     def login(self):
+<span class="add">+        self.session.headers.pop("X-auth-access-token", None)</span>
+         r = self.session.post(self.host + TOKEN_PATH, auth=self.auth, timeout=30)
+         r.raise_for_status()
+<span class="add">+        self.refreshes = 0</span>
+<span class="add">+        self._store(r)</span>
+<span class="add">+        self.domain = r.headers["DOMAIN_UUID"]</span>
+<span class="add">+</span>
+<span class="add">+    def _store(self, r):</span>
+         self.access_token = r.headers["X-auth-access-token"]
+         self.refresh_token = r.headers["X-auth-refresh-token"]
+<span class="del">-        self.domain = r.headers["DOMAIN_UUID"]</span>
+         self.session.headers["X-auth-access-token"] = self.access_token
+ 
+<span class="add">+    def renew(self):</span>
+<span class="add">+        """Refresh the token pair; after three refreshes, log in again."""</span>
+<span class="add">+        if self.refreshes &gt;= MAX_REFRESH:</span>
+<span class="add">+            return self.login()</span>
+<span class="add">+        r = self.session.post(self.host + REFRESH_PATH, timeout=30, headers={</span>
+<span class="add">+            "X-auth-access-token": self.access_token,</span>
+<span class="add">+            "X-auth-refresh-token": self.refresh_token})</span>
+<span class="add">+        if r.status_code == 401:</span>
+<span class="add">+            return self.login()</span>
+<span class="add">+        r.raise_for_status()</span>
+<span class="add">+        self.refreshes += 1</span>
+<span class="add">+        self._store(r)</span>
+<span class="add">+</span>
+<span class="add">+    def request(self, method, path, **kwargs):</span>
+<span class="add">+        renewed = False</span>
+<span class="add">+        for attempt in range(RETRIES_429 + 1):</span>
+<span class="add">+            r = self.session.request(method, self.url(path), timeout=60, **kwargs)</span>
+<span class="add">+            if r.status_code == 401 and not renewed:</span>
+<span class="add">+                self.renew()</span>
+<span class="add">+                renewed = True</span>
+<span class="add">+                continue</span>
+<span class="add">+            if r.status_code == 429 and attempt &lt; RETRIES_429:</span>
+<span class="add">+                time.sleep(float(r.headers.get("Retry-After", 2 ** attempt)))</span>
+<span class="add">+                continue</span>
+<span class="add">+            break</span>
+<span class="add">+        r.raise_for_status()</span>
+<span class="add">+        return r.json() if r.content else None</span>
+<span class="add">+</span>
+     def url(self, path):
+         return f"{self.host}/api/fmc_config/v1/domain/{self.domain}/{path.lstrip('/')}"
+ 
+     def get(self, path, **params):
+<span class="del">-        r = self.session.get(self.url(path), params=params, timeout=30)</span>
+<span class="del">-        r.raise_for_status()</span>
+<span class="del">-        return r.json()</span>
+<span class="add">+        return self.request("GET", path, params=params)</span>
+ 
+     def post(self, path, payload, **params):
+<span class="del">-        r = self.session.post(self.url(path), json=payload, params=params, timeout=60)</span>
+<span class="del">-        r.raise_for_status()</span>
+<span class="del">-        return r.json()</span>
+<span class="add">+        return self.request("POST", path, json=payload, params=params)</span>
+ 
+ 
+ if __name__ == "__main__":</code></pre>
+<p>Seven renewals in 30 s with a 4 s token (refresh ×3, login, refresh ×3) match the stats line.</p>
+</details>
+</div>
+
+<div class="task" id="stretch">
+<span class="tb">15 min · no solution</span>
+<h3>Stretch: idempotent import, then deploy</h3>
+<p>(a) Make <code>import_hosts.py</code> safe to rerun: a second run creates 0 and exits 0. Reuse T2's pager. (b) On a dCloud FMC only: after the import, find the devices with pending changes, deploy to them and poll the task until it finishes. Find the endpoints and the request body yourself in API Explorer or the downloaded spec with the primer's <code>jq</code> moves. ⚠ unverified — test in lab: deployment endpoints were not checked this run. Delete the lab hosts afterwards.</p>
+</div>
+</section>
+
+<section id="speed">
+<h2>Speed notes (docs on the workstation only)</h2>
+<ul class="tight">
+<li><b>See the real response first.</b> <code>curl -sk -X POST -u "$U:$P" -D - -o /dev/null https://$FMC/api/fmc_platform/v1/auth/generatetoken</code> shows status, token headers and <code>Content-Length: 0</code>.</li>
+<li><b>See what you actually sent.</b> After any call, <code>r.request.headers</code> and <code>r.request.url</code> show the header names and the encoded query (<code>expanded=True</code> vs <code>true</code>).</li>
+<li><b>Requests behaviour without a browser.</b> <code>python3 -c "import requests; help(requests.Response.json)"</code> documents the <code>JSONDecodeError</code>; <code>python3 -m pydoc requests.Session.request</code> lists every keyword (<code>params</code>, <code>json</code>, <code>data</code>, <code>headers</code>, <code>auth</code>).</li>
+<li><b>Endpoint lookup on FMC.</b> <code>https://&lt;fmc&gt;/api/api-explorer</code> → pick the domain → <b>Download Spec</b> → the primer's <code>jq</code> queries. Don't use the script's account there while it runs.</li>
+<li><b>Read the 429 body.</b> "Too many requests" means slow your GETs; "Parallel add/update/delete" means serialize or bulk.</li>
+</ul>
+</section>
+
+<section id="recall">
+<h2>Recall check</h2>
+<div class="q"><p class="tag">3.1 FMC</p><p>1. A script does <code>token = r.json()["access_token"]</code> right after <code>generatetoken</code>. What happens, and where are the token and the domain?</p>
+<details><summary>Answer</summary><p><code>requests.exceptions.JSONDecodeError</code>: the reply is 204 with an empty body. Tokens are in <code>X-auth-access-token</code> / <code>X-auth-refresh-token</code>, the domain in <code>DOMAIN_UUID</code>.</p><p class="why">Why: FMC returns the session in headers, not JSON. <a href="https://www.cisco.com/c/en/us/support/docs/security/firepower-management-center/215918-how-to-generate-authentication-token-for.html" target="_blank" rel="noopener">How To Generate Authentication Token For FMC REST API Interactions</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">3.1 FMC · 1.5</p><p>2. Name the three causes of a 429 on FMC 10.0 and the script change for each.</p>
+<details><summary>Answer</summary><p>Over 300 GETs/min per IP → bigger pages and back-off; a second write while one is running → serialize or bulk; more than 10 concurrent connections per IP → cap the pool.</p><p class="why">Why: the limits are fixed. 120/min is the pre-7.6 figure you'll still see in older docs. <a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/10-0/API/REST/firepower_management_center_rest_api_quick_start_guide_10_0/Objects_In_The_REST_API.html" target="_blank" rel="noopener">Objects in the REST API</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">3.1 FMC · 1.5</p><p>3. A token has been refreshed three times and the next call gets 401. What does the script send next, and what did each refresh need?</p>
+<details><summary>Answer</summary><p>A new <code>POST …/auth/generatetoken</code> with Basic auth. Each refresh was <code>POST …/auth/refreshtoken</code> with both <code>X-auth-access-token</code> and <code>X-auth-refresh-token</code>, and it invalidated the old access token.</p><p class="why">Why: 30-minute tokens, up to three refreshes. <a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/10-0/API/REST/firepower_management_center_rest_api_quick_start_guide_10_0/Connecting_With_A_Client.html" target="_blank" rel="noopener">Connecting with a Client</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">3.1 FMC · 1.5 (authN/authZ)</p><p>4. A job fails with 401 at random times, but only on days someone works in the FMC GUI. Cause and fix?</p>
+<details><summary>Answer</summary><p>The GUI and the script share an account; logging in to one logs the other out without warning. Give the script a dedicated API user.</p><p class="why">Why: the 10.0 guide forbids simultaneous use of one account across UI and API, API Explorer included. <a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/10-0/API/REST/firepower_management_center_rest_api_quick_start_guide_10_0/About_The_API_Explorer.html" target="_blank" rel="noopener">About the API Explorer</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">Spaced · WB Task 1.2 · 2.3.a</p><p>5. A teammate swaps <code>json=payload</code> for <code>data=payload</code> in <code>fmc_client.post</code>. What body and Content-Type go out? And with <code>data=json.dumps(payload)</code>?</p>
+<details><summary>Answer</summary><p><code>application/x-www-form-urlencoded</code>, <code>name=WEB-DMZ-01&amp;value=192.0.2.1</code>. With <code>json.dumps</code>: JSON text but no Content-Type header at all.</p><p class="why">Why: only <code>json=</code> sets <code>application/json</code>. Ran here with requests 2.34.2. ⚠ unverified — test in lab: FMC's status code for each.</p></details></div>
+<div class="q"><p class="tag">Spaced · WB Task 1.3 · 2.2</p><p>6. Click: <code>--host</code> has <code>envvar="FMC_HOST", required=True, show_envvar=True</code>; <code>--page</code> is <code>IntRange(1, 1000)</code>. Output and exit code with <code>FMC_HOST</code> unset and no flag? With <code>--page 5000</code>?</p>
+<details><summary>Answer</summary><p>Exit 2, <code>Error: Missing option '--host' (env var: 'FMC_HOST').</code> Exit 2, <code>Error: Invalid value for '--page': 5000 is not in the range 1&lt;=x&lt;=1000.</code></p><p class="why">Why: usage errors exit 2; <code>show_envvar</code> also names the variable in the error. Ran on Click 8.5.0.</p></details></div>
+<p class="note">No history entry is 7–21 days old yet; 5 and 6 revisit the 4 Dec quiz (Q10, Q7) with new scenarios.</p>
+</section>
+
+<section id="deeper" class="links">
+<h2>Go deeper</h2>
+<h3>Cisco</h3>
+<ul>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/10-0/API/REST/firepower_management_center_rest_api_quick_start_guide_10_0.html" target="_blank" rel="noopener">Secure Firewall Management Center REST API Quick Start Guide, Version 10.0</a><span class="b v">✅</span></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/10-0/API/REST/firepower_management_center_rest_api_quick_start_guide_10_0/Connecting_With_A_Client.html" target="_blank" rel="noopener">Connecting with a Client</a><span class="b v">✅</span> tokens, refresh.</li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/10-0/API/REST/firepower_management_center_rest_api_quick_start_guide_10_0/Objects_In_The_REST_API.html" target="_blank" rel="noopener">Objects in the REST API</a><span class="b v">✅</span> paging, limits, every endpoint.</li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/10-0/API/REST/firepower_management_center_rest_api_quick_start_guide_10_0/About_The_API_Explorer.html" target="_blank" rel="noopener">About the API Explorer</a><span class="b v">✅</span> Download Spec, domains.</li>
+<li><a href="https://ciscolearning.github.io/cisco-learning-codelabs/posts/fmc-rest-token-authentication" target="_blank" rel="noopener">Cisco Secure Firewall Management Center REST API Token Authentication</a><span class="b v">✅</span> requests walk-through.</li>
+</ul>
+<h3>Standards</h3>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc6585.html#section-4" target="_blank" rel="noopener">RFC 6585 §4, 429 Too Many Requests</a><span class="b v">✅</span> Retry-After is optional.</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9110.html#status.401" target="_blank" rel="noopener">RFC 9110, HTTP Semantics: 401 Unauthorized</a><span class="b v">✅</span></li>
+</ul>
+<h3>Third-party</h3>
+<ul>
+<li><a href="https://docs.python-requests.org/en/stable/user/quickstart/#json-response-content" target="_blank" rel="noopener">Requests Quickstart (2.34.2)</a><span class="b v">✅</span></li>
+</ul>
+</section>
+
+<footer id="audit">
+<p><b>Links:</b> 11 ✅ · 0 🔎 · 0 removed (unique URLs; all fetched this run)</p>
+<p><b>⚠ Unverified, test in lab:</b> FMC 10.0's spec flavour; <code>expanded=True</code>; <code>paging</code> fields, reference shape, empty-page <code>items</code>; refresh response and refresh after expiry; <code>Retry-After</code> on 429; bulk response and duplicates; status for form-encoded bodies; deployment endpoints. <code>[mock]</code> error wordings are not FMC's.</p>
+<p><b>Sources:</b> 10.0 guide pages came from the fetch tool's stored copies (Oct 2026; guide updated 3 Dec 2025). The 10.1 guide was not read. Tech note 221075 calls the API OAuth 2.0; this lab follows the 10.0 guide's Basic-then-token flow.</p>
+<p><b>Next:</b> Tue 15 Dec, 2.4.a MCP authentication and authorization (gap unit 3). Fri 11 Dec: recall quiz.</p>
+</footer>
+</div>
+
