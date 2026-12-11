@@ -1,0 +1,262 @@
+<title>Recall Quiz Dec 11</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: a study answer sheet, terse and exact
+   IDEA a planning-office checkpoint sheet with an exam answer booklet stapled behind it
+   PICTURE pace rows: required workbook items per week for each checkpoint block vs. last week's logged rate
+   COLOUR stone ground, black ink, brick accent, white panels; night #171513
+   TYPE system sans, heavy titles, monospace only for code
+   LAYOUT title + verdict across the top, pace rows full width beneath; questions in one column of cards */
+:root{--bg:#e7e4df;--panel:#ffffff;--ink:#141210;--muted:#57524b;--rule:#c9c4bc;--accent:#c8371e;--accent-soft:#f3d6cf;--code:#f4f2ee;--ok:#1f6f43;--warn:#8a5a00;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:11}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ink);color:var(--bg)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:9px;font-size:14px}
+nav.toc a{color:var(--bg);text-decoration:none;font-weight:600}
+nav.toc a:hover,nav.toc a:focus-visible{text-decoration:underline}
+header{padding-block:28px 8px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:36px 0 12px;font-weight:800;scroll-margin-top:56px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 18px}
+.meta div{padding:8px 10px 8px 0;font-size:14px}
+.meta b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.verdict{background:var(--panel);border-left:6px solid var(--warn);padding:14px 16px;margin:0 0 14px}
+.verdict strong{font-size:20px}
+.pace{background:var(--panel);border:1px solid var(--rule);padding:14px 16px 8px}
+.pace h3{margin:0 0 10px;font-size:16px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--rule);font-size:14px}
+.row:first-of-type{border-top:0}
+.row .lbl b{display:block;font-size:15px}
+.row .lbl span{color:var(--muted)}
+.bar{height:18px;background:var(--rule);position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--muted)}
+.row.now .bar i{background:var(--accent)}
+.row.now .lbl b::after{content:" ← now";color:var(--accent);font-weight:700}
+.row.actual{border-top:2px solid var(--ink)}
+.row.actual .val{color:var(--accent)}
+.val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+ul.tight{margin:10px 0 0;padding-left:20px}
+ul.tight li{margin:4px 0}
+.q{background:var(--panel);border:1px solid var(--rule);padding:14px 16px;margin:0 0 14px}
+.q .tag{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 6px}
+.q .tag span{color:var(--accent)}
+.q p{margin:6px 0}
+pre{background:var(--code);border:1px solid var(--rule);padding:10px 12px;overflow-x:auto;font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal;font-size:inherit}
+details{margin-top:10px;border-top:1px dashed var(--rule);padding-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:28px}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.why{color:var(--muted);font-size:15px}
+a{color:var(--accent)}
+.b{display:inline-block;font-size:12px;font-weight:700;padding:0 5px;margin-left:4px;border:1px solid currentColor;border-radius:3px;white-space:nowrap;vertical-align:1px}
+.b.v{color:var(--ok)}
+.b.i{color:var(--warn)}
+.warn{color:var(--warn);font-weight:600}
+.checks{background:var(--panel);border:1px solid var(--rule);padding:6px 16px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--rule);font-size:15px}
+.checks label:first-child{border-top:0}
+.checks input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+footer{margin:36px 0 0;padding-block:16px 40px;border-top:2px solid var(--ink);font-size:14px}
+footer p{margin:6px 0}
+@media (max-width:600px){.row{grid-template-columns:minmax(0,1fr) 3.8em}.row .bar{grid-column:1 / -1;grid-row:2}}
+</style>
+
+<nav class="toc" aria-label="Contents"><div class="wrap"><a href="#pace">Pace</a><a href="#ch2">Ch 2</a><a href="#ch1">Ch 1</a><a href="#gap">Gap labs</a><a href="#pass2">Pass 2 check</a><a href="#audit">Links and flags</a></div></nav>
+
+<div class="wrap">
+<header>
+<h1>Recall Quiz, Friday 11 December 2026</h1>
+<div class="meta">
+<div><b>Type</b>Recall quiz, about 10 min</div>
+<div><b>Scope</b>Ch 1, Ch 2 (14 done), gap labs</div>
+<div><b>Blueprint</b>2.1, 2.2, 2.3.a-b, 2.4, 3.1, 1.5</div>
+</div>
+</header>
+
+<section id="pace" aria-labelledby="pace-h">
+<h2 id="pace-h">Pace check: behind by about 1 week</h2>
+<div class="verdict"><strong>Behind, about 1 week (≈5 items).</strong> The tracker hasn't changed since Dec 3: 14 of 129, Ch 2 at 4 of 7. On pace you'd be near 19.</div>
+<div class="pace">
+<h3>Items per week needed vs. logged</h3>
+<div class="row now"><div class="lbl"><b>Data models</b><span>20 items in 3.3 wk, to Jan 3</span></div><div class="bar"><i style="width:61%"></i></div><div class="val">6.1/wk</div></div>
+<div class="row"><div class="lbl"><b>Device automation</b><span>34 items, to Jan 31</span></div><div class="bar"><i style="width:85%"></i></div><div class="val">8.5/wk</div></div>
+<div class="row"><div class="lbl"><b>IaC and security</b><span>33 items, to Feb 28</span></div><div class="bar"><i style="width:83%"></i></div><div class="val">8.3/wk</div></div>
+<div class="row"><div class="lbl"><b>First pass done</b><span>28 items, to Mar 21</span></div><div class="bar"><i style="width:93%"></i></div><div class="val">9.3/wk</div></div>
+<div class="row actual"><div class="lbl"><b>Logged since Dec 4</b><span>no tracker changes</span></div><div class="bar"><i style="width:0"></i></div><div class="val">0/wk</div></div>
+<p class="note">Last Friday: 4.7/wk.</p>
+</div>
+<ul class="tight">
+<li><b>One more zero week</b> puts you about 2 weeks behind, which triggers the plan's Aug–Oct 2027 rule.</li>
+<li><b>Building isn't progress:</b> <code>py-fundamentals.html</code> (Dec 6) isn't started, and only workbook rows count. Unlogged work? Log it with dates.</li>
+<li><b>Short on time?</b> Skip the Tue/Thu gap labs before workbook items. Gaps aren't due until Apr 18.</li>
+</ul>
+</section>
+
+<section id="ch2" aria-labelledby="ch2-h">
+<h2 id="ch2-h">Chapter 2: Flask-RESTX</h2>
+
+<div class="q"><p class="tag"><span>Q1</span> · Task 2.1 · 2.1</p>
+<pre><code>api = Api(app, prefix="/api/v1")
+ns = api.namespace("vlans")
+
+@ns.route("/&lt;int:vlan_id&gt;")
+class Vlan(Resource):
+    def get(self, vlan_id):
+        if vlan_id not in VLANS:
+            ns.abort(404, f"VLAN {vlan_id} not found")
+        return VLANS[vlan_id]</code></pre>
+<p><code>GET /api/v1/vlans/abc</code> makes the client's <code>r.json()</code> raise JSONDecodeError. <code>GET /api/v1/vlans/99</code> fails <code>assert body["message"] == "VLAN 99 not found"</code>. Why, and what's the fix for each?</p>
+<details><summary>Answer</summary>
+<p><b>/abc:</b> the <code>int</code> converter fails, no route matches, and Flask sends HTML. Fix: <code>Api(..., catch_all_404s=True)</code>.</p>
+<p><b>/99:</b> RESTX appends <code>"... You have requested this URI [/api/v1/vlans/99] but did you mean /api/v1/vlans/ or /api/v1 ?"</code>. Fix: <code>app.config["RESTX_ERROR_404_HELP"] = False</code>, which is read per request.</p>
+<p class="why"><a href="https://flask-restx.readthedocs.io/en/latest/api.html#flask_restx.Api" target="_blank" rel="noopener">Flask-RESTX: Api</a><span class="b v">✅</span></p>
+</details></div>
+
+<div class="q"><p class="tag"><span>Q2</span> · Task 2.2 · 2.1</p>
+<p><code>Vlan</code> also has <code>put()</code> and a <code>delete()</code> that returns <code>"", 204</code>. What do <code>PATCH</code> and <code>DELETE /api/v1/vlans/10</code> return?</p>
+<details><summary>Answer</summary>
+<p><b>PATCH:</b> 405, <code>Allow: OPTIONS, GET, PUT, HEAD, DELETE</code>, where HEAD and OPTIONS are automatic. <b>DELETE:</b> 204 with an empty body, so <code>r.json()</code> breaks.</p>
+<p class="why"><a href="https://www.rfc-editor.org/info/rfc9110/#section-15.5.6" target="_blank" rel="noopener">RFC 9110 §15.5.6</a><span class="b v">✅</span></p>
+</details></div>
+
+<div class="q"><p class="tag"><span>Q3</span> · Task 2.3 · 2.1, 5.1.a</p>
+<pre><code>parser = reqparse.RequestParser()
+parser.add_argument("site", location="args", required=True)
+parser.add_argument("limit", type=int, location="args", default=50)
+parser.add_argument("status", choices=("active", "planned"), location="args")</code></pre>
+<p>What does <code>parse_args()</code> return for (a) <code>/vlans/</code> (b) <code>?site=hq&amp;status=down</code> (c) <code>?site=hq&amp;limit=10&amp;limit=20</code>?</p>
+<details><summary>Answer</summary>
+<p>(a) 400 <code>{"errors": {"site": "Missing required parameter in the query string"}, "message": "Input payload validation failed"}</code><br>
+(b) 400 <code>"The value 'down' is not a valid choice for 'status'."</code><br>
+(c) 200, <code>limit=10</code>: first value wins. Use <code>action="append"</code> for a list.</p>
+<p class="why"><a href="https://flask-restx.readthedocs.io/en/latest/parsing.html#multiple-values-lists" target="_blank" rel="noopener">Flask-RESTX: Request Parsing</a><span class="b v">✅</span></p>
+</details></div>
+</section>
+
+<section id="ch1" aria-labelledby="ch1-h">
+<h2 id="ch1-h">Chapter 1: Click, Typer, requests, GraphQL</h2>
+
+<div class="q"><p class="tag"><span>Q4</span> · Video 1a / Task 1.1 · 2.2</p>
+<pre><code>@click.command()
+@click.option("--tag", multiple=True)
+@click.option("-v", "--verbose", count=True)
+@click.option("--dry-run", is_flag=True)
+@click.option("--commit/--no-commit", default=True)
+def push(tag, verbose, dry_run, commit): ...</code></pre>
+<p>Values for <code>push -vv --tag core --tag edge --no-commit</code>, bare <code>push</code>, and <code>push --tag core,edge</code>?</p>
+<details><summary>Answer</summary>
+<p><code>('core', 'edge'), 2, False, False</code> · <code>(), 0, False, True</code> · <code>('core,edge',)</code>, never split. <code>multiple</code> gives a tuple, not a list.</p>
+<p class="why"><a href="https://click.palletsprojects.com/en/stable/options/#multiple-options" target="_blank" rel="noopener">Click: Multiple Options</a><span class="b v">✅</span></p>
+</details></div>
+
+<div class="q"><p class="tag"><span>Q5</span> · Task 1.3, Quiz 1 · 2.2</p>
+<pre><code>def check_ip(ctx, param, value):
+    ipaddress.IPv4Address(value)
+    return value
+
+@click.option("--mgmt-ip", required=True, callback=check_ip)</code></pre>
+<p><code>--mgmt-ip 10.1.1.300</code>: a CliRunner test expects exit 2 but gets 1 with empty output. Why? Fix?</p>
+<details><summary>Answer</summary>
+<p>The uncaught <code>AddressValueError</code> means a traceback, exit 1. CliRunner keeps it in <code>result.exception</code>. Fix: catch <code>ValueError</code> and raise <code>click.BadParameter("not an IPv4 address")</code>, which gives <code>Error: Invalid value for '--mgmt-ip': not an IPv4 address</code> and exit 2. Debug with <code>catch_exceptions=False</code>.</p>
+<p class="why"><a href="https://click.palletsprojects.com/en/stable/api/#click.BadParameter" target="_blank" rel="noopener">Click: BadParameter</a><span class="b v">✅</span> · <a href="https://click.palletsprojects.com/en/stable/testing/#exceptions" target="_blank" rel="noopener">Click testing</a><span class="b v">✅</span></p>
+</details></div>
+
+<div class="q"><p class="tag"><span>Q6</span> · Task 1.4 · 2.2</p>
+<p>Cron runs a bare <code>inv</code>, a <code>@click.group()</code> whose callback writes a heartbeat. Every run alerts and no heartbeat appears. Exit code? How do you make a bare <code>inv</code> run a report?</p>
+<details><summary>Answer</summary>
+<p>Exit 2: help goes to stderr and the callback never runs. Fix: <code>invoke_without_command=True</code>, then <code>if ctx.invoked_subcommand is None: report()</code>.</p>
+<p class="why"><a href="https://click.palletsprojects.com/en/stable/exceptions/#help-pages-and-exit-codes" target="_blank" rel="noopener">Click: exit codes</a><span class="b v">✅</span> · <a href="https://click.palletsprojects.com/en/stable/commands-and-groups/#group-invocation-without-command" target="_blank" rel="noopener">Groups without a command</a><span class="b v">✅</span></p>
+</details></div>
+
+<div class="q"><p class="tag"><span>Q7</span> · Task 1.5 · 2.2</p>
+<pre><code>app = typer.Typer()
+
+@app.command()
+def show(hostname: str): ...</code></pre>
+<p>What does <code>python inv.py show r1</code> do? After a teammate adds a <code>backup</code> command, what does <code>python inv.py r1</code> do?</p>
+<details><summary>Answer</summary>
+<p><code>Got unexpected extra argument(s) (r1)</code>, exit 2, because a single command <i>is</i> the app. After <code>backup</code>: <code>No such command 'r1'.</code> Fix: add <code>@app.callback()</code> from day one.</p>
+<p class="why"><a href="https://typer.tiangolo.com/tutorial/commands/one-or-multiple/#one-command-and-one-callback" target="_blank" rel="noopener">Typer: One or Multiple Commands</a><span class="b v">✅</span></p>
+</details></div>
+
+<div class="q"><p class="tag"><span>Q8</span> · Task 1.2 · 2.3.a</p>
+<pre><code>params = {"site": "hq", "limit": 50, "offset": 0}
+while url:
+    r = requests.get(url, params=params, headers=HDRS)
+    body = r.json()
+    devices += body["results"]
+    url = body["next"]</code></pre>
+<p>On the mock this loops forever on r1–r50. Request 2: <code>?limit=50&amp;offset=50&amp;site=hq&amp;site=hq&amp;limit=50&amp;offset=0</code>. Why? What else can hang it?</p>
+<details><summary>Answer</summary>
+<p><code>params</code> is appended to the query <code>next</code> already carries, and the mock reads the last <code>offset=0</code>. Fix: set <code>params = None</code> after the first request. Also: no <code>timeout=</code>, and requests has no default.</p>
+<p class="why"><a href="https://requests.readthedocs.io/en/latest/user/quickstart/#passing-parameters-in-urls" target="_blank" rel="noopener">Requests: URL parameters</a><span class="b v">✅</span> · <a href="https://docs.python-requests.org/en/latest/user/advanced/#timeouts" target="_blank" rel="noopener">Requests: Timeouts</a><span class="b v">✅</span></p>
+</details></div>
+
+<div class="q"><p class="tag"><span>Q9</span> · Video 1b / Task 1.6 · 2.3.b</p>
+<p>What comes back for <code>{ device(id: 1) { name } device(id: 2) { name } }</code>, and what's the fix?</p>
+<details><summary>Answer</summary>
+<p>A validation error, so nothing executes: <code>Fields 'device' conflict because they have differing arguments...</code> Fix: <code>{ r1: device(id: 1) { name } r2: device(id: 2) { name } }</code>.</p>
+<p class="why"><a href="https://graphql.org/learn/queries/#aliases" target="_blank" rel="noopener">GraphQL: Aliases</a><span class="b v">✅</span> · <a href="https://spec.graphql.org/draft/#sec-Field-Selection-Merging" target="_blank" rel="noopener">Spec: Field Selection Merging</a><span class="b v">✅</span></p>
+</details></div>
+
+<div class="q"><p class="tag"><span>Q10</span> · Task 1.7 · 2.3.b</p>
+<pre><code>type Device { name: String!  serial: String  platform: String! }
+type Query  { devices: [Device!]! }</code></pre>
+<p>A Click command loops over <code>r.json()["data"]["devices"]</code>. One failed serial lookup prints <code>None</code>. One failed platform lookup gives <code>TypeError: 'NoneType' object is not subscriptable</code>. Why? What should it check?</p>
+<details><summary>Answer</summary>
+<p><code>serial</code> is nullable: it becomes null, plus an error at path <code>["devices", 0, "serial"]</code>. <code>platform</code> is non-null, so the null propagates through <code>Device!</code> and <code>[Device!]!</code> up to <code>"data": null</code>. Check <code>body.get("errors")</code> first and raise <code>click.ClickException</code>, even on HTTP 200.</p>
+<p class="why"><a href="https://spec.graphql.org/draft/#sec-Handling-Execution-Errors" target="_blank" rel="noopener">Spec: Handling Execution Errors</a><span class="b v">✅</span> · <a href="https://graphql.org/learn/response/#field-errors" target="_blank" rel="noopener">GraphQL: Field errors</a><span class="b v">✅</span></p>
+</details></div>
+</section>
+
+<section id="gap" aria-labelledby="gap-h">
+<h2 id="gap-h">Gap labs (Dec 8, Dec 10)</h2>
+
+<div class="q"><p class="tag"><span>Q11</span> · Gap lab 2.4-core · 2.4, 1.5</p>
+<p>A stdio MCP tool runs <code>print(f"DEBUG {hostname}", end="", flush=True)</code>. On mcp 1.30.0 the client logs <code>Failed to parse JSONRPC message from server</code> and <code>call_tool</code> hangs. Why? Fix?</p>
+<details><summary>Answer</summary>
+<p>On stdio, stdout is the wire: one JSON-RPC message per line. The text was glued onto the response, so the response was lost. Spec: MUST NOT write non-MCP output to stdout, MAY log to stderr. Fix: <code>file=sys.stderr</code> or <code>logging</code>. mcp 2.3.0 diverts fd 1 to stderr while serving, but buffered prints still leaked at shutdown.</p>
+<p class="why"><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio" target="_blank" rel="noopener">MCP spec 2026-07-28: stdio</a><span class="b v">✅</span></p>
+</details></div>
+
+<div class="q"><p class="tag"><span>Q12</span> · Gap lab 3.1-fmc · 3.1, 1.5</p>
+<p>A checker polls 8 FMC object types (about 1,500 each) every minute with no <code>limit</code> and <code>ThreadPoolExecutor(max_workers=16)</code>. It gets 429s. GETs per minute? Which two limits break? Fix?</p>
+<details><summary>Answer</summary>
+<p>At 25 per page: 60 × 8 = <b>480 GET/min</b>, over 300/min per IP. 16 workers break 10 concurrent connections per IP. Fix: <code>limit=1000</code> (16 GETs) and ≤10 workers.</p>
+<p class="why"><a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/10-0/API/REST/firepower_management_center_rest_api_quick_start_guide_10_0/Objects_In_The_REST_API.html" target="_blank" rel="noopener">FMC 10.0 REST API: Objects</a><span class="b v">✅</span></p>
+</details></div>
+</section>
+
+<section id="pass2" aria-labelledby="pass2-h">
+<h2 id="pass2-h">Pass 2 self-check</h2>
+<p>Tick misses or peeks, then note Pass 2 in <code>workbook-tracker.md</code>.</p>
+<div class="checks">
+<label><input type="checkbox" id="p2-21">Task 2.1 (Q1)</label>
+<label><input type="checkbox" id="p2-22">Task 2.2 (Q2)</label>
+<label><input type="checkbox" id="p2-23">Task 2.3 (Q3)</label>
+<label><input type="checkbox" id="p2-11">Tasks 1.1, 1.3, Quiz 1 (Q4–Q5)</label>
+<label><input type="checkbox" id="p2-14">Task 1.4 (Q6)</label>
+<label><input type="checkbox" id="p2-15">Task 1.5 (Q7)</label>
+<label><input type="checkbox" id="p2-12">Task 1.2 (Q8)</label>
+<label><input type="checkbox" id="p2-16">Tasks 1.6–1.7 (Q9–Q10)</label>
+</div>
+
+</section>
+
+<footer id="audit">
+<p><b>Links: 17 ✅ · 1 🔎 · 0 removed</b> (✅ fetched this run with anchors checked; 🔎 JavaScript page matched in search).</p>
+<p><b>Ran on:</b> Python 3.13.18, click 8.5.1, typer 0.29.3, flask-restx 1.3.2, requests 2.34.2, graphql-core 3.3.2, mcp 2.3.0 and 1.30.0.</p>
+<p class="warn">⚠ Unverified, so test in the lab:</p>
+<ul class="tight">
+<li>Error wording on the workstation's versions. Q8 on NetBox 4.5.8 (mock only). Q10 against NetBox GraphQL. Q12 on a live FMC.</li>
+</ul>
+<p><b>v1.2 package list:</b> not published yet (<a href="https://ciscolearningservices.my.site.com/cln/s/article/CCIE-Automation-v1-2-Equipment-and-Software-List" target="_blank" rel="noopener">CCIE Automation (v1.2) Equipment and Software List</a><span class="b i">🔎</span>). The MCP SDK stays unpinned.</p>
+<p><b>Next:</b> Tue 15 Dec gap lab, 2.4.a MCP authN/authZ.</p>
+</footer>
+</div>
