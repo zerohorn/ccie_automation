@@ -117,3 +117,30 @@ date | type | unit | title | file | artifact URL | questions asked (full text) |
 - Length: 1,196 words excluding code blocks (1,309 including code). Pace visual = row bars (required vs logged).
 - Link audit: 17 ✅ · 1 🔎 · 0 removed
 - Next: Tue 2026-12-15 gap lab = 2.4.a MCP authentication and authorization.
+
+## 2026-12-15 (Tuesday gap lab)
+
+- Date: 2026-12-15
+- Type: gaplab
+- Unit: 2.4.a (gap unit 3 of 14), Build
+- Title: MCP Authorization Lab (page h1 "MCP authorization: four gates for one server")
+- File: daily/pages/2026-12-15_gaplab_2.4.a_mcp-authn-authz.html
+- Starter files: daily/labs/2026-12-15_2.4.a/ (server.py unprotected netinv server, client.py with stdio mode working and oauth mode to finish, probe.py raw HTTP checks with a 10-case token matrix, idp.py mock authorization server with RFC 8414 metadata, JWKS, /token, /introspect and /lab/token bad-token helper, inventory.json, requirements.txt, README.md)
+- Artifact: https://claude.ai/artifact/FAtmMPYp8QciNLG7HHBP4A
+- Unit selection: first remaining unit and eligible (prerequisite gap unit 2.4-core done 12-08); last gap lab was 3.1-fmc, so no back-to-back MCP. No `!`, `weak:` or `covered by workbook` edits. workbook-tracker.md unchanged (14/129, Ch 2 at 4/7), no new workbook chapter covers a gap unit. Matt committed non-working code for WB Task 2.3 on 2026-12-11 (0f417cf); not reviewed in this run.
+- Tasks: T1 static bearer token + AuthSettings (401, RFC 9728 metadata) · T2 JWT verifier with JWKS (RS256, iss, aud, exp, sub; 10-case matrix) · T3 per-tool require_scope() + stdio local scopes, deny by default · T4 ClientCredentialsOAuthProvider client; explain why it only gets netinv:read · T5 ASGI middleware answering 403 insufficient_scope from the Mcp-Name header so the client steps up · Stretch (no solution): RFC 7662 introspection verifier.
+- Verification: every solution block re-extracted from the page, assembled into fresh starters and run on mcp 2.3.0 / PyJWT 2.15.1 / Python 3.13.18. T2 matrix 10/10, T5 step-up trace captured. T2 and T3 server also run on mcp 1.30.0 with probe.py --legacy (10/10).
+- Findings worth reusing: (1) SDK docs are ahead of PyPI: AuthSettings(scopes_supported=) and client select_scopes= are documented but not in mcp 2.3.0, and AuthSettings silently ignores unknown keys. (2) The client-credentials provider overwrites its scope= with the server's scopes_supported, which 2.3.0 copies from required_scopes, so write scope needs a 403 challenge. (3) AnyHttpUrl(issuer) adds a trailing slash → OAuthFlowError issuer mismatch; v1 servers always add it, so a v2 client refused a v1 server with a path-less issuer. (4) localhost vs 127.0.0.1 → "Protected resource ... does not match expected ...". (5) A base64-encoded Mcp-Name (=?base64?...?=) gets past a header gate that doesn't decode; the in-tool check stopped it. (6) PyJWKClientError is not an InvalidTokenError, catch PyJWTError. (7) IdP down → clients see 401, log says PyJWKClientConnectionError. (8) New signing key: 401 for about 30 s (PyJWKClient cooldown), then recovers. (9) 2.3.0 sends error="invalid_token" even with no token, and no scope= in its own 401/403.
+- Questions asked (full text):
+  1. (2.4.a) required_scopes=["netinv:read"]. Give the HTTP status for: no token; an expired token; a token with only billing:read; a read token when the tool itself raises ToolError. (answer: 401, 401, 403, 200 with isError true)
+  2. (2.4.a, 5.5) A verifier calls jwt.decode(…, options={"verify_aud": False}) and returns AccessToken(…, resource=RESOURCE). validate_token_resource=True is set. Which bad token gets in? (answer: one the same IdP issued for a different API; the SDK compares the value you hand it, not the token's aud)
+  3. (2.4.a, 5.3) A v2 client asks for read and write, but its token carries only read. Why, and how does it get write with no client change? (answer: the server's advertised scopes replace the client's; a 403 insufficient_scope naming both scopes makes the client get a new token and retry)
+  4. (2.4.a, 5.1.c) Your MCP server must change an FMC object. A teammate suggests forwarding the caller's bearer token to FMC. What's wrong, and what do you do instead? (answer: token was issued for your server, the spec forbids passing it on; check the caller's scope, use the server's own FMC user, log the caller's sub)
+  5. (Spaced, WB Task 2.3 · 5.5; revisits 12-04 Q5) What does Flask-RESTX security="apikey" enforce, and what does AuthSettings(required_scopes=…) enforce? (answer: Flask-RESTX nothing, documentation only; the MCP SDK enforces its scopes and publishes them too)
+  6. (Spaced, gap 2.4-core · 2.4; revisits 12-08 Q3) add_vlan raises PermissionError("needs netinv:write") instead of ToolError. What does the client read on mcp 2.3.0, and on 1.30.0? (answer: 2.3.0 "Error executing tool add_vlan"; 1.30.0 "Error executing tool add_vlan: needs netinv:write")
+  - Spaced sources are 11 and 7 days old, inside the 7–21 day window.
+- v1.2 package list check: CONFIRMED NOT PUBLISHED. The article text was read for the first time (rendered in headless Chromium; curl and WebFetch still get a JavaScript shell). Article version 2026-06-29 says pyproject.toml, uv.lock and requirements.txt "are not yet available for download" and will be added at the bottom. No MCP SDK version is listed. It also says the exam uses uv (uv sync --frozen) and that docs for the non-development dependencies in pyproject.toml will be provided. MCP SDK stays unpinned; current stable on PyPI is still mcp 2.3.0 (v1 line 1.30.0).
+- Unverified claims flagged on page: workstation SDK version and PyJWT presence; Python 3.13.9; any real IdP; v1 client behavior after a 403 (from the migration guide).
+- Length: about 2,400 words excluding code blocks (about 1,800 outside collapsed blocks), over the 2,000 target. 2 inline SVGs + 1 comparison table + 1 v1/v2 table.
+- Link audit: 21 ✅ · 0 🔎 · 0 removed
+- Next: Thu 2026-12-17 gap lab = 3.1-splunk (needs WB Ch 1-2; Ch 2 still 4/7, so add a short primer if it isn't done). Fri 2026-12-18 recall quiz.

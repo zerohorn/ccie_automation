@@ -1,0 +1,564 @@
+<title>MCP Authorization Lab</title>
+<meta name="claude:search" content="Hands-on lab page for CCIE Automation v1.2 topic 2.4.a: authentication and authorization for Python MCP servers. Five timed build tasks with collapsed hints and solutions, two diagrams, comparison tables, recall questions and verified links. Also an OAuth resource server, JWT verification and scope workbook.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: a lab workbook page, terse and exact
+   IDEA a build sheet: a server with an open door gets four gates
+   PICTURE the four gates and the answer each one gives
+   COLOUR stone ground, black ink, brick accent, white panels; night #171513 (shared with the 2.4-core page)
+   TYPE system sans, heavy titles, monospace for code only
+   LAYOUT title + facts grid across the top, then one reading column at 860px */
+:root{--bg:#e7e4df;--panel:#ffffff;--ink:#141210;--muted:#57524b;--rule:#c9c4bc;--accent:#c8371e;--accent-soft:#f3d6cf;--on-accent:#ffffff;--code:#f4f2ee;--ok:#1f6f43;--warn:#8a5a00;--blue:#1d4f91;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--on-accent:#171513;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--blue:#8db8f0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--on-accent:#171513;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--blue:#8db8f0;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:11}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ink);color:var(--bg)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:2px 16px;padding-block:8px;font-size:14px}
+nav.toc a{color:var(--bg);text-decoration:none;font-weight:600}
+nav.toc a:hover,nav.toc a:focus-visible{text-decoration:underline}
+header{padding-block:26px 6px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:38px 0 12px;font-weight:800;scroll-margin-top:60px}
+h3{font-size:19px;margin:0 0 6px;line-height:1.2}
+h4{font-size:15px;margin:14px 0 4px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 14px}
+.meta div{padding:8px 10px 8px 0;font-size:14px}
+.meta b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.topic{background:var(--panel);border-left:6px solid var(--accent);padding:12px 16px;margin:0 0 12px;font-size:15px}
+.note{font-size:14px;color:var(--muted)}
+ul.tight{margin:8px 0;padding-left:20px}
+ul.tight li{margin:4px 0}
+.fig{background:var(--panel);border:1px solid var(--rule);padding:14px;margin:12px 0}
+.fig svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+.fig figcaption,.fig .cap{font-size:14px;color:var(--muted);margin-top:8px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+svg .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel)}
+th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--ink);font-size:13.5px}
+td code{font-size:13px}
+.task{background:var(--panel);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:14px 16px;margin:0 0 18px}
+.task .tb{float:right;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;margin-left:10px}
+.task h4{color:var(--muted);font-size:13.5px;margin:14px 0 4px}
+.task p{margin:6px 0}
+pre{background:var(--code);border:1px solid var(--rule);padding:10px 12px;overflow-x:auto;font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal;font-size:inherit}
+details{margin-top:10px;border-top:1px dashed var(--rule);padding-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:28px}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.checks{background:var(--panel);border:1px solid var(--rule);padding:4px 16px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--rule);font-size:15px}
+.checks label:first-child{border-top:0}
+.checks input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.q{background:var(--panel);border:1px solid var(--rule);padding:12px 16px;margin:0 0 12px}
+.q .tag{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 4px}
+.q p{margin:4px 0}
+.why{color:var(--muted);font-size:15px}
+a{color:var(--accent)}
+.b{display:inline-block;font-size:12px;font-weight:700;padding:0 5px;margin-left:4px;border:1px solid currentColor;border-radius:3px;white-space:nowrap;vertical-align:1px;text-decoration:none}
+.b.v{color:var(--ok)}
+.b.i{color:var(--warn)}
+.warn{color:var(--warn);font-weight:600}
+.links h3{font-size:16px;margin:14px 0 4px}
+.links ul{margin:0;padding-left:20px}
+.links li{margin:5px 0}
+footer{margin:36px 0 0;padding-block:16px 40px;border-top:2px solid var(--ink);font-size:14px}
+footer p{margin:6px 0}
+.s-panel{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}
+.s-ink{fill:var(--ink)}
+.s-bg{fill:var(--bg)}
+.s-muted{fill:var(--muted)}
+.s-acc{fill:var(--accent)}
+.s-onacc{fill:var(--on-accent)}
+.s-soft{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.s-line{stroke:var(--ink);stroke-width:2;fill:none}
+.s-arrow{fill:var(--ink)}
+.s-code{fill:var(--code);stroke:var(--rule);stroke-width:1.5}
+@media (max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.task .tb{float:none;display:block;margin:0 0 4px}}
+.add{color:var(--ok)}
+.del{color:var(--accent)}
+.hunk{color:var(--blue)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 8px 3px 8.2em;font-size:14px}.stack td::before{content:attr(data-l);float:left;width:7.4em;margin-left:-7.6em;color:var(--muted);font-weight:600;font-size:13px}}
+</style>
+<nav class="toc" aria-label="Contents"><div class="wrap"><a href="#snap">Snapshot</a><a href="#fit">Fit</a><a href="#concepts">Concepts</a><a href="#setup">Setup</a><a href="#tasks">Tasks</a><a href="#speed">Speed</a><a href="#recall">Recall</a><a href="#deeper">Deeper</a><a href="#audit">Audit</a></div></nav>
+
+<div class="wrap">
+<header>
+<h1>MCP authorization: four gates for one server</h1>
+<div class="meta">
+<div><b>Date</b>Tuesday 15 December 2026</div>
+<div><b>Domain</b>2.0 Infrastructure as Code (30%)</div>
+<div><b>Task mode</b>Build</div>
+<div><b>Time box</b>65 min + 15 min stretch</div>
+<div><b>Platform</b>Candidate Workstation, Python 3, mcp 2.3.0 (SDK v2), local mock IdP. No devices</div>
+<div><b>Queue</b>Gap unit 3 of 14 (2.4.a)</div>
+</div>
+<div class="topic"><b>2.4</b> Create Python based Model Context Protocol (MCP) servers that include the following capabilities to enable Large Language Models (LLMs) to integrate with network automation systems: <b>2.4.a Authentication and Authorization.</b></div>
+<p class="note">Wording from the exam topics PDF in <code>reference/</code>. Builds on the 8 Dec lab (2.4-core). Spec: MCP 2026-07-28.</p>
+</header>
+
+<section id="snap">
+<h2>Mental snapshot</h2>
+<ul class="tight">
+<li>Your MCP server is an OAuth <b>resource server</b>. It checks tokens and never issues them.</li>
+<li>You supply a <code>TokenVerifier</code> (token in, <code>AccessToken</code> or <code>None</code> out) and <code>AuthSettings</code>.</li>
+<li><b>401</b> means "token not accepted". <b>403</b> means "good token, missing scope".</li>
+<li>Check the <b>audience</b>. A valid token for another API is still the wrong token.</li>
+<li>The SDK checks only <code>required_scopes</code>. Per-tool rules are your code.</li>
+<li>Never forward the client's token to a controller. Use the server's own login.</li>
+<li>None of this exists on <b>stdio</b>, where identity comes from the environment.</li>
+</ul>
+</section>
+
+<section id="fit">
+<h2>Where this fits</h2>
+<figure class="fig">
+<svg viewBox="0 0 440 520" role="img" aria-label="Blueprint 2.4 MCP servers has five parts: a authentication and authorization (today), b elicitations, c logging, d metadata, e structured data (done 8 December). Tool chain: an LLM host with an MCP client gets a token from the identity provider, sends it as a bearer token to the netinv MCP server, which checks it against the identity provider's public keys. The server then uses its own credential to reach controllers and devices.">
+<text x="0" y="16" class="s-muted" font-size="15" font-weight="700">Blueprint</text>
+<rect x="0" y="26" width="440" height="40" class="s-ink"/>
+<text x="14" y="52" class="s-bg" font-size="16" font-weight="700">2.4 Python MCP servers</text>
+<rect x="0" y="74" width="168" height="58" class="s-acc"/><text x="84" y="98" text-anchor="middle" class="s-onacc" font-size="15" font-weight="700">a · authN / authZ</text><text x="84" y="119" text-anchor="middle" class="s-onacc" font-size="14">today</text>
+<rect x="176" y="74" width="128" height="26" class="s-panel"/><text x="240" y="92" text-anchor="middle" class="s-ink" font-size="14">b elicitations</text>
+<rect x="312" y="74" width="128" height="26" class="s-panel"/><text x="376" y="92" text-anchor="middle" class="s-ink" font-size="14">c logging</text>
+<rect x="176" y="106" width="128" height="26" class="s-panel"/><text x="240" y="124" text-anchor="middle" class="s-ink" font-size="14">d metadata</text>
+<rect x="312" y="106" width="128" height="26" class="s-soft"/><text x="376" y="124" text-anchor="middle" class="s-ink" font-size="14">e structured ✓</text>
+<text x="0" y="156" class="s-muted" font-size="14">Shares skills with 5.3 OAuth2, 5.5 tokens and 5.1.c access control</text>
+<text x="0" y="194" class="s-muted" font-size="15" font-weight="700">Tool chain in this lab</text>
+<rect x="0" y="206" width="250" height="52" class="s-panel"/><text x="14" y="228" class="s-ink" font-size="15" font-weight="700">LLM host + MCP client</text><text x="14" y="247" class="s-muted mono" font-size="13">client.py · probe.py</text>
+<rect x="300" y="206" width="140" height="172" class="s-code"/><text x="370" y="262" text-anchor="middle" class="s-ink" font-size="15" font-weight="700">Identity</text><text x="370" y="281" text-anchor="middle" class="s-ink" font-size="15" font-weight="700">provider</text><text x="370" y="303" text-anchor="middle" class="s-muted mono" font-size="13">idp.py</text><text x="370" y="322" text-anchor="middle" class="s-muted" font-size="13">issues tokens</text>
+<path d="M250 232 H290" class="s-line"/><path d="M286 226 L298 232 L286 238 Z" class="s-arrow"/><text x="274" y="222" text-anchor="middle" class="s-muted" font-size="13">1</text>
+<path d="M125 258 V314" class="s-line"/><path d="M119 310 L125 322 L131 310 Z" class="s-arrow"/><text x="138" y="294" class="s-muted" font-size="13">2 Bearer token</text>
+<rect x="0" y="326" width="250" height="52" class="s-soft"/><text x="14" y="348" class="s-ink" font-size="15" font-weight="700">MCP server, 4 gates</text><text x="14" y="367" class="s-muted mono" font-size="13">server.py</text>
+<path d="M250 352 H290" class="s-line"/><path d="M286 346 L298 352 L286 358 Z" class="s-arrow"/><text x="274" y="342" text-anchor="middle" class="s-muted" font-size="13">3</text>
+<path d="M125 378 V434" class="s-line"/><path d="M119 430 L125 442 L131 430 Z" class="s-arrow"/><text x="138" y="408" class="s-muted" font-size="13">4 the server's own credential,</text><text x="138" y="424" class="s-muted" font-size="13">never the client's token</text>
+<rect x="0" y="446" width="440" height="40" class="s-panel"/><text x="14" y="471" class="s-ink" font-size="15" font-weight="700">FMC · SD-WAN Manager · IOS XE RESTCONF</text>
+<text x="0" y="510" class="s-muted" font-size="14">1 get token · 2 send it · 3 fetch public keys · 4 act</text>
+</svg>
+<figcaption>Three parties in front of the server, one separate login behind it.</figcaption>
+</figure>
+</section>
+
+<section id="concepts">
+<h2>Concepts to exam depth</h2>
+<h3>L1: who does what</h3>
+<p>The <b>authorization server</b> issues tokens. The <b>client</b> gets one and sends it on every request in the <code>Authorization</code> header, never in the URL. The <b>MCP server</b> decides whether it's good and what it allows. Authorization is optional in MCP and defined only for HTTP (<a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" target="_blank" rel="noopener">MCP Authorization</a><span class="b v">✅</span>).</p>
+
+<h3>L2: four gates, four different answers</h3>
+<figure class="fig">
+<svg viewBox="0 0 440 430" role="img" aria-label="A tools/call request passes four gates. Gate 1, is the token good: signature, issuer, expiry, audience. Failure is 401. Gate 2, does it carry the server-wide required scopes. Failure is 403. Gate 3, does it carry this tool's scopes, checked from the Mcp-Name header. Failure is 403 with a scope list, and the client can step up. Gate 4, the check inside the tool. Failure is HTTP 200 with isError true. Gates 1 and 2 are run by the SDK; 3 and 4 are your code.">
+<text x="0" y="16" class="s-muted" font-size="15" font-weight="700">tools/call add_vlan</text><text x="440" y="16" text-anchor="end" class="s-muted" font-size="15" font-weight="700">if it fails</text>
+<rect x="0" y="28" width="286" height="74" class="s-soft"/><text x="12" y="50" class="s-ink" font-size="15" font-weight="700">1 Is the token good?</text><text x="12" y="71" class="s-muted" font-size="13.5">signature · issuer · expiry · audience</text><text x="12" y="91" class="s-muted" font-size="13.5">your TokenVerifier, called by the SDK</text>
+<rect x="300" y="28" width="140" height="74" class="s-acc"/><text x="370" y="60" text-anchor="middle" class="s-onacc" font-size="20" font-weight="800">401</text><text x="370" y="84" text-anchor="middle" class="s-onacc" font-size="13.5">get a new token</text>
+<path d="M143 102 V118" class="s-line"/><path d="M137 114 L143 126 L149 114 Z" class="s-arrow"/>
+<rect x="0" y="128" width="286" height="74" class="s-soft"/><text x="12" y="150" class="s-ink" font-size="15" font-weight="700">2 May it use this server?</text><text x="12" y="171" class="s-muted mono" font-size="13">required_scopes</text><text x="12" y="191" class="s-muted" font-size="13.5">enforced by the SDK, every request</text>
+<rect x="300" y="128" width="140" height="74" class="s-acc"/><text x="370" y="160" text-anchor="middle" class="s-onacc" font-size="20" font-weight="800">403</text><text x="370" y="184" text-anchor="middle" class="s-onacc" font-size="13.5">insufficient_scope</text>
+<path d="M143 202 V218" class="s-line"/><path d="M137 214 L143 226 L149 214 Z" class="s-arrow"/>
+<rect x="0" y="228" width="286" height="74" class="s-panel"/><text x="12" y="250" class="s-ink" font-size="15" font-weight="700">3 May it use this tool? (HTTP)</text><text x="12" y="271" class="s-muted" font-size="13.5">reads the Mcp-Name header</text><text x="12" y="291" class="s-muted" font-size="13.5">your middleware, Task 5</text>
+<rect x="300" y="228" width="140" height="74" class="s-acc"/><text x="370" y="260" text-anchor="middle" class="s-onacc" font-size="20" font-weight="800">403</text><text x="370" y="284" text-anchor="middle" class="s-onacc" font-size="13.5">+ scopes to ask for</text>
+<path d="M143 302 V318" class="s-line"/><path d="M137 314 L143 326 L149 314 Z" class="s-arrow"/>
+<rect x="0" y="328" width="286" height="74" class="s-panel"/><text x="12" y="350" class="s-ink" font-size="15" font-weight="700">4 May it use this tool? (code)</text><text x="12" y="371" class="s-muted" font-size="13.5">first line of the tool, always runs</text><text x="12" y="391" class="s-muted" font-size="13.5">your require_scope(), Task 3</text>
+<rect x="300" y="328" width="140" height="74" class="s-ink"/><text x="370" y="360" text-anchor="middle" class="s-bg" font-size="20" font-weight="800">200</text><text x="370" y="384" text-anchor="middle" class="s-bg" font-size="13.5">isError: true</text>
+<text x="0" y="424" class="s-muted" font-size="13.5">Clients react to 401 and 403. Only the model sees gate 4.</text>
+</svg>
+<figcaption>Gate 3 helps the client. Gate 4 is the control: it still runs when gate 3 is skipped.</figcaption>
+</figure>
+<p><b>Discovery.</b> The 401 points to the resource metadata, which names the authorization server. That server's own metadata gives the token endpoint. At each step the identifier must match exactly, or the client stops (<a href="https://www.rfc-editor.org/info/rfc9728/#section-3.3" target="_blank" rel="noopener">RFC 9728 §3.3</a><span class="b v">✅</span>, <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/authorization-server-discovery" target="_blank" rel="noopener">Authorization Server Discovery</a><span class="b v">✅</span>).</p>
+<p><b>Audience.</b> The client asks for a token for one resource (<code>resource=</code>, <a href="https://www.rfc-editor.org/info/rfc8707/#section-2" target="_blank" rel="noopener">RFC 8707 §2</a><span class="b v">✅</span>), the IdP puts it in <code>aud</code>, and your server must refuse anything else.</p>
+<p><b>No passthrough.</b> The spec says a server must not pass the client's token upstream (<a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations#access-token-privilege-restriction" target="_blank" rel="noopener">Security Considerations</a><span class="b v">✅</span>). Cisco's own servers vary: the <a href="https://developer.cisco.com/meraki/api-v1/mcp-server/" target="_blank" rel="noopener">Meraki MCP server</a><span class="b v">✅</span> takes a Dashboard API key as the bearer token, with no OAuth yet, and the <a href="https://developer.cisco.com/codeexchange/github/repo/CiscoDevNet/webex-mcp-official/" target="_blank" rel="noopener">Webex MCP</a><span class="b v">✅</span> README says it forwards the caller's Webex token to the Webex API. Don't copy that when a task asks for the MCP spec.</p>
+
+<h3>L3: choosing the verifier</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Verifier</th><th>What it checks</th><th>Cost per request</th><th>Revoking a token</th><th>Use it when</th></tr></thead>
+<tbody>
+<tr><td>Static token</td><td>Equality, in constant time</td><td>None</td><td>Change the secret, restart</td><td>One client, quick gate</td></tr>
+<tr><td>JWT + JWKS</td><td>Signature, <code>iss</code>, <code>aud</code>, <code>exp</code></td><td>None; keys cached (PyJWT: 300 s)</td><td>Wait for <code>exp</code></td><td>Your IdP issues JWTs</td></tr>
+<tr><td>Introspection</td><td>Asks the IdP: <code>active</code>?</td><td>One call, unless cached</td><td>Next check sees it</td><td>Opaque tokens, or fast revocation (<a href="https://www.rfc-editor.org/info/rfc7662/" target="_blank" rel="noopener">RFC 7662</a><span class="b v">✅</span>)</td></tr>
+</tbody></table></div>
+
+<h4>Traps, all reproduced here</h4>
+<ul class="tight">
+<li><b>The docs are ahead of the package.</b> The SDK site shows <code>AuthSettings(scopes_supported=…)</code>. mcp 2.3.0, the newest on PyPI, doesn't have it and <b>silently ignores</b> it.</li>
+<li><b>One slash breaks discovery.</b> <code>AnyHttpUrl("http://127.0.0.1:9000")</code> becomes <code>…:9000/</code>, and the client stops with "issuer mismatch". Pass a plain string (<a href="https://py.sdk.modelcontextprotocol.io/v2/migration/#oauth-metadata-urls-no-longer-gain-a-trailing-slash" target="_blank" rel="noopener">v2 migration guide</a><span class="b v">✅</span>).</li>
+<li><b><code>localhost</code> is not <code>127.0.0.1</code>.</b> The client stops with "Protected resource … does not match expected …".</li>
+<li><b>An IdP outage looks like a bad token.</b> Clients see 401. Only your log says <code>PyJWKClientConnectionError</code>.</li>
+</ul>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Difference</th><th>SDK v1 (1.30.0)</th><th>SDK v2 (2.3.0)</th></tr></thead>
+<tbody>
+<tr><td>Class</td><td><code>FastMCP(token_verifier=, auth=)</code></td><td><code>MCPServer(token_verifier=, auth=)</code></td></tr>
+<tr><td>Issuer with no path</td><td>Always gains a <code>/</code>; a v2 client then refused it</td><td>Kept if you pass a string</td></tr>
+<tr><td>Client credentials</td><td><code>scopes="a b"</code></td><td><code>scope="a b"</code></td></tr>
+<tr><td>After a 403 challenge</td><td>Asks for the new scopes only</td><td>Asks for old + new</td></tr>
+<tr><td><code>Mcp-Name</code> header</td><td>Not in 2025-11-25, so no gate 3</td><td>Sent on every <code>tools/call</code></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="setup">
+<h2>Lab setup</h2>
+<div class="checks">
+<label><input type="checkbox"><span>Repo pulled: <code>cd ~/ccie_automation &amp;&amp; git pull</code>, then <code>cd daily/labs/2026-12-15_2.4.a</code></span></label>
+<label><input type="checkbox"><span><code>python3 -m venv .venv &amp;&amp; source .venv/bin/activate &amp;&amp; pip install -r requirements.txt</code></span></label>
+<label><input type="checkbox"><span>Three terminals open, venv active in each: IdP, server, checks</span></label>
+<label><input type="checkbox"><span>Ports 8000 and 9000 free. Every URL uses <code>127.0.0.1</code></span></label>
+<label><input type="checkbox"><span>Problem seen: run <code>python server.py http</code>, then this:</span></label>
+</div>
+<pre><code>python probe.py call add_vlan '{"hostname": "switch1", "vlan_id": 20, "name": "IOT"}'
+# HTTP 200
+# isError=False VLAN 20 (IOT) added to switch1        &lt;- no token, and it changed something</code></pre>
+<p class="note"><code>idp.py</code> is a mock with plain HTTP and fixed secrets. Real ones must use HTTPS. Restart <code>server.py</code> after every edit.</p>
+</section>
+
+<section id="tasks">
+<h2>Tasks</h2>
+
+<div class="task" id="t1">
+<span class="tb">10 min</span>
+<h3>Task 1: shut the door with a static token</h3>
+<h4>Requirement</h4>
+<ul class="tight">
+<li>Every <code>/mcp</code> request needs the bearer token held in <code>NETINV_TOKEN</code>. No variable, no server.</li>
+<li>Compare in constant time. The token grants <code>netinv:read</code>, and the server requires that scope.</li>
+<li>Publish metadata that names <code>ISSUER</code> as the authorization server and <code>RESOURCE</code> as the resource. Refuse tokens issued for any other resource.</li>
+</ul>
+<h4>Reference</h4>
+<ul class="tight">
+<li><code>verify_token(self, token)</code> is async. It returns <code>AccessToken(token, client_id, scopes, expires_at, resource, subject, claims)</code> or <code>None</code>.</li>
+<li><code>token_verifier=</code> and <code>auth=</code> only work together.</li>
+<li><code>validate_token_resource</code> is off unless you set it.</li>
+</ul>
+<h4>Docs</h4>
+<p><a href="https://py.sdk.modelcontextprotocol.io/run/authorization/" target="_blank" rel="noopener">SDK: Authorization</a><span class="b v">✅</span></p>
+<h4>Verification</h4>
+<pre><code>export NETINV_TOKEN=$(openssl rand -hex 32)          # same value in the server and probe terminals
+python server.py http
+python probe.py call list_devices                    # HTTP 401 + WWW-Authenticate ... resource_metadata=
+python probe.py call list_devices --token wrong      # HTTP 401
+python probe.py call list_devices --token $NETINV_TOKEN   # HTTP 200, five hostnames
+python probe.py meta                                 # authorization_servers: ["http://127.0.0.1:9000"], no trailing slash</code></pre>
+<details><summary>Hint</summary><p>Read the variable in <code>__init__</code> with <code>os.environ[...]</code>, so a missing one stops the process. <code>hmac.compare_digest</code> wants two byte strings. Forget <code>resource=</code> on the <code>AccessToken</code> and gate 1 refuses your own token.</p></details>
+<details><summary>Solution</summary>
+<p>Imports:</p><pre id="s1a"><code>import hmac
+from mcp.server.auth.provider import AccessToken, TokenVerifier
+from mcp.server.auth.settings import AuthSettings</code></pre>
+<p>Under "Tasks 1 and 2", replacing the <code>mcp = …</code> line:</p><pre id="s1b"><code>class StaticTokenVerifier(TokenVerifier):
+    def __init__(self) -&gt; None:
+        self._token = os.environ["NETINV_TOKEN"].encode()          # missing variable = no server
+
+    async def verify_token(self, token: str) -&gt; AccessToken | None:
+        if not hmac.compare_digest(token.encode(), self._token):
+            return None
+        return AccessToken(token=token, client_id="static-reader", scopes=["netinv:read"], resource=RESOURCE)
+
+
+mcp = MCPServer(                                                   # v1: FastMCP(
+    "netinv",
+    token_verifier=StaticTokenVerifier(),
+    auth=AuthSettings(
+        issuer_url=ISSUER,                                         # a str, not AnyHttpUrl(...)
+        resource_server_url=RESOURCE,
+        required_scopes=["netinv:read"],
+        validate_token_resource=True,
+    ),
+)</code></pre>
+<p>A token in the query string got a 401 here, and uvicorn still wrote it to the access log. That's why the spec bans it.</p>
+</details>
+</div>
+
+<div class="task" id="t2">
+<span class="tb">18 min</span>
+<h3>Task 2: accept tokens from the identity provider</h3>
+<h4>Requirement</h4>
+<ul class="tight">
+<li>Replace the static verifier with one for JWTs from <code>idp.py</code>. Keys come from <code>ISSUER/jwks.json</code>.</li>
+<li>Accept RS256 only. Signature, <code>iss</code>, <code>aud</code> and <code>exp</code> must all check out, and <code>sub</code> must be present.</li>
+<li>Any failure is a 401. Log the reason, never the token. A key fetch must not block other requests.</li>
+<li>Fill in <code>subject</code>, <code>scopes</code> and <code>expires_at</code> from the claims.</li>
+</ul>
+<h4>Reference</h4>
+<ul class="tight">
+<li><code>scope</code> in the token is one space-separated string. <code>AccessToken.scopes</code> is a list.</li>
+<li><code>jwt.PyJWKClient(uri)</code> picks the key by the token's <code>kid</code> and caches the key set for 300 s.</li>
+<li>A resource server must reject <code>alg: none</code> and any <code>aud</code> that doesn't name it (<a href="https://www.rfc-editor.org/info/rfc9068/#section-4" target="_blank" rel="noopener">RFC 9068 §4</a><span class="b v">✅</span>).</li>
+</ul>
+<h4>Docs</h4>
+<p><a href="https://pyjwt.readthedocs.io/en/stable/usage.html" target="_blank" rel="noopener">PyJWT usage examples</a><span class="b v">✅</span> · <a href="https://pyjwt.readthedocs.io/en/stable/api.html" target="_blank" rel="noopener">PyJWT API reference</a><span class="b v">✅</span></p>
+<h4>Verification</h4>
+<pre><code>python idp.py                       # terminal 1
+python server.py http               # terminal 2
+python probe.py matrix              # terminal 3
+# (none)     expected 401  got 401  ok
+# read       expected 200  got 200  ok
+# write      expected 200  got 200  ok
+# no-scope   expected 403  got 403  ok
+# expired / wrong-aud / wrong-iss / rogue-key / alg-none / hs256   all 401</code></pre>
+<details><summary>Hint</summary><p>Two PyJWT calls do the work: <code>get_signing_key_from_jwt</code>, then <code>decode</code>. Look up the parent class of <code>PyJWKClientError</code> before you write the <code>except</code>. <code>asyncio.to_thread</code> covers the blocking part.</p></details>
+<details><summary>Solution</summary>
+<p>Imports, plus the logger:</p><pre id="s2a"><code>import asyncio
+import logging
+import jwt
+log = logging.getLogger("netinv.auth")</code></pre>
+<p>Replace <code>StaticTokenVerifier</code> with this, and pass <code>token_verifier=JWTVerifier()</code>:</p><pre id="s2b"><code>class JWTVerifier(TokenVerifier):
+    def __init__(self) -&gt; None:
+        self._keys = jwt.PyJWKClient(f"{ISSUER}/jwks.json", lifespan=300)
+
+    def _decode(self, token: str) -&gt; dict:
+        key = self._keys.get_signing_key_from_jwt(token)           # finds the JWKS key by `kid`
+        return jwt.decode(
+            token,
+            key.key,
+            algorithms=["RS256"],                                  # our choice, never the token's
+            issuer=ISSUER,
+            audience=RESOURCE,
+            options={"require": ["exp", "iss", "aud", "sub"]},
+        )
+
+    async def verify_token(self, token: str) -&gt; AccessToken | None:
+        try:
+            claims = await asyncio.to_thread(self._decode, token)  # the JWKS fetch blocks
+        except jwt.PyJWTError as exc:
+            log.warning("token refused: %s", type(exc).__name__)   # the reason, never the token
+            return None
+        return AccessToken(
+            token=token,
+            client_id=claims.get("client_id", claims["sub"]),
+            scopes=claims.get("scope", "").split(),
+            expires_at=claims["exp"],
+            resource=RESOURCE,                                     # true only because decode checked aud
+            subject=claims["sub"],
+            claims={"iss": claims["iss"], "jti": claims.get("jti")},
+        )</code></pre>
+<ul class="tight">
+<li><b>The subtle failure:</b> switch off PyJWT's audience check but keep <code>resource=RESOURCE</code>, and <code>wrong-aud</code> returns 200. The SDK can only check what you report.</li>
+<li>Leave out <code>issuer=</code> and <code>wrong-iss</code> decodes fine. PyJWT doesn't complain.</li>
+<li><code>PyJWKClientError</code> is not an <code>InvalidTokenError</code>. Catch <code>PyJWTError</code>, the parent of both.</li>
+<li>Not checked here: RFC 9068 also wants the header <code>typ</code> to be <code>at+jwt</code>. See what your IdP sends first.</li>
+</ul>
+</details>
+</div>
+
+<div class="task" id="t3">
+<span class="tb">12 min</span>
+<h3>Task 3: read is not write</h3>
+<h4>Requirement</h4>
+<ul class="tight">
+<li><code>add_vlan</code> needs <code>netinv:write</code>. <code>list_devices</code> stays open to anyone who passes gate 2.</li>
+<li>Each decision on <code>add_vlan</code> writes one line to stderr: ALLOW or DENY, tool, caller, scope.</li>
+<li>Over stdio the default is read-only, and <code>NETINV_LOCAL_SCOPES</code> can grant more. An HTTP server must never use those local scopes.</li>
+</ul>
+<h4>Reference</h4>
+<ul class="tight">
+<li><code>get_access_token()</code> returns the object your verifier built, or <code>None</code> over stdio and in-memory.</li>
+<li><code>tools/list</code> may vary by the caller's authorization (<a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" target="_blank" rel="noopener">Tools</a><span class="b v">✅</span>), but hiding a tool doesn't replace checking the call.</li>
+</ul>
+<h4>Docs</h4>
+<p><a href="https://py.sdk.modelcontextprotocol.io/run/authorization/" target="_blank" rel="noopener">SDK: Authorization</a><span class="b v">✅</span>, "The caller's identity"</p>
+<h4>Verification</h4>
+<pre><code>A='{"hostname": "switch1", "vlan_id": 20, "name": "IOT"}'
+python probe.py call add_vlan "$A" --case read    # HTTP 200  isError=True ... add_vlan needs scope netinv:write
+python probe.py call add_vlan "$A" --case write   # HTTP 200  isError=False VLAN 20 (IOT) added to switch1
+python client.py stdio add_vlan "$A"              # is_error=True
+NETINV_LOCAL_SCOPES="netinv:read netinv:write" python client.py stdio add_vlan "$A"   # is_error=False
+# server log: authz DENY tool=add_vlan caller=noc-dashboard needs=netinv:write</code></pre>
+<details><summary>Hint</summary><p>Start with no local scopes and fill them in one place only: the stdio branch at the bottom of the file.</p></details>
+<details><summary>Solution</summary>
+<p>Import:</p><pre id="s3a"><code>from mcp.server.auth.middleware.auth_context import get_access_token</code></pre>
+<p>Under "Task 3":</p><pre id="s3b"><code>LOCAL_SCOPES: frozenset[str] = frozenset()                         # filled only by the stdio branch
+
+
+def require_scope(scope: str, tool: str) -&gt; str:
+    """Return the caller's name, or refuse. Deny is the default."""
+    token = get_access_token()
+    who = (token.subject or token.client_id) if token else "local"
+    granted = token.scopes if token else LOCAL_SCOPES
+    verdict = "ALLOW" if scope in granted else "DENY"
+    log.warning("authz %s tool=%s caller=%s needs=%s", verdict, tool, who, scope)
+    if verdict == "DENY":
+        raise ToolError(f"{tool} needs scope {scope}")
+    return who</code></pre>
+<p>First line of <code>add_vlan</code>'s body:</p><pre id="s3c"><code>    require_scope("netinv:write", "add_vlan")</code></pre>
+<p>In the <code>else:</code> branch at the bottom, before <code>mcp.run()</code>:</p><pre id="s3d"><code>        LOCAL_SCOPES = frozenset(os.environ.get("NETINV_LOCAL_SCOPES", "netinv:read").split())</code></pre>
+<p>If the helper read <code>NETINV_LOCAL_SCOPES</code> itself, an HTTP server started without <code>auth=</code> would treat strangers as the local operator. Proper audit logging is unit 2.4.c.</p>
+</details>
+</div>
+
+<div class="task" id="t4">
+<span class="tb">10 min</span>
+<h3>Task 4: a client that finds its own way in</h3>
+<h4>Requirement</h4>
+<ul class="tight">
+<li>Finish <code>build_auth()</code> in <code>client.py</code> for a machine client with no browser: the client credentials grant.</li>
+<li>ID and secret come from the environment and may only go to <code>ISSUER</code>. Ask for both scopes.</li>
+<li>Explain the result: this client may have <code>netinv:write</code> and asks for it. Why is <code>add_vlan</code> still refused?</li>
+</ul>
+<h4>Reference</h4>
+<ul class="tight">
+<li>Client credentials is an MCP <b>extension</b>. The core flow is authorization code with PKCE, with a person at a browser (<a href="https://modelcontextprotocol.io/extensions/auth/oauth-client-credentials" target="_blank" rel="noopener">OAuth Client Credentials</a><span class="b v">✅</span>).</li>
+</ul>
+<h4>Docs</h4>
+<p><a href="https://py.sdk.modelcontextprotocol.io/client/oauth-clients/" target="_blank" rel="noopener">SDK: OAuth clients</a><span class="b v">✅</span>, "Machine to machine"</p>
+<h4>Verification</h4>
+<pre><code>export CLIENT_ID=netops-agent CLIENT_SECRET=lab-secret-1
+python client.py oauth add_vlan "$A"
+#  POST /mcp                                       401  -      server/discover
+#  GET  /.well-known/oauth-protected-resource/mcp  200  -
+#  GET  /.well-known/oauth-authorization-server    200  -
+#  POST /token                                     200  -
+#  POST /mcp                                       200  token  server/discover
+# protocol 2026-07-28
+#  POST /mcp                                       200  token  tools/call add_vlan
+# is_error=True Error executing tool add_vlan: add_vlan needs scope netinv:write
+# token scope: netinv:read</code></pre>
+<details><summary>Hint</summary><p>The class is in <code>mcp.client.auth.extensions.client_credentials</code>. For the "why", compare your <code>scope=</code> with the <code>POST /token</code> line in the IdP's log, then run <code>python probe.py meta</code>.</p></details>
+<details><summary>Solution</summary>
+<p>Import:</p><pre id="s4a"><code>from mcp.client.auth.extensions.client_credentials import ClientCredentialsOAuthProvider</code></pre>
+<p>The function:</p><pre id="s4b"><code>def build_auth(storage):
+    return ClientCredentialsOAuthProvider(
+        server_url=URL,
+        storage=storage,
+        client_id=os.environ["CLIENT_ID"],
+        client_secret=os.environ["CLIENT_SECRET"],
+        scope="netinv:read netinv:write",                          # overwritten by discovery, see below
+        issuer=ISSUER,
+    )</code></pre>
+<p><b>Why it's refused:</b> the provider replaces your <code>scope</code> with the server's <code>scopes_supported</code>, which 2.3.0 copies from <code>required_scopes</code>. Requiring <code>netinv:write</code> there would lock out every read-only client. Instead, challenge for the scope when it's needed: Task 5.</p>
+</details>
+</div>
+
+<div class="task" id="t5">
+<span class="tb">15 min</span>
+<h3>Task 5: tell the client what it's missing</h3>
+<h4>Requirement</h4>
+<ul class="tight">
+<li>A <code>tools/call</code> for <code>add_vlan</code> without the write scope gets <b>HTTP 403</b>, before the MCP layer runs.</li>
+<li>The challenge carries <code>error="insufficient_scope"</code>, every scope the call needs, and <code>resource_metadata</code>.</li>
+<li>Task 4's client must now succeed with no change. Keep Task 3's check in the tool.</li>
+</ul>
+<h4>Reference</h4>
+<ul class="tight">
+<li>Under 2026-07-28 the tool name is also in the <code>Mcp-Name</code> header, and the server must reject a header that doesn't match the body (<a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http" target="_blank" rel="noopener">Streamable HTTP</a><span class="b v">✅</span>).</li>
+<li>Name all needed scopes in one challenge, not one at a time (<a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization#scope-challenge-handling" target="_blank" rel="noopener">Scope Challenge Handling</a><span class="b v">✅</span>).</li>
+<li><code>mcp.streamable_http_app()</code> returns a Starlette app. In <code>app.user_middleware</code>, the last entry is the innermost.</li>
+</ul>
+<h4>Docs</h4>
+<p><a href="https://www.rfc-editor.org/info/rfc6750/#section-3.1" target="_blank" rel="noopener">RFC 6750 §3.1, error codes</a><span class="b v">✅</span></p>
+<h4>Verification</h4>
+<pre><code>python probe.py call add_vlan "$A" --case read
+# HTTP 403
+# WWW-Authenticate: Bearer error="insufficient_scope", scope="netinv:read netinv:write", resource_metadata="..."
+python client.py oauth add_vlan "$A"
+#  ... 403 tools/call add_vlan -&gt; POST /token 200 -&gt; 200 tools/call add_vlan
+# is_error=False VLAN 20 (IOT) added to switch1
+# token scope: netinv:read netinv:write
+python probe.py matrix                                      # still all ok
+python probe.py call add_vlan "$A" --case read --b64-name   # try to get past the header check: must be 403
+python probe.py --legacy call add_vlan "$A" --case read     # no Mcp-Name header: HTTP 200, isError=True</code></pre>
+<details><summary>Hint</summary><p>Write a plain ASGI class. The SDK has already put an <code>AuthenticatedUser</code> with <code>.scopes</code> in <code>scope["user"]</code>. No such user? Pass the request on and the SDK sends its 401. Clients may base64-encode <code>Mcp-Name</code>, so decode it first.</p></details>
+<details><summary>Solution</summary>
+<p>Imports:</p><pre id="s5a"><code>import uvicorn
+from starlette.datastructures import Headers
+from starlette.middleware import Middleware
+from starlette.responses import JSONResponse
+from mcp.server.auth.middleware.bearer_auth import AuthenticatedUser
+from mcp.shared.inbound import decode_header_value</code></pre>
+<p>Under "Task 5":</p><pre id="s5b"><code>TOOL_SCOPES = {"add_vlan": ["netinv:read", "netinv:write"]}        # everything the call needs
+METADATA_URL = "http://127.0.0.1:8000/.well-known/oauth-protected-resource/mcp"
+
+
+class ScopeChallenge:
+    """Answer 403 insufficient_scope before MCP runs, so the client can step up."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        user = scope.get("user")
+        if scope["type"] == "http" and isinstance(user, AuthenticatedUser):
+            tool = decode_header_value(Headers(scope=scope).get("mcp-name"))
+            needed = TOOL_SCOPES.get(tool, [])
+            if not set(needed) &lt;= set(user.scopes):
+                log.warning("authz CHALLENGE tool=%s caller=%s", tool, user.access_token.subject)
+                challenge = (f'Bearer error="insufficient_scope", scope="{" ".join(needed)}", '
+                             f'resource_metadata="{METADATA_URL}"')
+                response = JSONResponse({"error": "insufficient_scope"}, 403, {"WWW-Authenticate": challenge})
+                return await response(scope, receive, send)
+        await self.app(scope, receive, send)</code></pre>
+<p>In the <code>http</code> branch, replacing <code>mcp.run(…)</code>:</p><pre id="s5c"><code>        app = mcp.streamable_http_app()
+        app.user_middleware.append(Middleware(ScopeChallenge))     # last = innermost: after the token check
+        uvicorn.run(app, host="127.0.0.1", port=8000)</code></pre>
+<ul class="tight">
+<li><b>Why gate 4 stays:</b> without <code>decode_header_value</code>, the encoded name got past this class and only <code>require_scope()</code> stopped it. Legacy clients send no <code>Mcp-Name</code> at all.</li>
+<li>As <code>noc-dashboard</code> / <code>lab-secret-2</code>, the step-up fails with <code>invalid_scope</code>: the IdP decides who may write.</li>
+<li><code>decode_header_value</code> is an SDK internal and could move.</li>
+</ul>
+</details>
+</div>
+
+<div class="task" id="stretch">
+<span class="tb">15 min · no solution</span>
+<h3>Stretch: ask the IdP every time</h3>
+<p>Write an <code>IntrospectionVerifier</code> that posts the token to the IdP's <code>/introspect</code> endpoint with client authentication. <code>probe.py matrix</code> must still pass, including <code>wrong-aud</code>, which this IdP reports as <code>active: true</code>. Then decide what you may cache if a revoked token must stop working within 30 s.</p>
+</div>
+</section>
+
+<section id="speed">
+<h2>Speed notes (docs on the workstation only)</h2>
+<ul class="tight">
+<li><b>The middleware is the manual.</b> <code>python -c "import mcp.server.auth.middleware.bearer_auth as m; print(m.__file__)"</code>. Its 165 lines hold every 401 and 403 rule.</li>
+<li><b>Trust the installed package over web pages.</b> <code>python -m pydoc mcp.server.auth.settings.AuthSettings</code>; same for <code>jwt.decode</code> and <code>jwt.PyJWKClient</code>.</li>
+<li><b>Look inside a token.</b> <code>python -c "import jwt,sys; print(jwt.decode(sys.argv[1], options={'verify_signature': False}))" $TOKEN</code>. Debugging only. Compare <code>iss</code> and <code>aud</code> character by character.</li>
+<li><b>Read the header.</b> In <code>WWW-Authenticate</code>, <code>invalid_token</code> is gate 1 and <code>insufficient_scope</code> is gate 2 or 3.</li>
+<li><b>Exam environment.</b> Cisco says it uses <code>uv</code> and supplies docs for the non-development packages in <code>pyproject.toml</code> (<a href="https://learningnetwork.cisco.com/s/article/CCIE-Automation-v1-2-Equipment-and-Software-List" target="_blank" rel="noopener">v1.2 equipment list</a><span class="b v">✅</span>).</li>
+</ul>
+</section>
+
+<section id="recall">
+<h2>Recall check</h2>
+<div class="q"><p class="tag">2.4.a</p><p>1. <code>required_scopes=["netinv:read"]</code>. Give the HTTP status for: no token; an expired token; a token with only <code>billing:read</code>; a read token when the tool itself raises <code>ToolError</code>.</p>
+<details><summary>Answer</summary><p>401, 401, 403, and 200 with <code>isError: true</code>.</p><p class="why">Why: the fourth is a tool result, not an auth error. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" target="_blank" rel="noopener">MCP Authorization</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">2.4.a · 5.5</p><p>2. A verifier calls <code>jwt.decode(…, options={"verify_aud": False})</code> and returns <code>AccessToken(…, resource=RESOURCE)</code>. <code>validate_token_resource=True</code> is set. Which bad token gets in?</p>
+<details><summary>Answer</summary><p>One the same IdP issued for a different API.</p><p class="why">Why: the SDK compares the value you hand it, not the token's <code>aud</code>. <a href="https://py.sdk.modelcontextprotocol.io/run/authorization/" target="_blank" rel="noopener">SDK: Authorization</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">2.4.a · 5.3</p><p>3. A v2 client asks for read and write, but its token carries only read. Why, and how does it get write with no client change?</p>
+<details><summary>Answer</summary><p>The server's advertised scopes replace the client's. A 403 <code>insufficient_scope</code> naming both scopes makes the client get a new token and retry.</p><p class="why"><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization#scope-challenge-handling" target="_blank" rel="noopener">Scope Challenge Handling</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">2.4.a · 5.1.c</p><p>4. Your MCP server must change an FMC object. A teammate suggests forwarding the caller's bearer token to FMC. What's wrong, and what do you do instead?</p>
+<details><summary>Answer</summary><p>The token was issued for your server, and the spec forbids passing it on. Check the caller's scope, use the server's own FMC user, and log the caller's <code>sub</code>.</p><p class="why"><a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices#token-passthrough" target="_blank" rel="noopener">Security Best Practices: token passthrough</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">Spaced · WB Task 2.3 · 5.5</p><p>5. What does Flask-RESTX <code>security="apikey"</code> enforce, and what does <code>AuthSettings(required_scopes=…)</code> enforce?</p>
+<details><summary>Answer</summary><p>Flask-RESTX: nothing. It only documents the key in <code>swagger.json</code>; a call without it still gets 200. The MCP SDK enforces its scopes and publishes them too.</p><p class="why">Revisits Q5 from 4 Dec.</p></details></div>
+<div class="q"><p class="tag">Spaced · Gap 2.4-core · 2.4</p><p>6. <code>add_vlan</code> raises <code>PermissionError("needs netinv:write")</code> instead of <code>ToolError</code>. What does the client read on mcp 2.3.0, and on 1.30.0?</p>
+<details><summary>Answer</summary><p>2.3.0: <code>Error executing tool add_vlan</code>, no reason. 1.30.0 adds <code>: needs netinv:write</code>.</p><p class="why">Why: v2 hides unexpected exception text. Ran here; revisits Q3 from 8 Dec.</p></details></div>
+</section>
+
+<section id="deeper" class="links">
+<h2>Go deeper</h2>
+<h3>Cisco</h3>
+<ul>
+<li><a href="https://developer.cisco.com/meraki/api-v1/mcp-server/" target="_blank" rel="noopener">Meraki MCP Server</a><span class="b v">✅</span> API key as bearer token, read-only.</li>
+<li><a href="https://developer.cisco.com/codeexchange/github/repo/CiscoDevNet/webex-mcp-official/" target="_blank" rel="noopener">CiscoDevNet/webex-mcp-official</a><span class="b v">✅</span> per-tool scope tables.</li>
+</ul>
+<h3>Standards</h3>
+<ul>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" target="_blank" rel="noopener">MCP Authorization, 2026-07-28</a><span class="b v">✅</span></li>
+<li><a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices" target="_blank" rel="noopener">MCP Security Best Practices</a><span class="b v">✅</span> token passthrough, scope minimization.</li>
+<li><a href="https://www.rfc-editor.org/info/rfc9728/" target="_blank" rel="noopener">RFC 9728, OAuth 2.0 Protected Resource Metadata</a><span class="b v">✅</span></li>
+</ul>
+<h3>Third-party</h3>
+<ul>
+<li><a href="https://py.sdk.modelcontextprotocol.io/run/authorization/" target="_blank" rel="noopener">MCP Python SDK: Authorization</a><span class="b v">✅</span> remember it's ahead of 2.3.0.</li>
+<li><a href="https://pyjwt.readthedocs.io/en/stable/usage.html" target="_blank" rel="noopener">PyJWT usage examples (2.15.1)</a><span class="b v">✅</span></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP MCP Security Cheat Sheet</a><span class="b v">✅</span></li>
+</ul>
+</section>
+
+<footer id="audit">
+<p><b>Links:</b> 21 ✅ · 0 🔎 · 0 removed (unique URLs; all fetched this run)</p>
+<p><b>Tested here:</b> every solution was extracted from this page and run on Python 3.13.18, mcp 2.3.0 and PyJWT 2.15.1; Tasks 2 and 3 also on mcp 1.30.0.</p>
+<p><b>⚠ Unverified, test in lab:</b> the workstation's MCP SDK version and whether it has PyJWT; Python 3.13.9; any real IdP; the v1 client after a 403 (from the migration guide).</p>
+<p><b>v1.2 package list:</b> Cisco's page says <code>pyproject.toml</code> and <code>uv.lock</code> are not yet available, so the exam's SDK version is still unknown.</p>
+<p><b>Next:</b> Thu 17 Dec, 3.1-splunk: Splunk Enterprise REST API and HEC scripts (gap unit 4). Fri 18 Dec: recall quiz.</p>
+</footer>
+</div>
+<script>{for(const c of document.querySelectorAll('.stack td')){c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||''}}</script>

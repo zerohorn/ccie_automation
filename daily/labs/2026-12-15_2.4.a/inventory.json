@@ -1,0 +1,9 @@
+{
+  "devices": [
+    {"hostname": "router1", "platform": "cat8000v", "os_version": "17.16.01a", "mgmt_ip": "10.0.0.251", "apis": ["ssh", "netconf", "restconf", "gnmi"], "vlans": []},
+    {"hostname": "router2", "platform": "cat8000v", "os_version": "17.16.01a", "mgmt_ip": "10.0.0.249", "apis": ["ssh", "netconf", "restconf", "gnmi"], "vlans": []},
+    {"hostname": "switch1", "platform": "iosvl2", "os_version": "15.2", "mgmt_ip": "10.0.0.250", "apis": ["ssh"], "vlans": [{"vlan_id": 10, "name": "USERS"}]},
+    {"hostname": "switch2", "platform": "iosvl2", "os_version": "15.2", "mgmt_ip": "10.0.0.248", "apis": ["ssh"], "vlans": [{"vlan_id": 10, "name": "USERS"}]},
+    {"hostname": "n9000v", "platform": "n9kv", "os_version": "9.3(8)", "mgmt_ip": "10.0.0.247", "apis": ["ssh", "nxapi"], "vlans": []}
+  ]
+}
