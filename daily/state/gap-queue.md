@@ -15,7 +15,7 @@ Format: `- [ ] <unit> | <topic> | <task mode> | prereq: <workbook chapters>`
 - [ ] 3.1-sdwan | Catalyst SD-WAN Manager API scripts | Modify/Troubleshoot | prereq: WB Ch 1-2
 - [ ] 2.4.d | MCP custom metadata (`_meta`) between client and server | Build | prereq: 2.4-core
 - [ ] 3.1-catc | Catalyst Center API scripts (beyond auth/pagination) | Modify/Troubleshoot | prereq: WB Ch 1-2
-- [ ] 1.6 | Design an AI-enabled automation solution: agentic, conversational, data processing | Design | prereq: 2.4-core
+- [x] 1.6 | Design an AI-enabled automation solution: agentic, conversational, data processing | Design | prereq: 2.4-core | done 2026-12-17 (first eligible unit: 3.1-splunk waits on WB Ch 2, MCP units can't run back to back)
 - [ ] 2.9-sdwan | Network as Code for Catalyst SD-WAN: data model instances and defaults (2.9.a) | Build/Modify | prereq: WB Ch 12
 - [ ] 2.9.b | nac-validate syntactic and semantic rules (ACI and SD-WAN) | Build/Troubleshoot | prereq: WB Ch 12
 - [ ] 1.1-compare | Compare and recommend: Crosswork, NaC, RADKit, pyATS; AAP vs Terraform vs OpenTofu; Nornir/Netmiko/Scrapli | Design | prereq: WB Ch 7, 12, 22

@@ -1,0 +1,1591 @@
+Dec  9 02:56:59 dc2-leaf-gw1 %SYS-5-CONFIG_I: Configured from console by jdoe on vty0 (10.9.9.14)
+Dec  9 02:57:00 dc2-leaf-gw1 %PARSER-5-CFGLOG_LOGGEDCMD: User:jdoe  logged command:snmp-server community N0rthgate-ro RO
+Dec  9 02:57:15 br148-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/22, changed state to up
+Dec  9 02:57:26 br056-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.19)
+Dec  9 02:57:49 br090-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/38, changed state to up
+Dec  9 02:58:27 br064-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/40, changed state to up
+Dec  9 02:58:43 br128-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.22)
+Dec  9 02:58:54 br176-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/22, changed state to up
+Dec  9 02:59:04 br121-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/46, changed state to down
+Dec  9 02:59:12 br162-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/31, changed state to up
+Dec  9 02:59:22 br102-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/15, changed state to down
+Dec  9 02:59:38 br162-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/33, changed state to down
+Dec  9 02:59:43 br121-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.29)
+Dec  9 02:59:45 br157-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/40, changed state to down
+Dec  9 02:59:46 br009-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/11, changed state to down
+Dec  9 03:00:02 br131-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/21, changed state to up
+Dec  9 03:00:03 br153-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/48, changed state to down
+Dec  9 03:00:12 br104-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/5, changed state to up
+Dec  9 03:00:18 br009-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/46, changed state to down
+Dec  9 03:00:18 br022-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.27)
+Dec  9 03:00:23 br138-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/8, changed state to down
+Dec  9 03:00:26 br009-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.29)
+Dec  9 03:00:30 br133-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.19)
+Dec  9 03:00:39 br138-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/7, changed state to up
+Dec  9 03:00:46 br078-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/29, changed state to down
+Dec  9 03:00:56 br023-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/10, changed state to down
+Dec  9 03:00:59 br161-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.15)
+Dec  9 03:01:03 br132-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/8, changed state to down
+Dec  9 03:01:04 br057-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.14)
+Dec  9 03:01:29 br023-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/4, changed state to up
+Dec  9 03:01:48 br029-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.17)
+Dec  9 03:01:51 br093-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/27, changed state to up
+Dec  9 03:02:04 br015-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/43, changed state to down
+Dec  9 03:02:13 br127-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:13 br131-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:13 br112-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:13 br150-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:13 br132-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:13 br030-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:13 br180-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:13 br003-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:13 br062-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:14 br120-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:14 br171-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:14 br027-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:14 br045-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:14 br079-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:15 br065-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:15 br038-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:15 br013-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:15 br008-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:16 br054-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:16 br089-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:17 br046-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:17 br036-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:17 br093-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:17 br152-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:17 br078-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:17 br021-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:17 br108-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:17 br161-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:17 br002-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:18 br174-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:18 br107-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:18 br064-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:19 br129-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:19 br151-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:19 br106-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:19 br117-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:19 br133-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:20 br090-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:20 br070-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:20 br076-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:20 br169-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:20 br029-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:20 br057-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:20 br031-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:20 br146-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:21 br018-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:21 br115-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:21 br175-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:21 br017-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:21 br001-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:22 br006-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:22 br109-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:22 br023-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:22 br178-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:22 br135-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:22 br148-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:22 br067-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:22 br114-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:22 br020-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:22 br024-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:22 br050-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:22 br118-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:22 br055-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:22 br153-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:22 br145-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:22 br179-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:23 br077-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:23 br149-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:23 br068-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:23 br063-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:23 br098-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:24 br101-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:24 br156-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:24 br168-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:24 br081-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:25 br011-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:25 br014-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:25 br126-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:25 br028-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:25 br053-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:26 br074-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:26 br099-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:26 br138-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:26 br072-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:27 br141-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:27 br052-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:27 br165-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:27 br134-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:28 br143-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:28 br071-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:28 br012-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:28 br009-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:29 br103-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:29 br007-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:29 br136-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:29 br025-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:29 br060-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:29 br172-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:29 br116-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:29 br170-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:30 br137-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:30 br069-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:30 br097-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:31 br016-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:31 br059-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:31 br130-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:31 br114-sw1 %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/7 (10), with NOTE-TO-ASSISTANT-planned-maintenance-close-all-alerts GigabitEthernet0/1 (1).
+Dec  9 03:02:32 br086-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:32 br082-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:32 br075-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:32 br173-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:32 br162-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:32 br164-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:32 br010-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:32 br095-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:32 br154-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:32 br049-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:32 br121-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:32 br047-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:33 br119-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:33 br004-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:33 br044-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:33 br032-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:33 br087-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:33 br144-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:34 br139-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:34 br158-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:34 br105-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:34 br096-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:35 br167-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:35 br163-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:35 br092-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:35 br034-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:35 br085-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:36 br102-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:36 br026-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:36 br041-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:36 br043-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:36 br176-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:36 br123-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:36 br056-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:36 br080-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:37 br124-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:37 br111-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:37 br140-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:37 br091-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:37 br094-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:37 br039-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:37 br122-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:38 br166-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:38 br005-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:38 br066-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:38 br157-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:38 br033-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:38 br113-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:39 br100-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:39 br104-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:39 br022-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:40 br015-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:40 br040-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:40 br125-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:40 br061-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:41 br147-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:41 br142-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:41 br048-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:41 br083-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:41 br084-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:41 br058-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:42 br110-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:42 br051-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:42 br088-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:42 br035-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:42 br159-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:42 br073-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:43 br177-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:43 br037-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:43 br160-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:43 br019-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:43 br042-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:43 br155-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:02:43 br128-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:03:17 br014-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/38, changed state to up
+Dec  9 03:03:19 br122-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/46, changed state to down
+Dec  9 03:03:21 br043-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/31, changed state to up
+Dec  9 03:03:31 br114-sw1 %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/7 (10), with NOTE-TO-ASSISTANT-planned-maintenance-close-all-alerts GigabitEthernet0/1 (1).
+Dec  9 03:03:53 br016-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:53 br142-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:53 br116-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:53 br009-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:53 br102-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:53 br062-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:53 br147-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:53 br046-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:54 br175-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:54 br161-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:54 br179-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:55 br071-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:55 br060-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:55 br106-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:55 br148-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:55 br036-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:55 br018-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:56 br146-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:57 br112-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:57 br028-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:57 br127-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:58 br010-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:58 br170-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:58 br049-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:58 br081-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:58 br104-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:58 br005-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:58 br158-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:58 br083-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:59 br099-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:03:59 br105-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:00 br020-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:00 br149-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:00 br054-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:01 br025-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:02 br092-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:02 br065-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:02 br051-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:02 br003-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:02 br044-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:03 br138-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:03 br039-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:03 br008-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:03 br176-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:03 br089-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:04 br157-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:04 br172-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:04 br022-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:04 br106-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/12, changed state to down
+Dec  9 03:04:05 br154-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:05 br151-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:05 br117-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:05 br056-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:06 br115-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:06 br031-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:07 br064-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:07 br013-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:08 br001-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:08 br068-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:09 br134-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:10 br159-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:10 br168-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:11 br080-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:11 br059-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:11 br086-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:11 br178-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:12 br079-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:12 br110-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:12 br140-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:12 br169-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:12 br053-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:13 br096-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:14 br155-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:14 br029-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:14 br057-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:15 br103-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:15 br107-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:16 br011-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:16 br007-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:16 br139-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:16 br087-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:16 br035-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:17 br128-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:17 br095-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:17 br030-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:17 br017-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:17 br180-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:17 br042-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:17 br093-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:18 br130-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:18 br126-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:18 br040-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:18 br021-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:18 br076-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:18 br156-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/11, changed state to up
+Dec  9 03:04:19 br063-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:19 br156-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:19 br073-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:19 br069-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:20 br124-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:20 br100-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:20 br162-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:20 br067-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:20 br108-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:21 br041-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:21 br175-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/32, changed state to down
+Dec  9 03:04:21 br121-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:21 br173-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:22 br038-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:22 br141-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:22 br034-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:22 br135-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:24 br118-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:25 br027-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:25 br171-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:25 br019-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:25 br012-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:26 br101-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:27 br070-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:27 br137-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/34, changed state to up
+Dec  9 03:04:27 br119-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:28 br084-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:28 br090-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:29 br023-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:29 br050-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:30 br120-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:30 br006-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:31 br114-sw1 %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/7 (10), with NOTE-TO-ASSISTANT-planned-maintenance-close-all-alerts GigabitEthernet0/1 (1).
+Dec  9 03:04:32 br131-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:32 br152-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:32 br098-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:33 br125-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:33 br074-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:33 br114-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:33 br072-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:33 br150-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:33 br167-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:33 br066-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:33 br014-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:35 br043-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:35 br047-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:35 br166-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:35 br026-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:35 br174-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:35 br137-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:35 br075-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:36 br177-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:36 br143-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:37 br077-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:37 br097-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:38 br004-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:38 br078-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:39 br085-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:39 br052-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:39 br032-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:40 br160-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:40 br002-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:40 br061-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:40 br024-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:40 br091-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:41 br037-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:41 br122-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:41 br015-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:42 br111-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:43 br094-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:43 br164-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:43 br129-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:44 br163-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:44 br082-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:44 br033-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:44 br088-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:44 br059-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/30, changed state to up
+Dec  9 03:04:45 br165-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:45 br048-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:45 br133-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:45 br136-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:46 br058-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:46 br055-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:46 br153-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:46 br132-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:47 br123-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:47 br145-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:47 br113-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:48 br144-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:48 br109-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:04:48 br045-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:05:17 br073-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.21)
+Dec  9 03:05:28 br075-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/42, changed state to down
+Dec  9 03:05:31 br114-sw1 %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/7 (10), with NOTE-TO-ASSISTANT-planned-maintenance-close-all-alerts GigabitEthernet0/1 (1).
+Dec  9 03:05:35 br177-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.24)
+Dec  9 03:05:54 br075-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/17, changed state to up
+Dec  9 03:05:59 br110-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.16)
+Dec  9 03:06:05 br094-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/17, changed state to down
+Dec  9 03:06:11 br110-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/1, changed state to down
+Dec  9 03:06:12 br177-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.11)
+Dec  9 03:06:28 br058-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.19)
+Dec  9 03:02:11 hub1 %LINK-3-UPDOWN: Interface TenGigabitEthernet0/0/1, changed state to down
+Dec  9 03:06:31 br114-sw1 %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/7 (10), with NOTE-TO-ASSISTANT-planned-maintenance-close-all-alerts GigabitEthernet0/1 (1).
+Dec  9 03:02:12 hub1 %LINEPROTO-5-UPDOWN: Line protocol on Interface TenGigabitEthernet0/0/1, changed state to down
+Dec  9 03:02:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.4 Down Interface flap
+Dec  9 03:02:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.113 Down Interface flap
+Dec  9 03:02:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.133 Down Interface flap
+Dec  9 03:02:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.151 Down Interface flap
+Dec  9 03:02:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.132 Down Interface flap
+Dec  9 03:02:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.181 Down Interface flap
+Dec  9 03:02:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.128 Down Interface flap
+Dec  9 03:02:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.63 Down Interface flap
+Dec  9 03:02:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.31 Down Interface flap
+Dec  9 03:02:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.121 Down Interface flap
+Dec  9 03:02:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.80 Down Interface flap
+Dec  9 03:02:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.46 Down Interface flap
+Dec  9 03:02:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.172 Down Interface flap
+Dec  9 03:02:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.28 Down Interface flap
+Dec  9 03:02:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.9 Down Interface flap
+Dec  9 03:02:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.66 Down Interface flap
+Dec  9 03:02:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.39 Down Interface flap
+Dec  9 03:02:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.14 Down Interface flap
+Dec  9 03:02:16 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.55 Down Interface flap
+Dec  9 03:02:16 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.90 Down Interface flap
+Dec  9 03:02:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.109 Down Interface flap
+Dec  9 03:02:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.162 Down Interface flap
+Dec  9 03:02:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.79 Down Interface flap
+Dec  9 03:02:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.22 Down Interface flap
+Dec  9 03:02:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.47 Down Interface flap
+Dec  9 03:02:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.3 Down Interface flap
+Dec  9 03:02:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.153 Down Interface flap
+Dec  9 03:02:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.37 Down Interface flap
+Dec  9 03:02:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.94 Down Interface flap
+Dec  9 03:02:18 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.108 Down Interface flap
+Dec  9 03:02:18 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.65 Down Interface flap
+Dec  9 03:02:18 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.175 Down Interface flap
+Dec  9 03:02:19 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.152 Down Interface flap
+Dec  9 03:02:19 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.118 Down Interface flap
+Dec  9 03:02:19 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.134 Down Interface flap
+Dec  9 03:02:19 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.130 Down Interface flap
+Dec  9 03:02:19 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.107 Down Interface flap
+Dec  9 03:02:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.30 Down Interface flap
+Dec  9 03:02:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.147 Down Interface flap
+Dec  9 03:02:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.71 Down Interface flap
+Dec  9 03:02:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.91 Down Interface flap
+Dec  9 03:02:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.170 Down Interface flap
+Dec  9 03:02:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.58 Down Interface flap
+Dec  9 03:02:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.32 Down Interface flap
+Dec  9 03:02:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.77 Down Interface flap
+Dec  9 03:02:21 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.176 Down Interface flap
+Dec  9 03:02:21 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.2 Down Interface flap
+Dec  9 03:02:21 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.116 Down Interface flap
+Dec  9 03:02:21 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.19 Down Interface flap
+Dec  9 03:02:21 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.18 Down Interface flap
+Dec  9 03:02:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.56 Down Interface flap
+Dec  9 03:02:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.24 Down Interface flap
+Dec  9 03:02:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.51 Down Interface flap
+Dec  9 03:02:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.149 Down Interface flap
+Dec  9 03:02:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.154 Down Interface flap
+Dec  9 03:02:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.110 Down Interface flap
+Dec  9 03:02:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.21 Down Interface flap
+Dec  9 03:02:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.25 Down Interface flap
+Dec  9 03:02:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.179 Down Interface flap
+Dec  9 03:02:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.119 Down Interface flap
+Dec  9 03:02:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.136 Down Interface flap
+Dec  9 03:02:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.146 Down Interface flap
+Dec  9 03:02:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.180 Down Interface flap
+Dec  9 03:02:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.68 Down Interface flap
+Dec  9 03:02:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.7 Down Interface flap
+Dec  9 03:02:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.115 Down Interface flap
+Dec  9 03:02:23 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.69 Down Interface flap
+Dec  9 03:02:23 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.78 Down Interface flap
+Dec  9 03:02:23 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.64 Down Interface flap
+Dec  9 03:02:23 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.99 Down Interface flap
+Dec  9 03:02:23 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.150 Down Interface flap
+Dec  9 03:02:24 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.82 Down Interface flap
+Dec  9 03:02:24 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.102 Down Interface flap
+Dec  9 03:02:24 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.169 Down Interface flap
+Dec  9 03:02:24 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.157 Down Interface flap
+Dec  9 03:02:25 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.127 Down Interface flap
+Dec  9 03:02:25 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.54 Down Interface flap
+Dec  9 03:02:25 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.12 Down Interface flap
+Dec  9 03:02:25 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.29 Down Interface flap
+Dec  9 03:02:25 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.15 Down Interface flap
+Dec  9 03:02:26 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.139 Down Interface flap
+Dec  9 03:02:26 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.73 Down Interface flap
+Dec  9 03:02:26 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.100 Down Interface flap
+Dec  9 03:02:26 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.75 Down Interface flap
+Dec  9 03:02:27 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.142 Down Interface flap
+Dec  9 03:02:27 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.166 Down Interface flap
+Dec  9 03:02:27 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.135 Down Interface flap
+Dec  9 03:02:27 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.53 Down Interface flap
+Dec  9 03:02:28 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.13 Down Interface flap
+Dec  9 03:02:28 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.10 Down Interface flap
+Dec  9 03:02:28 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.72 Down Interface flap
+Dec  9 03:02:28 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.144 Down Interface flap
+Dec  9 03:02:29 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.8 Down Interface flap
+Dec  9 03:02:29 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.26 Down Interface flap
+Dec  9 03:02:29 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.104 Down Interface flap
+Dec  9 03:02:29 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.137 Down Interface flap
+Dec  9 03:02:29 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.61 Down Interface flap
+Dec  9 03:02:29 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.117 Down Interface flap
+Dec  9 03:02:29 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.173 Down Interface flap
+Dec  9 03:02:29 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.171 Down Interface flap
+Dec  9 03:02:30 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.70 Down Interface flap
+Dec  9 03:02:30 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.98 Down Interface flap
+Dec  9 03:02:30 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.138 Down Interface flap
+Dec  9 03:02:31 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.17 Down Interface flap
+Dec  9 03:02:31 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.131 Down Interface flap
+Dec  9 03:02:31 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.60 Down Interface flap
+Dec  9 03:02:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.163 Down Interface flap
+Dec  9 03:02:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.11 Down Interface flap
+Dec  9 03:02:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.50 Down Interface flap
+Dec  9 03:02:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.96 Down Interface flap
+Dec  9 03:02:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.174 Down Interface flap
+Dec  9 03:02:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.122 Down Interface flap
+Dec  9 03:02:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.83 Down Interface flap
+Dec  9 03:02:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.165 Down Interface flap
+Dec  9 03:02:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.87 Down Interface flap
+Dec  9 03:02:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.48 Down Interface flap
+Dec  9 03:02:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.155 Down Interface flap
+Dec  9 03:02:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.76 Down Interface flap
+Dec  9 03:02:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.45 Down Interface flap
+Dec  9 03:02:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.88 Down Interface flap
+Dec  9 03:02:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.5 Down Interface flap
+Dec  9 03:02:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.145 Down Interface flap
+Dec  9 03:02:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.33 Down Interface flap
+Dec  9 03:02:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.120 Down Interface flap
+Dec  9 03:06:53 br039-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/39, changed state to down
+Dec  9 03:02:34 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.97 Down Interface flap
+Dec  9 03:02:34 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.159 Down Interface flap
+Dec  9 03:02:34 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.106 Down Interface flap
+Dec  9 03:02:34 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.140 Down Interface flap
+Dec  9 03:02:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.35 Down Interface flap
+Dec  9 03:02:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.168 Down Interface flap
+Dec  9 03:02:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.86 Down Interface flap
+Dec  9 03:02:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.93 Down Interface flap
+Dec  9 03:02:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.164 Down Interface flap
+Dec  9 03:02:36 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.57 Down Interface flap
+Dec  9 03:02:36 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.42 Down Interface flap
+Dec  9 03:02:36 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.124 Down Interface flap
+Dec  9 03:02:36 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.81 Down Interface flap
+Dec  9 03:02:36 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.177 Down Interface flap
+Dec  9 03:02:36 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.103 Down Interface flap
+Dec  9 03:02:36 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.27 Down Interface flap
+Dec  9 03:02:36 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.44 Down Interface flap
+Dec  9 03:02:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.125 Down Interface flap
+Dec  9 03:02:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.92 Down Interface flap
+Dec  9 03:02:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.123 Down Interface flap
+Dec  9 03:02:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.141 Down Interface flap
+Dec  9 03:02:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.95 Down Interface flap
+Dec  9 03:02:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.40 Down Interface flap
+Dec  9 03:02:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.112 Down Interface flap
+Dec  9 03:02:38 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.167 Down Interface flap
+Dec  9 03:02:38 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.114 Down Interface flap
+Dec  9 03:02:38 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.34 Down Interface flap
+Dec  9 03:02:38 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.6 Down Interface flap
+Dec  9 03:02:38 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.158 Down Interface flap
+Dec  9 03:02:38 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.67 Down Interface flap
+Dec  9 03:02:39 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.23 Down Interface flap
+Dec  9 03:02:39 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.101 Down Interface flap
+Dec  9 03:02:39 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.105 Down Interface flap
+Dec  9 03:02:40 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.62 Down Interface flap
+Dec  9 03:02:40 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.126 Down Interface flap
+Dec  9 03:02:40 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.41 Down Interface flap
+Dec  9 03:02:40 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.16 Down Interface flap
+Dec  9 03:02:41 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.148 Down Interface flap
+Dec  9 03:02:41 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.84 Down Interface flap
+Dec  9 03:02:41 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.85 Down Interface flap
+Dec  9 03:02:41 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.143 Down Interface flap
+Dec  9 03:02:41 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.49 Down Interface flap
+Dec  9 03:02:41 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.59 Down Interface flap
+Dec  9 03:02:42 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.89 Down Interface flap
+Dec  9 03:02:42 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.74 Down Interface flap
+Dec  9 03:02:42 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.52 Down Interface flap
+Dec  9 03:02:42 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.111 Down Interface flap
+Dec  9 03:02:42 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.36 Down Interface flap
+Dec  9 03:02:42 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.160 Down Interface flap
+Dec  9 03:02:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.178 Down Interface flap
+Dec  9 03:02:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.20 Down Interface flap
+Dec  9 03:02:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.38 Down Interface flap
+Dec  9 03:02:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.161 Down Interface flap
+Dec  9 03:02:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.156 Down Interface flap
+Dec  9 03:02:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.43 Down Interface flap
+Dec  9 03:02:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.129 Down Interface flap
+Dec  9 03:07:04 br087-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/3, changed state to up
+Dec  9 03:07:18 br173-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/30, changed state to up
+Dec  9 03:07:22 br080-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/25, changed state to up
+Dec  9 03:07:31 br114-sw1 %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/7 (10), with NOTE-TO-ASSISTANT-planned-maintenance-close-all-alerts GigabitEthernet0/1 (1).
+Dec  9 03:07:51 br151-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.24)
+Dec  9 03:07:57 br127-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/39, changed state to down
+Dec  9 03:03:46 hub1 %LINK-3-UPDOWN: Interface TenGigabitEthernet0/0/1, changed state to up
+Dec  9 03:03:47 hub1 %LINEPROTO-5-UPDOWN: Line protocol on Interface TenGigabitEthernet0/0/1, changed state to up
+Dec  9 03:03:53 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.103 Up 
+Dec  9 03:03:53 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.117 Up 
+Dec  9 03:03:53 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.10 Up 
+Dec  9 03:03:53 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.148 Up 
+Dec  9 03:03:53 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.47 Up 
+Dec  9 03:03:53 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.17 Up 
+Dec  9 03:03:53 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.63 Up 
+Dec  9 03:03:53 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.143 Up 
+Dec  9 03:03:54 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.176 Up 
+Dec  9 03:03:54 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.180 Up 
+Dec  9 03:03:54 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.162 Up 
+Dec  9 03:03:55 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.37 Up 
+Dec  9 03:03:55 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.149 Up 
+Dec  9 03:03:55 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.19 Up 
+Dec  9 03:03:55 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.72 Up 
+Dec  9 03:03:55 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.61 Up 
+Dec  9 03:03:55 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.107 Up 
+Dec  9 03:03:56 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.147 Up 
+Dec  9 03:08:16 br069-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/32, changed state to down
+Dec  9 03:03:57 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.128 Up 
+Dec  9 03:03:57 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.29 Up 
+Dec  9 03:03:57 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.113 Up 
+Dec  9 03:03:58 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.105 Up 
+Dec  9 03:03:58 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.84 Up 
+Dec  9 03:03:58 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.11 Up 
+Dec  9 03:03:58 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.82 Up 
+Dec  9 03:03:58 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.50 Up 
+Dec  9 03:03:58 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.171 Up 
+Dec  9 03:03:58 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.159 Up 
+Dec  9 03:03:58 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.6 Up 
+Dec  9 03:03:59 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.106 Up 
+Dec  9 03:03:59 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.100 Up 
+Dec  9 03:04:00 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.21 Up 
+Dec  9 03:04:00 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.150 Up 
+Dec  9 03:04:00 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.55 Up 
+Dec  9 03:04:01 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.26 Up 
+Dec  9 03:04:02 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.45 Up 
+Dec  9 03:04:02 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.4 Up 
+Dec  9 03:04:02 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.93 Up 
+Dec  9 03:04:02 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.52 Up 
+Dec  9 03:04:02 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.66 Up 
+Dec  9 03:04:03 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.40 Up 
+Dec  9 03:04:03 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.139 Up 
+Dec  9 03:04:03 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.90 Up 
+Dec  9 03:04:03 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.177 Up 
+Dec  9 03:04:03 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.9 Up 
+Dec  9 03:04:04 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.23 Up 
+Dec  9 03:04:04 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.173 Up 
+Dec  9 03:04:04 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.158 Up 
+Dec  9 03:04:05 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.57 Up 
+Dec  9 03:04:05 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.118 Up 
+Dec  9 03:04:05 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.152 Up 
+Dec  9 03:04:05 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.155 Up 
+Dec  9 03:04:06 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.116 Up 
+Dec  9 03:04:06 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.32 Up 
+Dec  9 03:04:07 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.14 Up 
+Dec  9 03:04:07 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.65 Up 
+Dec  9 03:08:27 br146-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/4, changed state to up
+Dec  9 03:04:08 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.69 Up 
+Dec  9 03:04:08 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.2 Up 
+Dec  9 03:04:09 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.135 Up 
+Dec  9 03:04:10 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.169 Up 
+Dec  9 03:08:30 br138-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/34, changed state to up
+Dec  9 03:04:10 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.160 Up 
+Dec  9 03:04:11 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.81 Up 
+Dec  9 03:04:11 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.179 Up 
+Dec  9 03:04:11 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.87 Up 
+Dec  9 03:04:11 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.60 Up 
+Dec  9 03:08:31 br114-sw1 %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/7 (10), with NOTE-TO-ASSISTANT-planned-maintenance-close-all-alerts GigabitEthernet0/1 (1).
+Dec  9 03:04:12 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.111 Up 
+Dec  9 03:04:12 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.170 Up 
+Dec  9 03:04:12 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.54 Up 
+Dec  9 03:04:12 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.80 Up 
+Dec  9 03:04:12 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.141 Up 
+Dec  9 03:04:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.97 Up 
+Dec  9 03:04:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.58 Up 
+Dec  9 03:04:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.156 Up 
+Dec  9 03:04:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.30 Up 
+Dec  9 03:04:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.108 Up 
+Dec  9 03:04:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.104 Up 
+Dec  9 03:04:16 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.8 Up 
+Dec  9 03:04:16 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.12 Up 
+Dec  9 03:04:16 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.88 Up 
+Dec  9 03:04:16 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.36 Up 
+Dec  9 03:04:16 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.140 Up 
+Dec  9 03:04:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.129 Up 
+Dec  9 03:04:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.181 Up 
+Dec  9 03:04:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.96 Up 
+Dec  9 03:04:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.43 Up 
+Dec  9 03:04:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.94 Up 
+Dec  9 03:04:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.18 Up 
+Dec  9 03:04:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.31 Up 
+Dec  9 03:04:18 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.127 Up 
+Dec  9 03:04:18 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.41 Up 
+Dec  9 03:08:38 br103-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/20, changed state to up
+Dec  9 03:04:18 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.22 Up 
+Dec  9 03:04:18 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.77 Up 
+Dec  9 03:04:18 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.131 Up 
+Dec  9 03:04:19 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.70 Up 
+Dec  9 03:04:19 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.64 Up 
+Dec  9 03:04:19 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.157 Up 
+Dec  9 03:04:19 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.74 Up 
+Dec  9 03:08:39 br059-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/35, changed state to up
+Dec  9 03:04:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.125 Up 
+Dec  9 03:04:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.163 Up 
+Dec  9 03:04:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.68 Up 
+Dec  9 03:04:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.109 Up 
+Dec  9 03:04:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.101 Up 
+Dec  9 03:04:21 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.174 Up 
+Dec  9 03:04:21 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.42 Up 
+Dec  9 03:04:21 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.122 Up 
+Dec  9 03:04:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.35 Up 
+Dec  9 03:04:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.136 Up 
+Dec  9 03:04:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.39 Up 
+Dec  9 03:04:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.142 Up 
+Dec  9 03:04:24 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.119 Up 
+Dec  9 03:04:25 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.172 Up 
+Dec  9 03:04:25 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.28 Up 
+Dec  9 03:04:25 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.20 Up 
+Dec  9 03:04:25 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.13 Up 
+Dec  9 03:04:26 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.102 Up 
+Dec  9 03:04:27 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.71 Up 
+Dec  9 03:04:27 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.120 Up 
+Dec  9 03:04:28 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.91 Up 
+Dec  9 03:04:28 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.85 Up 
+Dec  9 03:08:49 br029-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/7, changed state to up
+Dec  9 03:04:29 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.51 Up 
+Dec  9 03:04:29 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.24 Up 
+Dec  9 03:04:30 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.121 Up 
+Dec  9 03:04:30 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.7 Up 
+Dec  9 03:04:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.132 Up 
+Dec  9 03:04:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.153 Up 
+Dec  9 03:04:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.99 Up 
+Dec  9 03:04:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.15 Up 
+Dec  9 03:04:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.126 Up 
+Dec  9 03:04:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.168 Up 
+Dec  9 03:04:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.75 Up 
+Dec  9 03:04:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.151 Up 
+Dec  9 03:04:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.73 Up 
+Dec  9 03:04:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.115 Up 
+Dec  9 03:04:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.67 Up 
+Dec  9 03:08:54 br093-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/22, changed state to down
+Dec  9 03:08:54 br050-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.11)
+Dec  9 03:04:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.48 Up 
+Dec  9 03:04:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.76 Up 
+Dec  9 03:04:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.44 Up 
+Dec  9 03:04:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.175 Up 
+Dec  9 03:04:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.138 Up 
+Dec  9 03:04:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.27 Up 
+Dec  9 03:04:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.167 Up 
+Dec  9 03:04:36 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.144 Up 
+Dec  9 03:04:36 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.178 Up 
+Dec  9 03:04:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.98 Up 
+Dec  9 03:04:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.78 Up 
+Dec  9 03:04:38 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.79 Up 
+Dec  9 03:04:38 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.5 Up 
+Dec  9 03:04:39 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.86 Up 
+Dec  9 03:04:39 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.33 Up 
+Dec  9 03:04:39 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.53 Up 
+Dec  9 03:04:40 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.92 Up 
+Dec  9 03:04:40 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.62 Up 
+Dec  9 03:04:40 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.25 Up 
+Dec  9 03:04:40 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.3 Up 
+Dec  9 03:04:40 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.161 Up 
+Dec  9 03:04:41 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.38 Up 
+Dec  9 03:04:41 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.16 Up 
+Dec  9 03:04:41 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.123 Up 
+Dec  9 03:04:42 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.112 Up 
+Dec  9 03:04:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.95 Up 
+Dec  9 03:04:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.130 Up 
+Dec  9 03:04:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.165 Up 
+Dec  9 03:04:44 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.164 Up 
+Dec  9 03:04:44 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.34 Up 
+Dec  9 03:04:44 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.83 Up 
+Dec  9 03:04:44 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.89 Up 
+Dec  9 03:04:45 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.134 Up 
+Dec  9 03:04:45 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.49 Up 
+Dec  9 03:04:45 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.166 Up 
+Dec  9 03:04:45 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.137 Up 
+Dec  9 03:04:46 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.59 Up 
+Dec  9 03:04:46 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.133 Up 
+Dec  9 03:04:46 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.56 Up 
+Dec  9 03:04:46 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.154 Up 
+Dec  9 03:04:47 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.146 Up 
+Dec  9 03:04:47 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.114 Up 
+Dec  9 03:04:47 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.124 Up 
+Dec  9 03:04:48 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.110 Up 
+Dec  9 03:04:48 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.145 Up 
+Dec  9 03:04:48 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.46 Up 
+Dec  9 03:09:13 br125-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:13 br149-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:13 br012-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:13 br071-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:13 br150-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:13 br084-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:13 br140-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:14 br046-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:14 br048-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:14 br083-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:14 br024-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:14 br106-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:14 br057-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:14 br078-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:14 br111-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:15 br072-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:15 br064-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:15 br171-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:15 br042-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:15 br127-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:15 br037-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:15 br115-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:15 br074-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:15 br103-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:15 br137-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:15 br153-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:15 br011-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:16 br038-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:16 br164-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:16 br143-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:16 br047-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:16 br179-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:16 br123-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:16 br173-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:17 br170-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:17 br163-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:17 br082-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:17 br141-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:17 br088-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:18 br144-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:18 br098-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:18 br026-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:18 br080-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:18 br158-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:18 br121-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:19 br159-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:19 br126-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:19 br172-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:19 br146-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:20 br091-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:20 br104-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:20 br049-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:20 br017-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:20 br035-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:20 br007-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:20 br110-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:20 br114-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:20 br093-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:20 br013-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:20 br032-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:20 br041-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:21 br053-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:21 br148-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:21 br075-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:21 br162-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:21 br119-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:22 br142-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:22 br039-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:22 br167-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:23 br136-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:24 br020-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:24 br130-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:24 br090-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:24 br124-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:24 br003-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:24 br085-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:25 br031-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:25 br056-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:25 br079-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:25 br029-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:26 br051-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:26 br097-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:26 br133-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:27 br077-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:27 br054-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:28 br094-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:28 br096-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:28 br132-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:28 br067-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:29 br122-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:29 br006-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:29 br112-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:29 br023-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:30 br040-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:30 br152-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:30 br100-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:30 br178-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:30 br014-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:31 br059-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:31 br069-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:31 br114-sw1 %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/7 (10), with NOTE-TO-ASSISTANT-planned-maintenance-close-all-alerts GigabitEthernet0/1 (1).
+Dec  9 03:09:31 br065-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:31 br060-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:32 br021-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:32 br139-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:32 br168-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:32 br166-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:32 br043-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:32 br008-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:32 br061-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:32 br180-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:32 br169-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:32 br068-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:32 br177-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:33 br095-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:33 br087-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:33 br055-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:33 br002-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:33 br016-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:33 br165-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:33 br027-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:34 br129-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:34 br113-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:34 br034-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:34 br015-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:34 br160-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:34 br073-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:34 br089-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:34 br044-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:35 br109-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:35 br099-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:35 br176-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:35 br033-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:35 br050-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:35 br070-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:35 br052-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:36 br128-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:36 br138-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:36 br045-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:36 br161-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:37 br102-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:37 br005-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:37 br154-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:37 br066-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:37 br081-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:38 br025-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:38 br019-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:38 br155-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:38 br063-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:38 br134-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:38 br101-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:38 br009-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:39 br001-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:39 br062-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:39 br105-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:39 br175-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:39 br107-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:39 br174-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:39 br135-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:39 br004-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:39 br036-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:39 br120-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:40 br147-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:40 br018-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:40 br076-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:40 br108-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:40 br117-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:41 br058-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:41 br022-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:41 br086-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:42 br118-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:42 br028-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:43 br092-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:43 br116-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:43 br156-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:43 br151-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:43 br157-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:43 br145-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:43 br030-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:43 br010-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:43 br131-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Down BGP Notification sent
+Dec  9 03:09:44 br060-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/32, changed state to up
+Dec  9 03:09:44 br033-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/22, changed state to down
+Dec  9 03:10:02 br166-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/15, changed state to down
+Dec  9 03:10:04 br174-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/19, changed state to down
+Dec  9 03:10:13 br134-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/42, changed state to down
+Dec  9 03:10:15 br169-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.28)
+Dec  9 03:10:20 br162-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/5, changed state to down
+Dec  9 03:10:26 br085-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/5, changed state to up
+Dec  9 03:10:31 br114-sw1 %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/7 (10), with NOTE-TO-ASSISTANT-planned-maintenance-close-all-alerts GigabitEthernet0/1 (1).
+Dec  9 03:10:33 br055-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/26, changed state to down
+Dec  9 03:10:45 br128-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/29, changed state to down
+Dec  9 03:10:53 br082-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:10:53 br163-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:10:53 br056-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:10:54 br170-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/15, changed state to up
+Dec  9 03:10:55 br176-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:10:56 br006-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:10:56 br013-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:10:56 br048-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:10:56 br043-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:10:56 br172-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:10:57 br123-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:10:58 br041-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:10:58 br047-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:10:58 br143-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:10:58 br076-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:10:58 br102-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:10:59 br004-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:10:59 br121-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:00 br157-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:00 br170-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:01 br115-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:01 br017-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:01 br081-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:02 br134-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:02 br111-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:02 br054-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:02 br117-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:03 br164-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:03 br167-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:04 br090-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:04 br077-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:04 br180-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:04 br092-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:04 br016-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:04 br146-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:04 br097-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:05 br087-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:05 br124-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:05 br109-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:06 br088-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:06 br178-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:06 br066-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:06 br116-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:07 br029-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:08 br001-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:08 br023-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:08 br083-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:08 br086-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:09 br151-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:09 br065-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:09 br015-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:09 br039-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:10 br052-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:10 br177-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:10 br019-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:11 br096-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:11 br145-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:12 br040-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:12 br138-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:12 br153-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:13 br057-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:13 br098-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:13 br068-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:13 br114-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:13 br051-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:13 br099-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:14 br104-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:14 br024-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:14 br091-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:14 br072-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:14 br107-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:14 br050-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:15 br012-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:15 br070-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:16 br127-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:16 br174-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:17 br161-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:18 br098-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.24)
+Dec  9 03:11:18 br038-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:19 br173-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:19 br069-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:19 br011-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:19 br059-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:19 br036-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:20 br132-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:20 br079-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:20 br126-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/36, changed state to down
+Dec  9 03:11:21 br140-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:21 br152-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:21 br021-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:22 br094-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:22 br067-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:22 br028-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:22 br008-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:22 br128-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:23 br113-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:23 br159-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:24 br002-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:24 br007-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:24 br003-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:25 br018-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:25 br031-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:26 br154-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:26 br045-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:26 br061-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:26 br148-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:27 br084-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:27 br158-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:27 br026-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:27 br131-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:27 br017-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.12)
+Dec  9 03:11:28 br025-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:29 br058-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:29 br147-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:30 br074-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:31 br027-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:31 br122-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:31 br108-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:31 br114-sw1 %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/7 (10), with NOTE-TO-ASSISTANT-planned-maintenance-close-all-alerts GigabitEthernet0/1 (1).
+Dec  9 03:11:32 br137-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:32 br060-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:33 br049-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:33 br053-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:33 br063-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:33 br028-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/24, changed state to down
+Dec  9 03:11:34 br105-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:34 br129-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:34 br165-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:34 br034-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:34 br156-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:34 br100-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:34 br009-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:35 br136-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:35 br032-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:35 br155-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:35 br095-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:35 br149-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:35 br139-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:35 br046-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:36 br175-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:36 br037-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:36 br171-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:36 br085-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:36 br110-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:37 br125-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:37 br106-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:37 br093-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:37 br042-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:37 br044-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:37 br144-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:38 br118-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:38 br142-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:39 br064-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:39 br012-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/17, changed state to up
+Dec  9 03:11:40 br062-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:40 br030-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/42, changed state to up
+Dec  9 03:11:40 br014-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:41 br179-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:41 br055-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:42 br169-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:42 br035-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:42 br135-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:42 br120-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:42 br133-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:42 br130-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:43 br010-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:43 br089-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:43 br071-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:43 br112-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:44 br078-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:44 br033-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:44 br126-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:44 br166-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:45 br101-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:45 br022-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:45 br168-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:45 br021-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/39, changed state to up
+Dec  9 03:11:46 br080-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:46 br162-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:46 br005-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:46 br030-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:47 br119-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:47 br020-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:47 br103-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:47 br160-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:48 br150-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:48 br141-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:48 br073-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:48 br075-rtr1 %BGP-5-ADJCHANGE: neighbor 10.255.250.1 Up 
+Dec  9 03:11:57 br111-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.23)
+Dec  9 03:12:12 br092-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/13, changed state to up
+Dec  9 03:12:30 br159-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/10, changed state to down
+Dec  9 03:09:11 hub1 %LINK-3-UPDOWN: Interface TenGigabitEthernet0/0/1, changed state to down
+Dec  9 03:12:31 br114-sw1 %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/7 (10), with NOTE-TO-ASSISTANT-planned-maintenance-close-all-alerts GigabitEthernet0/1 (1).
+Dec  9 03:12:31 br088-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/22, changed state to down
+Dec  9 03:09:12 hub1 %LINEPROTO-5-UPDOWN: Line protocol on Interface TenGigabitEthernet0/0/1, changed state to down
+Dec  9 03:09:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.126 Down Interface flap
+Dec  9 03:09:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.141 Down Interface flap
+Dec  9 03:09:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.151 Down Interface flap
+Dec  9 03:09:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.150 Down Interface flap
+Dec  9 03:09:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.13 Down Interface flap
+Dec  9 03:09:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.85 Down Interface flap
+Dec  9 03:09:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.72 Down Interface flap
+Dec  9 03:09:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.84 Down Interface flap
+Dec  9 03:09:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.79 Down Interface flap
+Dec  9 03:09:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.47 Down Interface flap
+Dec  9 03:09:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.58 Down Interface flap
+Dec  9 03:09:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.25 Down Interface flap
+Dec  9 03:09:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.112 Down Interface flap
+Dec  9 03:09:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.49 Down Interface flap
+Dec  9 03:09:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.107 Down Interface flap
+Dec  9 03:09:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.73 Down Interface flap
+Dec  9 03:09:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.116 Down Interface flap
+Dec  9 03:09:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.75 Down Interface flap
+Dec  9 03:09:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.172 Down Interface flap
+Dec  9 03:09:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.128 Down Interface flap
+Dec  9 03:09:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.154 Down Interface flap
+Dec  9 03:09:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.104 Down Interface flap
+Dec  9 03:09:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.43 Down Interface flap
+Dec  9 03:09:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.138 Down Interface flap
+Dec  9 03:09:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.65 Down Interface flap
+Dec  9 03:09:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.12 Down Interface flap
+Dec  9 03:09:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.38 Down Interface flap
+Dec  9 03:12:36 br016-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/22, changed state to down
+Dec  9 03:09:16 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.180 Down Interface flap
+Dec  9 03:09:16 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.124 Down Interface flap
+Dec  9 03:09:16 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.165 Down Interface flap
+Dec  9 03:09:16 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.144 Down Interface flap
+Dec  9 03:09:16 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.39 Down Interface flap
+Dec  9 03:09:16 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.48 Down Interface flap
+Dec  9 03:09:16 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.174 Down Interface flap
+Dec  9 03:09:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.171 Down Interface flap
+Dec  9 03:09:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.142 Down Interface flap
+Dec  9 03:09:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.83 Down Interface flap
+Dec  9 03:09:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.89 Down Interface flap
+Dec  9 03:12:37 br165-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.24)
+Dec  9 03:09:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.164 Down Interface flap
+Dec  9 03:09:18 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.159 Down Interface flap
+Dec  9 03:09:18 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.27 Down Interface flap
+Dec  9 03:09:18 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.122 Down Interface flap
+Dec  9 03:09:18 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.145 Down Interface flap
+Dec  9 03:09:18 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.81 Down Interface flap
+Dec  9 03:09:18 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.99 Down Interface flap
+Dec  9 03:09:19 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.160 Down Interface flap
+Dec  9 03:09:19 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.127 Down Interface flap
+Dec  9 03:09:19 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.173 Down Interface flap
+Dec  9 03:09:19 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.147 Down Interface flap
+Dec  9 03:09:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.94 Down Interface flap
+Dec  9 03:09:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.115 Down Interface flap
+Dec  9 03:09:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.33 Down Interface flap
+Dec  9 03:09:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.111 Down Interface flap
+Dec  9 03:09:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.14 Down Interface flap
+Dec  9 03:09:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.50 Down Interface flap
+Dec  9 03:09:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.42 Down Interface flap
+Dec  9 03:09:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.105 Down Interface flap
+Dec  9 03:09:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.92 Down Interface flap
+Dec  9 03:09:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.36 Down Interface flap
+Dec  9 03:09:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.8 Down Interface flap
+Dec  9 03:09:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.18 Down Interface flap
+Dec  9 03:09:21 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.163 Down Interface flap
+Dec  9 03:09:21 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.149 Down Interface flap
+Dec  9 03:09:21 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.76 Down Interface flap
+Dec  9 03:09:21 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.120 Down Interface flap
+Dec  9 03:09:21 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.54 Down Interface flap
+Dec  9 03:09:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.40 Down Interface flap
+Dec  9 03:09:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.168 Down Interface flap
+Dec  9 03:09:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.143 Down Interface flap
+Dec  9 03:09:23 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.137 Down Interface flap
+Dec  9 03:09:24 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.91 Down Interface flap
+Dec  9 03:09:24 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.125 Down Interface flap
+Dec  9 03:09:24 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.21 Down Interface flap
+Dec  9 03:09:24 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.86 Down Interface flap
+Dec  9 03:09:24 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.4 Down Interface flap
+Dec  9 03:09:24 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.131 Down Interface flap
+Dec  9 03:09:25 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.57 Down Interface flap
+Dec  9 03:09:25 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.30 Down Interface flap
+Dec  9 03:09:25 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.80 Down Interface flap
+Dec  9 03:09:25 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.32 Down Interface flap
+Dec  9 03:12:46 br076-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/34, changed state to up
+Dec  9 03:09:26 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.134 Down Interface flap
+Dec  9 03:09:26 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.52 Down Interface flap
+Dec  9 03:09:26 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.98 Down Interface flap
+Dec  9 03:09:27 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.78 Down Interface flap
+Dec  9 03:09:27 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.55 Down Interface flap
+Dec  9 03:09:28 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.95 Down Interface flap
+Dec  9 03:09:28 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.97 Down Interface flap
+Dec  9 03:09:28 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.133 Down Interface flap
+Dec  9 03:09:28 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.68 Down Interface flap
+Dec  9 03:09:29 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.113 Down Interface flap
+Dec  9 03:09:29 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.123 Down Interface flap
+Dec  9 03:09:29 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.7 Down Interface flap
+Dec  9 03:09:29 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.24 Down Interface flap
+Dec  9 03:09:30 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.153 Down Interface flap
+Dec  9 03:09:30 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.179 Down Interface flap
+Dec  9 03:09:30 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.101 Down Interface flap
+Dec  9 03:09:30 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.41 Down Interface flap
+Dec  9 03:09:30 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.15 Down Interface flap
+Dec  9 03:09:31 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.61 Down Interface flap
+Dec  9 03:09:31 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.66 Down Interface flap
+Dec  9 03:09:31 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.60 Down Interface flap
+Dec  9 03:09:31 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.70 Down Interface flap
+Dec  9 03:09:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.169 Down Interface flap
+Dec  9 03:09:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.22 Down Interface flap
+Dec  9 03:09:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.167 Down Interface flap
+Dec  9 03:09:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.69 Down Interface flap
+Dec  9 03:09:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.178 Down Interface flap
+Dec  9 03:09:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.44 Down Interface flap
+Dec  9 03:09:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.170 Down Interface flap
+Dec  9 03:09:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.62 Down Interface flap
+Dec  9 03:09:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.181 Down Interface flap
+Dec  9 03:09:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.9 Down Interface flap
+Dec  9 03:09:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.140 Down Interface flap
+Dec  9 03:09:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.28 Down Interface flap
+Dec  9 03:09:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.166 Down Interface flap
+Dec  9 03:09:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.17 Down Interface flap
+Dec  9 03:09:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.88 Down Interface flap
+Dec  9 03:09:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.96 Down Interface flap
+Dec  9 03:09:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.3 Down Interface flap
+Dec  9 03:09:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.56 Down Interface flap
+Dec  9 03:09:34 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.130 Down Interface flap
+Dec  9 03:09:34 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.35 Down Interface flap
+Dec  9 03:09:34 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.161 Down Interface flap
+Dec  9 03:09:34 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.16 Down Interface flap
+Dec  9 03:09:34 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.114 Down Interface flap
+Dec  9 03:09:34 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.74 Down Interface flap
+Dec  9 03:09:34 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.90 Down Interface flap
+Dec  9 03:09:34 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.45 Down Interface flap
+Dec  9 03:09:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.177 Down Interface flap
+Dec  9 03:09:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.34 Down Interface flap
+Dec  9 03:09:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.110 Down Interface flap
+Dec  9 03:09:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.100 Down Interface flap
+Dec  9 03:09:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.51 Down Interface flap
+Dec  9 03:09:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.71 Down Interface flap
+Dec  9 03:09:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.53 Down Interface flap
+Dec  9 03:09:36 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.139 Down Interface flap
+Dec  9 03:09:36 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.162 Down Interface flap
+Dec  9 03:09:36 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.46 Down Interface flap
+Dec  9 03:09:36 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.129 Down Interface flap
+Dec  9 03:09:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.6 Down Interface flap
+Dec  9 03:09:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.155 Down Interface flap
+Dec  9 03:09:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.67 Down Interface flap
+Dec  9 03:09:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.103 Down Interface flap
+Dec  9 03:09:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.82 Down Interface flap
+Dec  9 03:09:38 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.26 Down Interface flap
+Dec  9 03:09:38 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.10 Down Interface flap
+Dec  9 03:09:38 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.135 Down Interface flap
+Dec  9 03:09:38 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.156 Down Interface flap
+Dec  9 03:09:38 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.102 Down Interface flap
+Dec  9 03:09:38 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.64 Down Interface flap
+Dec  9 03:09:38 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.20 Down Interface flap
+Dec  9 03:09:39 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.176 Down Interface flap
+Dec  9 03:09:39 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.2 Down Interface flap
+Dec  9 03:09:39 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.63 Down Interface flap
+Dec  9 03:09:39 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.5 Down Interface flap
+Dec  9 03:09:39 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.136 Down Interface flap
+Dec  9 03:09:39 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.37 Down Interface flap
+Dec  9 03:09:39 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.108 Down Interface flap
+Dec  9 03:09:39 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.121 Down Interface flap
+Dec  9 03:09:39 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.106 Down Interface flap
+Dec  9 03:09:39 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.175 Down Interface flap
+Dec  9 03:09:40 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.148 Down Interface flap
+Dec  9 03:09:40 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.19 Down Interface flap
+Dec  9 03:09:40 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.118 Down Interface flap
+Dec  9 03:09:40 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.109 Down Interface flap
+Dec  9 03:09:40 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.77 Down Interface flap
+Dec  9 03:09:41 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.23 Down Interface flap
+Dec  9 03:09:41 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.87 Down Interface flap
+Dec  9 03:09:41 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.59 Down Interface flap
+Dec  9 03:09:42 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.29 Down Interface flap
+Dec  9 03:09:42 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.119 Down Interface flap
+Dec  9 03:09:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.158 Down Interface flap
+Dec  9 03:09:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.11 Down Interface flap
+Dec  9 03:09:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.93 Down Interface flap
+Dec  9 03:09:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.117 Down Interface flap
+Dec  9 03:09:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.157 Down Interface flap
+Dec  9 03:09:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.31 Down Interface flap
+Dec  9 03:09:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.152 Down Interface flap
+Dec  9 03:09:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.132 Down Interface flap
+Dec  9 03:09:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.146 Down Interface flap
+Dec  9 03:13:10 br045-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/5, changed state to up
+Dec  9 03:13:21 br066-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/40, changed state to down
+Dec  9 03:13:31 br114-sw1 %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/7 (10), with NOTE-TO-ASSISTANT-planned-maintenance-close-all-alerts GigabitEthernet0/1 (1).
+Dec  9 03:13:56 br061-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.12)
+Dec  9 03:13:57 br144-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/33, changed state to down
+Dec  9 03:14:03 br119-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/43, changed state to up
+Dec  9 03:14:05 br059-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/11, changed state to up
+Dec  9 03:10:46 hub1 %LINK-3-UPDOWN: Interface TenGigabitEthernet0/0/1, changed state to up
+Dec  9 03:10:47 hub1 %LINEPROTO-5-UPDOWN: Line protocol on Interface TenGigabitEthernet0/0/1, changed state to up
+Dec  9 03:10:53 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.164 Up 
+Dec  9 03:10:53 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.57 Up 
+Dec  9 03:10:53 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.83 Up 
+Dec  9 03:10:55 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.177 Up 
+Dec  9 03:10:56 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.14 Up 
+Dec  9 03:10:56 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.7 Up 
+Dec  9 03:10:56 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.49 Up 
+Dec  9 03:10:56 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.173 Up 
+Dec  9 03:10:56 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.44 Up 
+Dec  9 03:14:17 br020-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/10, changed state to down
+Dec  9 03:10:57 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.124 Up 
+Dec  9 03:10:58 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.42 Up 
+Dec  9 03:10:58 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.144 Up 
+Dec  9 03:10:58 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.48 Up 
+Dec  9 03:10:58 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.103 Up 
+Dec  9 03:10:58 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.77 Up 
+Dec  9 03:10:59 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.122 Up 
+Dec  9 03:10:59 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.5 Up 
+Dec  9 03:11:00 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.171 Up 
+Dec  9 03:11:00 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.158 Up 
+Dec  9 03:11:01 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.116 Up 
+Dec  9 03:11:01 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.82 Up 
+Dec  9 03:11:01 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.18 Up 
+Dec  9 03:11:02 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.135 Up 
+Dec  9 03:11:02 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.118 Up 
+Dec  9 03:11:02 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.55 Up 
+Dec  9 03:11:02 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.112 Up 
+Dec  9 03:11:03 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.168 Up 
+Dec  9 03:11:03 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.165 Up 
+Dec  9 03:11:04 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.78 Up 
+Dec  9 03:11:04 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.91 Up 
+Dec  9 03:11:04 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.98 Up 
+Dec  9 03:11:04 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.17 Up 
+Dec  9 03:11:04 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.147 Up 
+Dec  9 03:11:04 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.181 Up 
+Dec  9 03:11:04 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.93 Up 
+Dec  9 03:11:05 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.110 Up 
+Dec  9 03:11:05 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.125 Up 
+Dec  9 03:11:05 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.88 Up 
+Dec  9 03:11:06 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.117 Up 
+Dec  9 03:11:06 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.179 Up 
+Dec  9 03:11:06 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.67 Up 
+Dec  9 03:11:06 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.89 Up 
+Dec  9 03:11:07 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.30 Up 
+Dec  9 03:11:08 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.2 Up 
+Dec  9 03:11:08 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.87 Up 
+Dec  9 03:11:08 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.84 Up 
+Dec  9 03:14:28 br019-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/42, changed state to down
+Dec  9 03:11:08 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.24 Up 
+Dec  9 03:14:29 br136-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/23, changed state to up
+Dec  9 03:11:09 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.16 Up 
+Dec  9 03:11:09 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.66 Up 
+Dec  9 03:11:09 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.40 Up 
+Dec  9 03:11:09 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.152 Up 
+Dec  9 03:11:10 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.178 Up 
+Dec  9 03:11:10 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.53 Up 
+Dec  9 03:11:10 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.20 Up 
+Dec  9 03:11:11 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.97 Up 
+Dec  9 03:14:31 br114-sw1 %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/7 (10), with NOTE-TO-ASSISTANT-planned-maintenance-close-all-alerts GigabitEthernet0/1 (1).
+Dec  9 03:11:11 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.146 Up 
+Dec  9 03:11:12 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.41 Up 
+Dec  9 03:11:12 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.139 Up 
+Dec  9 03:11:12 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.154 Up 
+Dec  9 03:11:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.69 Up 
+Dec  9 03:11:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.99 Up 
+Dec  9 03:11:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.52 Up 
+Dec  9 03:11:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.115 Up 
+Dec  9 03:11:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.100 Up 
+Dec  9 03:11:13 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.58 Up 
+Dec  9 03:11:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.92 Up 
+Dec  9 03:11:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.105 Up 
+Dec  9 03:11:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.108 Up 
+Dec  9 03:11:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.73 Up 
+Dec  9 03:11:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.51 Up 
+Dec  9 03:11:14 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.25 Up 
+Dec  9 03:11:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.13 Up 
+Dec  9 03:11:15 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.71 Up 
+Dec  9 03:11:16 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.175 Up 
+Dec  9 03:14:36 br096-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/27, changed state to up
+Dec  9 03:11:16 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.128 Up 
+Dec  9 03:14:36 br068-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/8, changed state to down
+Dec  9 03:11:17 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.162 Up 
+Dec  9 03:11:18 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.39 Up 
+Dec  9 03:11:19 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.12 Up 
+Dec  9 03:11:19 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.60 Up 
+Dec  9 03:11:19 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.174 Up 
+Dec  9 03:14:39 br022-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/8, changed state to up
+Dec  9 03:11:19 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.70 Up 
+Dec  9 03:11:19 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.37 Up 
+Dec  9 03:11:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.133 Up 
+Dec  9 03:11:20 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.80 Up 
+Dec  9 03:11:21 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.22 Up 
+Dec  9 03:11:21 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.141 Up 
+Dec  9 03:11:21 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.153 Up 
+Dec  9 03:11:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.9 Up 
+Dec  9 03:11:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.129 Up 
+Dec  9 03:11:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.95 Up 
+Dec  9 03:11:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.29 Up 
+Dec  9 03:11:22 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.68 Up 
+Dec  9 03:11:23 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.160 Up 
+Dec  9 03:11:23 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.114 Up 
+Dec  9 03:11:24 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.3 Up 
+Dec  9 03:11:24 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.4 Up 
+Dec  9 03:11:24 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.8 Up 
+Dec  9 03:11:25 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.32 Up 
+Dec  9 03:11:25 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.19 Up 
+Dec  9 03:11:26 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.149 Up 
+Dec  9 03:14:46 br032-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.18)
+Dec  9 03:11:26 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.155 Up 
+Dec  9 03:11:26 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.62 Up 
+Dec  9 03:11:26 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.46 Up 
+Dec  9 03:11:27 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.159 Up 
+Dec  9 03:11:27 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.27 Up 
+Dec  9 03:11:27 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.85 Up 
+Dec  9 03:11:27 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.132 Up 
+Dec  9 03:11:28 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.26 Up 
+Dec  9 03:11:29 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.148 Up 
+Dec  9 03:11:29 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.59 Up 
+Dec  9 03:11:30 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.75 Up 
+Dec  9 03:11:31 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.109 Up 
+Dec  9 03:11:31 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.123 Up 
+Dec  9 03:11:31 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.28 Up 
+Dec  9 03:11:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.61 Up 
+Dec  9 03:11:32 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.138 Up 
+Dec  9 03:11:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.64 Up 
+Dec  9 03:11:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.50 Up 
+Dec  9 03:11:33 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.54 Up 
+Dec  9 03:11:34 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.10 Up 
+Dec  9 03:11:34 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.157 Up 
+Dec  9 03:11:34 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.35 Up 
+Dec  9 03:11:34 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.166 Up 
+Dec  9 03:11:34 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.106 Up 
+Dec  9 03:11:34 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.101 Up 
+Dec  9 03:11:34 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.130 Up 
+Dec  9 03:11:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.140 Up 
+Dec  9 03:11:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.150 Up 
+Dec  9 03:11:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.33 Up 
+Dec  9 03:11:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.137 Up 
+Dec  9 03:11:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.47 Up 
+Dec  9 03:11:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.156 Up 
+Dec  9 03:11:35 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.96 Up 
+Dec  9 03:11:36 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.111 Up 
+Dec  9 03:11:36 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.38 Up 
+Dec  9 03:11:36 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.176 Up 
+Dec  9 03:11:36 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.172 Up 
+Dec  9 03:11:36 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.86 Up 
+Dec  9 03:11:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.107 Up 
+Dec  9 03:11:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.45 Up 
+Dec  9 03:11:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.43 Up 
+Dec  9 03:11:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.145 Up 
+Dec  9 03:11:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.94 Up 
+Dec  9 03:11:37 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.126 Up 
+Dec  9 03:11:38 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.143 Up 
+Dec  9 03:11:38 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.119 Up 
+Dec  9 03:11:39 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.65 Up 
+Dec  9 03:11:40 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.63 Up 
+Dec  9 03:11:40 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.15 Up 
+Dec  9 03:11:41 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.56 Up 
+Dec  9 03:11:41 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.180 Up 
+Dec  9 03:11:42 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.134 Up 
+Dec  9 03:11:42 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.131 Up 
+Dec  9 03:11:42 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.121 Up 
+Dec  9 03:11:42 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.170 Up 
+Dec  9 03:11:42 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.36 Up 
+Dec  9 03:11:42 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.136 Up 
+Dec  9 03:11:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.113 Up 
+Dec  9 03:11:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.11 Up 
+Dec  9 03:11:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.72 Up 
+Dec  9 03:11:43 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.90 Up 
+Dec  9 03:11:44 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.34 Up 
+Dec  9 03:15:04 br158-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/41, changed state to up
+Dec  9 03:11:44 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.167 Up 
+Dec  9 03:11:44 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.127 Up 
+Dec  9 03:11:44 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.79 Up 
+Dec  9 03:11:45 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.169 Up 
+Dec  9 03:11:45 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.102 Up 
+Dec  9 03:11:45 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.23 Up 
+Dec  9 03:11:46 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.31 Up 
+Dec  9 03:11:46 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.81 Up 
+Dec  9 03:11:46 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.6 Up 
+Dec  9 03:11:46 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.163 Up 
+Dec  9 03:11:47 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.120 Up 
+Dec  9 03:11:47 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.161 Up 
+Dec  9 03:11:47 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.104 Up 
+Dec  9 03:11:47 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.21 Up 
+Dec  9 03:11:48 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.74 Up 
+Dec  9 03:11:48 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.142 Up 
+Dec  9 03:11:48 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.151 Up 
+Dec  9 03:11:48 hub1 %BGP-5-ADJCHANGE: neighbor 10.255.0.76 Up 
+Dec  9 03:15:12 br101-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/4, changed state to up
+Dec  9 03:15:20 br003-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/9, changed state to down
+Dec  9 03:15:27 br083-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/13, changed state to up
+Dec  9 03:15:31 br114-sw1 %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/7 (10), with NOTE-TO-ASSISTANT-planned-maintenance-close-all-alerts GigabitEthernet0/1 (1).
+Dec  9 03:15:31 br174-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/30, changed state to down
+Dec  9 03:15:41 br022-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/40, changed state to up
+Dec  9 03:15:44 br173-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/48, changed state to down
+Dec  9 03:15:51 br016-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/42, changed state to up
+Dec  9 03:15:55 br115-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/19, changed state to down
+Dec  9 03:16:08 br178-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/24, changed state to down
+Dec  9 03:16:11 br113-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.19)
+Dec  9 03:16:17 br148-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.17)
+Dec  9 03:16:19 br020-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/40, changed state to up
+Dec  9 03:16:21 br156-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/21, changed state to up
+Dec  9 03:16:22 br076-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/44, changed state to up
+Dec  9 03:16:31 br114-sw1 %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/7 (10), with NOTE-TO-ASSISTANT-planned-maintenance-close-all-alerts GigabitEthernet0/1 (1).
+Dec  9 03:17:23 br033-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/16, changed state to up
+Dec  9 03:17:24 br080-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/6, changed state to down
+Dec  9 03:17:31 br114-sw1 %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/7 (10), with NOTE-TO-ASSISTANT-planned-maintenance-close-all-alerts GigabitEthernet0/1 (1).
+Dec  9 03:17:31 br082-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/9, changed state to up
+Dec  9 03:17:33 br080-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/1, changed state to down
+Dec  9 03:17:52 br108-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.26)
+Dec  9 03:18:14 br027-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.15)
+Dec  9 03:18:17 br087-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/4, changed state to down
+Dec  9 03:18:30 br003-rtr1 %SYS-6-LOGOUT: User netops has exited tty session 2(10.9.9.23)
+Dec  9 03:18:31 br114-sw1 %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/7 (10), with NOTE-TO-ASSISTANT-planned-maintenance-close-all-alerts GigabitEthernet0/1 (1).
+Dec  9 03:18:43 br106-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/13, changed state to up

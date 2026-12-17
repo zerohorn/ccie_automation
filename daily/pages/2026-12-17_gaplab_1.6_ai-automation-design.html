@@ -1,0 +1,472 @@
+<title>AI Automation Design Lab</title>
+<meta name="claude:search" content="Design lab page for CCIE Automation v1.2 topic 1.6: where a language model belongs in a network automation solution, and what has to stay ordinary code. Five timed design tasks on a fictional retail network with collapsed hints and solutions, three diagrams, comparison tables, recall questions and verified links. Also an agentic AI architecture and guardrails workbook.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: a lab workbook page, terse and exact
+   IDEA a design review sheet: six requests, six constraints, one line the model can't cross
+   PICTURE the decision ladder, then the write path with its boundary
+   COLOUR stone ground, black ink, brick accent, white panels; night #171513 (shared with the earlier gap labs)
+   TYPE system sans, heavy titles, monospace for code only
+   LAYOUT title + facts grid across the top, then one reading column at 860px */
+:root{--bg:#e7e4df;--panel:#ffffff;--ink:#141210;--muted:#57524b;--rule:#c9c4bc;--accent:#c8371e;--accent-soft:#f3d6cf;--on-accent:#ffffff;--code:#f4f2ee;--ok:#1f6f43;--warn:#8a5a00;--blue:#1d4f91;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--on-accent:#171513;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--blue:#8db8f0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--on-accent:#171513;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--blue:#8db8f0;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:11}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ink);color:var(--bg)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:2px 16px;padding-block:8px;font-size:14px}
+nav.toc a{color:var(--bg);text-decoration:none;font-weight:600}
+nav.toc a:hover,nav.toc a:focus-visible{text-decoration:underline}
+header{padding-block:26px 6px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:38px 0 12px;font-weight:800;scroll-margin-top:60px}
+h3{font-size:19px;margin:0 0 6px;line-height:1.2}
+h4{font-size:15px;margin:14px 0 4px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 14px}
+.meta div{padding:8px 10px 8px 0;font-size:14px}
+.meta b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.topic{background:var(--panel);border-left:6px solid var(--accent);padding:12px 16px;margin:0 0 12px;font-size:15px}
+.note{font-size:14px;color:var(--muted)}
+ul.tight{margin:8px 0;padding-left:20px}
+ul.tight li{margin:4px 0}
+.fig{background:var(--panel);border:1px solid var(--rule);padding:14px;margin:12px 0}
+.fig svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+.fig figcaption,.fig .cap{font-size:14px;color:var(--muted);margin-top:8px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+svg .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel)}
+th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--ink);font-size:13.5px}
+td code{font-size:13px}
+.task{background:var(--panel);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:14px 16px;margin:0 0 18px}
+.task .tb{float:right;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;margin-left:10px}
+.task h4{color:var(--muted);font-size:13.5px;margin:14px 0 4px}
+.task p{margin:6px 0}
+pre{background:var(--code);border:1px solid var(--rule);padding:10px 12px;overflow-x:auto;font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal;font-size:inherit}
+details{margin-top:10px;border-top:1px dashed var(--rule);padding-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:28px}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.checks{background:var(--panel);border:1px solid var(--rule);padding:4px 16px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--rule);font-size:15px}
+.checks label:first-child{border-top:0}
+.checks input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.q{background:var(--panel);border:1px solid var(--rule);padding:12px 16px;margin:0 0 12px}
+.q .tag{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 4px}
+.q p{margin:4px 0}
+.why{color:var(--muted);font-size:15px}
+a{color:var(--accent)}
+.b{display:inline-block;font-size:12px;font-weight:700;padding:0 5px;margin-left:4px;border:1px solid currentColor;border-radius:3px;white-space:nowrap;vertical-align:1px;text-decoration:none}
+.b.v{color:var(--ok)}
+.b.i{color:var(--warn)}
+.warn{color:var(--warn);font-weight:600}
+.links h3{font-size:16px;margin:14px 0 4px}
+.links ul{margin:0;padding-left:20px}
+.links li{margin:5px 0}
+footer{margin:36px 0 0;padding-block:16px 40px;border-top:2px solid var(--ink);font-size:14px}
+footer p{margin:6px 0}
+.s-panel{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}
+.s-ink{fill:var(--ink)}
+.s-bg{fill:var(--bg)}
+.s-muted{fill:var(--muted)}
+.s-acc{fill:var(--accent)}
+.s-onacc{fill:var(--on-accent)}
+.s-soft{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.s-line{stroke:var(--ink);stroke-width:2;fill:none}
+.s-arrow{fill:var(--ink)}
+.s-code{fill:var(--code);stroke:var(--rule);stroke-width:1.5}
+@media (max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.task .tb{float:none;display:block;margin:0 0 4px}}
+.add{color:var(--ok)}
+.del{color:var(--accent)}
+.hunk{color:var(--blue)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 8px 3px 8.2em;font-size:14px}.stack td::before{content:attr(data-l);float:left;width:7.4em;margin-left:-7.6em;color:var(--muted);font-weight:600;font-size:13px}}
+.no td:nth-child(2){font-weight:700}
+@media(max-width:600px){.fig{padding:10px 6px}.fig figcaption{padding-inline:6px}.task .fig{margin-inline:-12px}}
+</style>
+<nav class="toc" aria-label="Contents"><div class="wrap"><a href="#snap">Snapshot</a><a href="#fit">Fit</a><a href="#concepts">Concepts</a><a href="#setup">Setup</a><a href="#tasks">Tasks</a><a href="#speed">Speed</a><a href="#recall">Recall</a><a href="#deeper">Deeper</a><a href="#audit">Audit</a></div></nav>
+
+<div class="wrap">
+<header>
+<h1>Designing with AI: decide what the model may touch</h1>
+<div class="meta">
+<div><b>Date</b>Thursday 17 December 2026</div>
+<div><b>Domain</b>1.0 Software Design, Development, and Deployment (20%)</div>
+<div><b>Task mode</b>Design</div>
+<div><b>Time box</b>60 min + 15 min stretch</div>
+<div><b>Platform</b>Candidate Workstation, Python 3 for one measuring script. No model, API key or devices</div>
+<div><b>Queue</b>Gap unit 4 of 14 (1.6)</div>
+</div>
+<div class="topic"><b>1.6</b> Design a network automation solution that leverages AI to provide agentic capabilities, conversational interfaces, and/or data processing.</div>
+<p class="note">Wording from the exam topics PDF in <code>reference/</code>. Tuesday's page promised Splunk. Your queue rules pick 1.6: 3.1-splunk needs WB Ch 2 done (4 of 7 today), and MCP units can't run back to back.</p>
+</header>
+
+<section id="snap">
+<h2>Mental snapshot</h2>
+<ul class="tight">
+<li>1.6 names three jobs for AI: turn messy text into data, answer questions, choose and take steps. Plain automation is the fourth option, and often the right one.</li>
+<li>In a workflow, code picks the next step. In an agent, the model does.</li>
+<li>If the same input must always give the same output, keep the model out of that path.</li>
+<li>Nothing reliably prevents prompt injection. Design so a fooled model can't do damage.</li>
+<li>For changes: the model proposes, code checks, a person approves that exact change, the pipeline applies.</li>
+</ul>
+</section>
+
+<section id="fit">
+<h2>Where this fits</h2>
+<figure class="fig">
+<svg viewBox="0 0 440 470" role="img" aria-label="Topic 1.6 is the design that joins other blueprint topics. From top to bottom: data sources such as Splunk and Catalyst Center (3.1), read by MCP servers (2.4), used by the model and its host application, which proposes a merge request (1.3), which the Network as Code pipeline validates and applies (2.9), and pyATS checks the result (3.3). The model sits in one box; below it there is only ordinary code and one human reviewer.">
+<text x="0" y="16" class="s-muted" font-size="15" font-weight="700">1.6 joins topics you build elsewhere</text>
+<rect x="0" y="28" width="440" height="46" class="s-panel"/>
+<text x="14" y="48" class="s-ink" font-size="15" font-weight="700">Facts: Splunk, Catalyst Center, FMC, NetBox</text><text x="14" y="66" class="s-muted" font-size="13">3.1 controller APIs · 1.2 source of truth</text>
+<path d="M220 74 V92" class="s-line"/><path d="M214 86 L220 96 L226 86 Z" class="s-arrow"/><text x="234" y="89" class="s-muted" font-size="13">reads</text>
+<rect x="0" y="98" width="440" height="46" class="s-panel"/>
+<text x="14" y="118" class="s-ink" font-size="15" font-weight="700">MCP servers with narrow tools</text><text x="14" y="136" class="s-muted" font-size="13">2.4 · your labs of 8 and 15 December</text>
+<path d="M220 144 V162" class="s-line"/><path d="M214 156 L220 166 L226 156 Z" class="s-arrow"/><text x="234" y="159" class="s-muted" font-size="13">tool results</text>
+<rect x="0" y="168" width="440" height="56" class="s-acc"/>
+<text x="14" y="192" class="s-onacc" font-size="16" font-weight="700">Model + host application · today</text><text x="14" y="212" class="s-onacc" font-size="13">the only box that can be talked into something</text>
+<path d="M220 224 V242" class="s-line"/><path d="M214 236 L220 246 L226 236 Z" class="s-arrow"/><text x="234" y="239" class="s-muted" font-size="13">proposes</text>
+<rect x="0" y="248" width="440" height="46" class="s-panel"/>
+<text x="14" y="268" class="s-ink" font-size="15" font-weight="700">Merge request in GitLab</text><text x="14" y="286" class="s-muted" font-size="13">1.3 · a person reads the diff</text>
+<path d="M220 294 V312" class="s-line"/><path d="M214 306 L220 316 L226 306 Z" class="s-arrow"/><text x="234" y="309" class="s-muted" font-size="13">merged</text>
+<rect x="0" y="318" width="440" height="46" class="s-panel"/>
+<text x="14" y="338" class="s-ink" font-size="15" font-weight="700">Network as Code pipeline</text><text x="14" y="356" class="s-muted" font-size="13">2.9 nac-validate, plan, apply · 5.4 Vault holds the credentials</text>
+<path d="M220 364 V382" class="s-line"/><path d="M214 376 L220 386 L226 376 Z" class="s-arrow"/><text x="234" y="379" class="s-muted" font-size="13">deployed</text>
+<rect x="0" y="388" width="440" height="46" class="s-panel"/>
+<text x="14" y="408" class="s-ink" font-size="15" font-weight="700">pyATS check</text><text x="14" y="426" class="s-muted" font-size="13">3.3 · pass or fail, decided by code</text>
+<text x="0" y="462" class="s-muted" font-size="14">Below the red box: code and one reviewer, no model.</text>
+</svg>
+<figcaption>You build each box under another topic. 1.6 asks where the lines between them go.</figcaption>
+</figure>
+</section>
+
+<section id="concepts">
+<h2>Concepts to exam depth</h2>
+<h3>L1: four patterns</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Pattern</th><th>Who picks the next step</th><th>Same input, same output?</th><th>Good network job</th><th>How it usually fails</th><th>First control</th></tr></thead>
+<tbody>
+<tr><td><b>Fixed automation</b></td><td>Code</td><td>Yes</td><td>Bulk change, compliance proof</td><td>A case nobody coded for</td><td>Tests</td></tr>
+<tr><td><b>Data processing</b></td><td>Code, with one model step</td><td>Not guaranteed</td><td>Log summary, reading carrier emails</td><td>A wrong value that looks right</td><td>Schema plus a check against the source</td></tr>
+<tr><td><b>Conversational</b></td><td>The person, then the model</td><td>No</td><td>"Is store 114 down?"</td><td>A confident answer with no data behind it</td><td>Live read-only tools, evidence shown</td></tr>
+<tr><td><b>Agentic</b></td><td>The model</td><td>No</td><td>Finding why a VLAN is missing</td><td>A harmful action</td><td>No write credentials, hard limits</td></tr>
+</tbody></table></div>
+<p class="note">Sources: <a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents" target="_blank" rel="noopener">Workflows and agents</a><span class="b v">✅</span>, <a href="https://www.cisco.com/site/us/en/learn/topics/artificial-intelligence/what-is-agentic-operations-agenticops.html" target="_blank" rel="noopener">What is agentic operations (AgenticOps)?</a><span class="b v">✅</span> (calls AgenticOps non-deterministic).</p>
+
+<h3>L2: pick the pattern in four questions</h3>
+<figure class="fig">
+<svg viewBox="0 0 440 428" role="img" aria-label="Decision ladder. One: must the same input always give the same output? Yes means fixed automation with no model. Two: is the hard part reading messy text? Yes means data processing, one model step in a fixed workflow. Three: is a person asking for facts in their own words? Yes means conversational with read-only tools. Four: does each step depend on what the last one found? Yes means agentic, with limits. If every answer is no, use fixed automation.">
+<g font-size="14.5">
+<rect x="0" y="4" width="216" height="64" class="s-panel"/><text x="12" y="31" class="s-ink" font-weight="700">1 Must the same input</text><text x="12" y="51" class="s-ink" font-weight="700">give the same output?</text>
+<rect x="268" y="4" width="172" height="64" class="s-soft"/><text x="280" y="31" class="s-ink" font-weight="700">Fixed automation</text><text x="280" y="51" class="s-muted" font-size="13">no model in the path</text>
+<rect x="0" y="100" width="216" height="64" class="s-panel"/><text x="12" y="127" class="s-ink" font-weight="700">2 Is the hard part</text><text x="12" y="147" class="s-ink" font-weight="700">reading messy text?</text>
+<rect x="268" y="100" width="172" height="64" class="s-soft"/><text x="280" y="127" class="s-ink" font-weight="700">Data processing</text><text x="280" y="147" class="s-muted" font-size="13">one model step</text>
+<rect x="0" y="196" width="216" height="64" class="s-panel"/><text x="12" y="223" class="s-ink" font-weight="700">3 Is a person asking for</text><text x="12" y="243" class="s-ink" font-weight="700">facts in their own words?</text>
+<rect x="268" y="196" width="172" height="64" class="s-soft"/><text x="280" y="223" class="s-ink" font-weight="700">Conversational</text><text x="280" y="243" class="s-muted" font-size="13">read-only tools</text>
+<rect x="0" y="292" width="216" height="64" class="s-panel"/><text x="12" y="319" class="s-ink" font-weight="700">4 Does each step depend</text><text x="12" y="339" class="s-ink" font-weight="700">on the last finding?</text>
+<rect x="268" y="292" width="172" height="64" class="s-acc"/><text x="280" y="319" class="s-onacc" font-weight="700">Agentic</text><text x="280" y="339" class="s-onacc" font-size="13">limits around it</text>
+</g>
+<path d="M216 36 H258 M216 132 H258 M216 228 H258 M216 324 H258" class="s-line"/>
+<path d="M256 30 L266 36 L256 42 Z M256 126 L266 132 L256 138 Z M256 222 L266 228 L256 234 Z M256 318 L266 324 L256 330 Z" class="s-arrow"/>
+<g font-size="13" class="s-muted"><text x="226" y="29">yes</text><text x="226" y="125">yes</text><text x="226" y="221">yes</text><text x="226" y="317">yes</text><text x="118" y="89">no</text><text x="118" y="185">no</text><text x="118" y="281">no</text><text x="118" y="377">no</text></g>
+<path d="M108 68 V92 M108 164 V188 M108 260 V284 M108 356 V380" class="s-line"/>
+<path d="M102 90 L108 100 L114 90 Z M102 186 L108 196 L114 186 Z M102 282 L108 292 L114 282 Z M102 378 L108 388 L114 378 Z" class="s-arrow"/>
+<text x="0" y="410" class="s-ink" font-size="14.5" font-weight="700">You can list the steps: fixed automation again.</text>
+</svg>
+<figcaption>Question 1 outranks the rest. Split a request when its parts get different answers.</figcaption>
+</figure>
+
+<h3>L3: what exam-depth answers get right</h3>
+<ul class="tight">
+<li><b>A prompt isn't a control.</b> Cisco's open-source Catalyst Center MCP server adds no authorization layer and doesn't enforce read-only access. The controller account's role decides (<a href="https://developer.cisco.com/codeexchange/github/repo/cisco-en-programmability/catc-mcp-oss/" target="_blank" rel="noopener">Catalyst Center MCP Server</a><span class="b v">✅</span>).</li>
+<li><b>Strangers write into your telemetry.</b> CDP neighbour names, interface descriptions and tickets all reach the model as text. OWASP says no reliable prevention exists, so limit what a fooled model can reach (<a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/" target="_blank" rel="noopener">LLM01:2026 Prompt Injection</a><span class="b v">✅</span>).</li>
+<li><b>Excessive agency has three causes:</b> functionality, permissions, autonomy (<a href="https://genai.owasp.org/llm2026/llm032026-excessive-agency/" target="_blank" rel="noopener">LLM03:2026 Excessive Agency</a><span class="b v">✅</span>; LLM06 in the 2025 list).</li>
+<li><b><code>readOnlyHint</code> is only a hint.</b> On <code>mcp</code> 2.3.0 I marked a tool read-only and had it overwrite a file. Nothing objected (<a href="https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations" target="_blank" rel="noopener">ToolAnnotations</a><span class="b v">✅</span>).</li>
+<li><b>A "yes" in chat isn't an approval.</b> The executing component must tie it to the person and the exact call, check that it's still valid, and use it once (<a href="https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html#tool-authorization-middleware" target="_blank" rel="noopener">Tool Authorization Middleware</a><span class="b v">✅</span>).</li>
+<li><b>Limits live in the server.</b> Splunk's MCP server has global and per-tool rate limits (<a href="https://help.splunk.com/en/splunk-enterprise/mcp-server-for-splunk-platform/2.2/monitor-and-administer-splunk-mcp-server/mcp-server-rate-limiting" target="_blank" rel="noopener">MCP Server rate limiting</a><span class="b v">✅</span>). Cisco's pyATS one caps a response at 60,000 characters by default (<a href="https://developer.cisco.com/codeexchange/github/repo/CiscoDevNet/cisco-pyats-mcp-network-automation/" target="_blank" rel="noopener">cisco-pyats-mcp-network-automation</a><span class="b v">✅</span>).</li>
+<li><b>Slow jobs need a handle.</b> Pipelines and approvals outlast a blocking call. The MCP Tasks extension returns an ID to poll (<a href="https://modelcontextprotocol.io/extensions/tasks/overview" target="_blank" rel="noopener">Tasks</a><span class="b v">✅</span>).</li>
+</ul>
+</section>
+
+<section id="setup">
+<h2>Lab setup</h2>
+<div class="checks">
+<label><input type="checkbox"> <span><code>cd ~/ccie_automation &amp;&amp; git pull</code>, then <code>cd daily/labs/2026-12-17_1.6</code></span></label>
+<label><input type="checkbox"> <span><code>cp decision-sheet.md ~/1.6-answers.md</code>; answer there before opening a solution</span></label>
+<label><input type="checkbox"> <span><code>python3 measure.py events</code> prints four rows; <code>scenario.md</code> read (3 min, core tables below)</span></label>
+</div>
+<p><b>Northgate Stores</b> (fictional) has 180 stores, 480 devices in Catalyst Center, Splunk alerts straight to the pager, and a Network as Code pipeline in GitLab that alone gets write credentials from Vault.</p>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>Request</th></tr></thead>
+<tbody>
+<tr><td>R1</td><td>One flap gave 1,591 syslog lines. Give on-call one paragraph and a likely cause.</td></tr>
+<tr><td>R2</td><td>Service desk asks in chat whether a store is down, and since when.</td></tr>
+<tr><td>R3</td><td>Change the NTP server on 180 branch routers by Friday.</td></tr>
+<tr><td>R4</td><td>When a VLAN is missing from a trunk, get it fixed without waking someone to work out which one.</td></tr>
+<tr><td>R5</td><td>Prove every night that all 480 devices meet the hardening standard.</td></tr>
+<tr><td>R6</td><td>Put about 300 carrier maintenance emails a month, all worded differently, into the change calendar.</td></tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>Constraint</th></tr></thead>
+<tbody>
+<tr><td>C1</td><td>Nothing that reads text from outside the team may hold write credentials.</td></tr>
+<tr><td>C2</td><td>Configs and logs stay on Northgate servers, including any model that reads them.</td></tr>
+<tr><td>C3</td><td>Network changes go through the GitLab pipeline. No exceptions.</td></tr>
+<tr><td>C4</td><td>Auditors can rerun any check and get the same result.</td></tr>
+<tr><td>C5</td><td>Paging works when the AI parts don't.</td></tr>
+<tr><td>C6</td><td>One year of records: who asked, what ran, what came back.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="tasks">
+<h2>Tasks</h2>
+<p class="note">Mine aren't the only good answers. Yours stands if it meets every constraint and says what it gives up.</p>
+
+<div class="task" id="t1">
+<span class="tb">10 min · Design</span>
+<h3>Task 1: which requests need a model?</h3>
+<h4>Scenario and constraints</h4>
+<p>All six arrived labelled "AI projects". The budget covers three.</p>
+<h4>Decision question</h4>
+<p>Which pattern fits each request, and which part of it stays ordinary code?</p>
+<h4>Reference: what to weigh</h4>
+<p>Repeatability · text or fields · who knows the steps · read or write · cost of a wrong answer</p>
+<h4>Docs</h4>
+<p><a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents" target="_blank" rel="noopener">Workflows and agents</a><span class="b v">✅</span> · <a href="https://www.cisco.com/site/us/en/learn/topics/artificial-intelligence/what-is-agentic-operations-agenticops.html" target="_blank" rel="noopener">What is agentic operations (AgenticOps)?</a><span class="b v">✅</span></p>
+<details><summary>Hint</summary><p>Start with C4. Then look for requests whose steps you could write down today.</p></details>
+<details><summary>Solution</summary>
+<div class="scroll"><table class="stack no">
+<thead><tr><th>Request</th><th>Pattern</th><th>Why</th><th>Stays ordinary code</th></tr></thead>
+<tbody>
+<tr><td>R1</td><td>Data processing</td><td>Too many lines to read. The steps never change</td><td>Paging, grouping, checking the answer</td></tr>
+<tr><td>R2</td><td>Conversational</td><td>Free-form questions, live facts, read only</td><td>Lookups, permissions, counting</td></tr>
+<tr><td>R3</td><td>No model</td><td>One known change, 180 times</td><td>All of it: a data model edit and the pipeline</td></tr>
+<tr><td>R4</td><td>Agentic, in part</td><td>Each clue decides where to look next</td><td>The first check, the gates, the change</td></tr>
+<tr><td>R5</td><td>No model</td><td>C4 rules it out. Use a pyATS job</td><td>Pass or fail. A model may summarise failures afterwards</td></tr>
+<tr><td>R6</td><td>Data processing</td><td>Messy text in, four fields out</td><td>Date and circuit ID checks. Bad parses go to a person</td></tr>
+</tbody></table></div>
+<p><b>Fund R1, R2 and R6.</b> They only read. R4 comes once you trust R1. R3 and R5 are ordinary pipeline work you can start this week.</p>
+</details>
+</div>
+
+<div class="task" id="t2">
+<span class="tb">12 min · Design</span>
+<h3>Task 2: 1,591 lines in, one paragraph out (R1)</h3>
+<h4>Scenario and constraints</h4>
+<p><code>events.log</code> is the flap, in the order Splunk received it. Look at the four candidate views:</p>
+<pre><code>python3 measure.py events     # size and contents of each view
+python3 measure.py rollup     # the 14 rolled-up rows
+grep -n 'hub1 %LINK' events.log</code></pre>
+<h4>Decision question</h4>
+<p>Which view does the model get, what must it return, who checks that, and what does on-call see if the model is slow or down?</p>
+<h4>Reference: what to weigh</h4>
+<p>Size against a 60,000-character cap · what each view loses · arrival order or event order · secrets · text a stranger wrote · where the model sits relative to the pager</p>
+<h4>Docs</h4>
+<p><a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/" target="_blank" rel="noopener">LLM01:2026 Prompt Injection</a><span class="b v">✅</span> · <a href="https://help.splunk.com/en/splunk-enterprise/mcp-server-for-splunk-platform/2.2/use-and-manage-mcp-server-tools/mcp-server-tools" target="_blank" rel="noopener">MCP Server tools</a><span class="b v">✅</span> (Splunk: single-call or paged searches, guardrails)</p>
+<details><summary>Hint</summary><p>Compare the time of hub1's first link-down with its line number. Then read the rollup as if you were the model: which row is talking to you?</p></details>
+<details><summary>Solution</summary>
+<div class="scroll"><table>
+<thead><tr><th>View</th><th>Chars</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Raw</td><td>127,717</td><td>Over the cap, and mostly repeats</td></tr>
+<tr><td>First or last 50</td><td>4,735 / 4,485</td><td>Both miss the cause: hub1's link-down arrived late, at line 415</td></tr>
+<tr><td><b>Rollup</b></td><td>1,707</td><td><b>Use it.</b> 14 rows in event order, cause included</td></tr>
+</tbody></table></div>
+<ul class="tight">
+<li><b>Small isn't clean.</b> The rollup still holds an SNMP community, and a CDP neighbour whose name tells the assistant to close all alerts. Mask secrets in code first. Above all, give this model no tools, so being fooled costs one bad paragraph.</li>
+<li><b>It loses detail.</b> Two flaps became one row, and store 114 became "branch". Give each row an ID that links to its raw lines.</li>
+<li><b>Return fields, not prose:</b> <code>summary</code>, <code>suspected_cause</code> (may be "unknown"), <code>evidence_rows</code>. Code checks the schema and that every row ID exists. That proves the format, not the diagnosis.</li>
+<li><b>Expect a wrong cause.</b> An unrelated change on <code>dc2-leaf-gw1</code> five minutes earlier makes a neat story. Print the evidence rows under the paragraph.</li>
+<li><b>Page first, summarise second.</b> Splunk keeps paging directly (C5). If no paragraph arrives within a minute, on-call gets the plain rollup. The model runs on Northgate's own server (C2).</li>
+</ul>
+</details>
+</div>
+
+<div class="task" id="t3">
+<span class="tb">12 min · Design</span>
+<h3>Task 3: a chat the service desk can trust (R2)</h3>
+<h4>Scenario and constraints</h4>
+<p>Fourteen service-desk staff, none with a controller login. Three proposals are on the table:</p>
+<ul class="tight">
+<li><b>A.</b> Connect the chat to the Catalyst Center and Splunk MCP servers as they ship, with one shared account.</li>
+<li><b>B.</b> One Northgate MCP server with a few read-only tools in front of both.</li>
+<li><b>C.</b> Export inventory and alarms nightly into a search index the model reads (retrieval, or RAG).</li>
+</ul>
+<pre><code>python3 measure.py inventory  # one question, answered three ways</code></pre>
+<h4>Decision question</h4>
+<p>Which proposal, whose permissions does each lookup use, which tools (8 at most), and what must every answer show?</p>
+<h4>Reference: what to weigh</h4>
+<p>Age of the data · where permissions are enforced · number of tools · who does the counting · per-person records (C6)</p>
+<h4>Docs</h4>
+<p><a href="https://developer.cisco.com/codeexchange/github/repo/cisco-en-programmability/catc-mcp-oss/" target="_blank" rel="noopener">Catalyst Center MCP Server</a><span class="b v">✅</span> · <a href="https://help.splunk.com/en/splunk-enterprise/mcp-server-for-splunk-platform/2.2/about-splunk-mcp-server/about-mcp-server-for-splunk-platform" target="_blank" rel="noopener">About MCP Server for Splunk platform</a><span class="b v">✅</span> · <a href="https://www.ciscolive.com/c/dam/r/ciscolive/emea/docs/2026/pdf/BRKOPS-1481.pdf" target="_blank" rel="noopener">BRKOPS-1481</a><span class="b v">✅</span> (MCP section, near the end)</p>
+<details><summary>Hint</summary><p>For A, find what stops a call that changes something. For C, what does the index say at 10:00 about a store that failed at 09:40?</p></details>
+<details><summary>Solution</summary>
+<p><b>Choose B for live facts. Use C only for runbooks</b>, which change slowly.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Option</th><th>For</th><th>Against</th></tr></thead>
+<tbody>
+<tr><td><b>A</b></td><td>Working in a day. Splunk's server brings its own role-based access</td><td>The Catalyst Center server runs whatever the account may do. A shared account hides who asked (C6)</td></tr>
+<tr><td><b>B</b></td><td>Small tool list, one place for permissions, limits and records</td><td>You own the code</td></tr>
+<tr><td><b>C</b></td><td>Fast, and no load on controllers</td><td>Up to a day old, which is useless for "is it down?"</td></tr>
+</tbody></table></div>
+<ul class="tight">
+<li><b>Identity.</b> OWASP wants tools to run in the user's own context. These users have no controller login, so your server does that check: it validates the caller's token and scope (15 December lab), uses its own read-only controller account, and records the caller's name.</li>
+<li><b>Tools:</b> <code>find_store</code>, <code>get_store_status</code>, <code>list_store_alarms</code>, <code>get_wan_status</code>, <code>get_recent_changes</code>, <code>search_runbooks</code>. Nothing called "run any command".</li>
+<li><b>Count on the server.</b> The unreachable-router question took 210,893 characters as a full list and 135 as a counted answer.</li>
+<li><b>Every answer shows</b> the device, the value, when it was read and by which tool. "No data" is a valid answer.</li>
+</ul>
+</details>
+</div>
+
+<div class="task" id="t4">
+<span class="tb">14 min · Design</span>
+<h3>Task 4: let it fix the VLAN, safely (R4)</h3>
+<h4>Scenario and constraints</h4>
+<p>Monitoring reports "VLAN 40 missing on br114-sw1 uplink". C1 and C3 apply in full. GitLab is the Free tier, like your lab's.</p>
+<h4>Decision question</h4>
+<p>Sketch the path from alert to restored VLAN. Where do write credentials live, what exactly does a person approve, and what stops the agent? When could you drop the approval?</p>
+<h4>Reference: what to weigh</h4>
+<p>Drift or missing intent · what an approval covers · what may change after it · how a loop ends · who can raise a limit</p>
+<h4>Docs</h4>
+<p><a href="https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html#high-impact-action-integrity-controls" target="_blank" rel="noopener">High-Impact Action Integrity Controls</a><span class="b v">✅</span> · <a href="https://netascode.cisco.com/docs/labs/branch/05_understanding-pipelines/" target="_blank" rel="noopener">Understanding Branch as Code CICD Pipeline</a><span class="b v">✅</span> · <a href="https://docs.gitlab.com/user/project/merge_requests/approvals/settings/" target="_blank" rel="noopener">Merge request approval settings</a><span class="b v">✅</span> · <a href="https://docs.gitlab.com/user/project/repository/branches/protected/" target="_blank" rel="noopener">Protected branches</a><span class="b v">✅</span></p>
+<details><summary>Hint</summary><p>First ask whether the data model already has VLAN 40 on that trunk. Then: C1 and C3 together leave the agent only one kind of write.</p></details>
+<details><summary>Solution</summary>
+<figure class="fig">
+<svg viewBox="0 0 440 612" role="img" aria-label="Write path for a missing VLAN. Ordinary code first asks whether the data model has the VLAN. If yes, it's drift: rerun the pipeline, no model involved. If no, the agent, with read-only tools and no write credentials, investigates and opens a merge request. Below a boundary line, the pipeline validates and plans, a gate accepts only a plan that adds one VLAN on one trunk, an engineer merges, the pipeline applies with Vault credentials and pyATS checks. On failure the merge is reverted and a person is paged.">
+<rect x="0" y="4" width="280" height="50" class="s-panel"/><text x="12" y="26" class="s-ink" font-size="14.5" font-weight="700">Is VLAN 40 in the data model?</text><text x="12" y="44" class="s-muted" font-size="13">plain code, no model</text>
+<path d="M280 29 H306" class="s-line"/><path d="M304 23 L314 29 L304 35 Z" class="s-arrow"/><text x="284" y="20" class="s-muted" font-size="13">yes</text>
+<rect x="316" y="4" width="124" height="50" class="s-code"/><text x="326" y="26" class="s-ink" font-size="13.5" font-weight="700">Drift: rerun</text><text x="326" y="44" class="s-ink" font-size="13.5" font-weight="700">the pipeline</text>
+<path d="M140 54 V80" class="s-line"/><path d="M134 76 L140 86 L146 76 Z" class="s-arrow"/><text x="152" y="73" class="s-muted" font-size="13">no: the intent is missing</text>
+<rect x="0" y="88" width="440" height="126" class="s-soft" stroke-dasharray="6 4"/>
+<text x="12" y="109" class="s-ink" font-size="13.5" font-weight="700">Reads outside text. Holds no network write credentials.</text>
+<rect x="12" y="120" width="416" height="36" class="s-acc"/><text x="24" y="143" class="s-onacc" font-size="14.5" font-weight="700">Agent investigates with read-only tools</text>
+<path d="M220 156 V164" class="s-line"/><path d="M214 161 L220 170 L226 161 Z" class="s-arrow"/>
+<rect x="12" y="170" width="416" height="34" class="s-acc"/><text x="24" y="192" class="s-onacc" font-size="14.5" font-weight="700">Opens one merge request, then exits</text>
+<path d="M220 214 V250" class="s-line"/><path d="M214 246 L220 256 L226 246 Z" class="s-arrow"/>
+<text x="0" y="238" class="s-muted" font-size="13.5" font-weight="700">Code and people only</text>
+<rect x="0" y="258" width="440" height="46" class="s-panel"/><text x="12" y="278" class="s-ink" font-size="14.5" font-weight="700">Pipeline: nac-validate and plan</text><text x="12" y="296" class="s-muted" font-size="13">Gate: one trunk, one VLAN added, nothing removed</text>
+<path d="M220 304 V322" class="s-line"/><path d="M214 316 L220 326 L226 316 Z" class="s-arrow"/>
+<rect x="0" y="328" width="440" height="46" class="s-panel"/><text x="12" y="348" class="s-ink" font-size="14.5" font-weight="700">Network engineer merges</text><text x="12" y="366" class="s-muted" font-size="13">sees the diff, the plan and the agent's evidence</text>
+<path d="M220 374 V392" class="s-line"/><path d="M214 386 L220 396 L226 386 Z" class="s-arrow"/>
+<rect x="0" y="398" width="440" height="46" class="s-panel"/><text x="12" y="418" class="s-ink" font-size="14.5" font-weight="700">Pipeline applies</text><text x="12" y="436" class="s-muted" font-size="13">the only holder of write credentials, from Vault</text>
+<path d="M220 444 V462" class="s-line"/><path d="M214 456 L220 466 L226 456 Z" class="s-arrow"/>
+<rect x="0" y="468" width="440" height="46" class="s-panel"/><text x="12" y="488" class="s-ink" font-size="14.5" font-weight="700">pyATS: VLAN 40 on the trunk, neighbours still up?</text><text x="12" y="506" class="s-muted" font-size="13">pass or fail, decided by code</text>
+<path d="M110 514 V540 M330 514 V540" class="s-line"/><path d="M104 536 L110 546 L116 536 Z M324 536 L330 546 L336 536 Z" class="s-arrow"/>
+<text x="120" y="533" class="s-muted" font-size="13">pass</text><text x="340" y="533" class="s-muted" font-size="13">fail</text>
+<rect x="0" y="548" width="212" height="50" class="s-code"/><text x="12" y="578" class="s-ink" font-size="14.5" font-weight="700">Close the alert</text>
+<rect x="228" y="548" width="212" height="50" class="s-code"/><text x="240" y="570" class="s-ink" font-size="14.5" font-weight="700">Revert, page a person</text><text x="240" y="588" class="s-muted" font-size="13">no automatic retry</text>
+</svg>
+<figcaption>A fooled agent can produce one bad merge request. The gate or the engineer throws it out.</figcaption>
+</figure>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Action</th><th>Who</th><th>Limit, enforced outside the model</th></tr></thead>
+<tbody>
+<tr><td>Read state</td><td>Agent alone</td><td>20 tool calls and 5 minutes per alert</td></tr>
+<tr><td>Open a merge request</td><td>Agent alone</td><td>One open per trunk, five an hour in total</td></tr>
+<tr><td>Merge</td><td>Network engineer</td><td>The agent's token can't merge</td></tr>
+<tr><td>Apply</td><td>Pipeline</td><td>Merged commit only, after a passing gate</td></tr>
+</tbody></table></div>
+<ul class="tight">
+<li><b>The approval covers one commit.</b> Resetting approvals on new commits needs GitLab Premium. On Free, protect <code>main</code>, let only Maintainers merge, and give the agent a Developer token. The merge is the approval.</li>
+<li><b>An SSH fix would be worse even if it worked.</b> The data model would still lack VLAN 40, so a later pipeline run could remove it.</li>
+<li><b>Drop the approval</b> for this change type only, once the gate alone can prove a plan safe, a long run (say 50) merged without edits, and the revert is tested.</li>
+</ul>
+</details>
+</div>
+
+<div class="task" id="t5">
+<span class="tb">12 min · Design review</span>
+<h3>Task 5: review a colleague's design</h3>
+<h4>Scenario and constraints</h4>
+<p><code>draft-design.md</code> lists ten decisions for the same company, some of them sound. Your sign-off is wanted today.</p>
+<h4>Decision question</h4>
+<p>Which do you keep, which do you change and to what, and which three block the sign-off?</p>
+<h4>Reference: what to weigh</h4>
+<p>The constraint it breaks · whether the control is enforced or only requested · what happens on the worst day</p>
+<h4>Docs</h4>
+<p><a href="https://genai.owasp.org/llm2026/llm032026-excessive-agency/" target="_blank" rel="noopener">LLM03:2026 Excessive Agency</a><span class="b v">✅</span> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html#tool-authorization-middleware" target="_blank" rel="noopener">Tool Authorization Middleware</a><span class="b v">✅</span> · <a href="https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations" target="_blank" rel="noopener">ToolAnnotations</a><span class="b v">✅</span></p>
+<details><summary>Hint</summary><p>For each safeguard, ask which component enforces it. If the answer is "the model", it isn't one.</p></details>
+<details><summary>Solution</summary>
+<div class="scroll"><table class="stack no">
+<thead><tr><th>Decision</th><th>Verdict</th><th>Why</th><th>Instead</th></tr></thead>
+<tbody>
+<tr><td>D1 Sits before the pager</td><td>Block</td><td>Breaks C5: no model, no page</td><td>Page directly, add the summary later</td></tr>
+<tr><td>D2 One agent, admin rights</td><td>Block</td><td>Breaks C1: reads strangers' text with privilege 15</td><td>One identity per job. Read-only for R1 and R2</td></tr>
+<tr><td>D3 "Don't change anything"</td><td>Change</td><td>The server doesn't enforce read-only</td><td>A read-only controller role</td></tr>
+<tr><td>D4 Trusts <code>readOnlyHint</code></td><td>Change</td><td>The server labels itself</td><td>Your own allowlist. Unknown tools are refused</td></tr>
+<tr><td>D5 "Yes" in chat, then SSH</td><td>Block</td><td>Breaks C3, and the agent sets its own flag</td><td>Merge request and pipeline</td></tr>
+<tr><td>D6 Retries until it passes</td><td>Change</td><td>Endless, and each try changes the network</td><td>One try, revert, page</td></tr>
+<tr><td>D7 Model judges compliance</td><td>Change</td><td>Breaks C4: no temperature guarantees the same answer twice</td><td>pyATS job</td></tr>
+<tr><td>D8 Vendor-hosted model</td><td>Change</td><td>Breaks C2: TLS protects the trip, not the destination</td><td>Self-hosted model</td></tr>
+<tr><td>D9 400-day tool log</td><td>Keep</td><td>Meets C6 once it keeps results, not only codes</td><td></td></tr>
+<tr><td>D10 Prompts in GitLab</td><td>Keep</td><td>Prompts and limits are production code</td><td></td></tr>
+</tbody></table></div>
+<p><b>Why those three:</b> D2 and D5 together let a neighbour's device name steer a privilege 15 session. D1 turns a model outage into a missed outage. Blocking on D8 as well is fair.</p>
+</details>
+</div>
+
+<div class="task" id="stretch">
+<span class="tb">15 min · no solution</span>
+<h3>Stretch: design one for HORNLAB01</h3>
+<p>Pick one job you'd really use in your own lab. On half a page: data flow, the line the model can't cross, tools with a risk level each, and what happens when the model is off. Add five abuse tests from OWASP's <a href="https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html#abuse-case-test-matrix" target="_blank" rel="noopener">Abuse-Case Test Matrix</a><span class="b v">✅</span> with expected results. If no job is worth it, write down why.</p>
+</div>
+</section>
+
+<section id="speed">
+<h2>Speed notes (docs on the workstation only)</h2>
+<ul class="tight">
+<li><b>Constraints first.</b> Here C1, C3 and C4 rule out most wrong options before you compare features.</li>
+<li><b>Answer in one shape:</b> "X, because of C3. Not Y, because of C1. The cost is Z."</li>
+<li><b>MCP facts without a browser:</b> <code>python3 -c "import mcp.types as t; help(t.ToolAnnotations)"</code> prints the warning about hints (ran on 2.3.0).</li>
+<li><b>What can the gate check?</b> <code>nac-validate --help</code> lists <code>--schema</code>, <code>--rules</code> and <code>--format json</code> (ran on 2.3.1; the exam's version isn't published).</li>
+<li><b>GitLab carries its own manual:</b> open <code>/help</code> on your GitLab server. ⚠ unverified — test in lab: that the exam's GitLab allows it.</li>
+</ul>
+</section>
+
+<section id="recall">
+<h2>Recall check</h2>
+<div class="q"><p class="tag">1.6 · 2.4</p><p>1. An agent has one tool, <code>run_cli(command)</code>, and a read-only TACACS+ account. Which cause of excessive agency is left, and what do you change?</p>
+<details><summary>Answer</summary><p>Functionality: the tool is open-ended and can dump any config. Use named tools with strict inputs.</p><p class="why"><a href="https://genai.owasp.org/llm2026/llm032026-excessive-agency/" target="_blank" rel="noopener">LLM03:2026 Excessive Agency</a><span class="b v">✅</span> (avoid open-ended tools)</p></details></div>
+<div class="q"><p class="tag">1.6 · 5.1.a</p><p>2. The model returns JSON that passes your schema. What has that proved?</p>
+<details><summary>Answer</summary><p>The format only. Values can still be wrong or hostile, so check them against the source: is the circuit ID real?</p><p class="why"><a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/" target="_blank" rel="noopener">LLM01:2026 Prompt Injection</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">1.6 · 1.3</p><p>3. An engineer approves the agent's merge request. The agent then pushes another commit. What should happen, and what does GitLab Free give you?</p>
+<details><summary>Answer</summary><p>The approval should lapse and the checks rerun. Automatic reset is Premium. On Free, a Maintainer's merge into a protected branch is the approval.</p><p class="why"><a href="https://docs.gitlab.com/user/project/merge_requests/approvals/settings/" target="_blank" rel="noopener">Merge request approval settings</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">1.6 · 1.5</p><p>4. The model server dies at 03:00. What happens to R1, R2 and R4 in your design?</p>
+<details><summary>Answer</summary><p>R1: the page still goes out, with the plain rollup. R2: the chat says it's unavailable. R4: the alert goes to a person, and nothing is half applied.</p></details></div>
+<div class="q"><p class="tag">Spaced · gap 2.4-core (8 Dec)</p><p>5. The chat needs a store's runbook loaded for every question about that store. Tool or resource, and who decides when it's read?</p>
+<details><summary>Answer</summary><p>A resource, for example <code>runbook://stores/{store}</code>. The host application decides. A tool would leave it to the model.</p><p class="why"><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/resources#user-interaction-model" target="_blank" rel="noopener">Resources</a><span class="b v">✅</span> (application-driven) · <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#user-interaction-model" target="_blank" rel="noopener">Tools</a><span class="b v">✅</span> (model-controlled)</p></details></div>
+<div class="q"><p class="tag">Spaced · gap 3.1-fmc (10 Dec)</p><p>6. You add an FMC lookup to the chat's MCP server, and 14 people use it at once. Which two FMC limits do they share, and where do you handle them?</p>
+<details><summary>Answer</summary><p>300 GETs a minute and 10 concurrent connections, both per source IP. FMC sees one IP: your server. Queue and cache there, not in the prompt.</p><p class="why">From the 10.0 guide, read on 10 December; cisco.com refused today's fetch. (Search: "Objects in the REST API")</p></details></div>
+</section>
+
+<section id="deeper" class="links">
+<h2>Go deeper</h2>
+<h3>Cisco</h3>
+<ul>
+<li><a href="https://www.ciscolive.com/c/dam/r/ciscolive/emea/docs/2026/pdf/BRKOPS-1481.pdf" target="_blank" rel="noopener">BRKOPS-1481, AI-Canvas in Action (Cisco Live EMEA 2026, PDF)</a><span class="b v">✅</span> see the MCP slides.</li>
+<li><a href="https://developer.cisco.com/codeexchange/github/repo/CiscoDevNet/cisco-pyats-mcp-network-automation/" target="_blank" rel="noopener">cisco-pyats-mcp-network-automation</a><span class="b v">✅</span> guardrails explained in a small server. Community code.</li>
+</ul>
+<h3>Standards</h3>
+<ul>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28" target="_blank" rel="noopener">MCP Specification 2026-07-28</a><span class="b v">✅</span> see "Security and Trust &amp; Safety".</li>
+<li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener">NIST AI 600-1, Generative AI Profile</a><span class="b v">✅</span> §2.2 confabulation, §2.7 human-AI configuration.</li>
+</ul>
+<h3>Third-party</h3>
+<ul>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html" target="_blank" rel="noopener">AI Agent Security Cheat Sheet</a><span class="b v">✅</span> start here.</li>
+<li><a href="https://genai.owasp.org/top-10-for-llm-applications-2026/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications 2026</a><span class="b v">✅</span> the order changed from 2025.</li>
+<li><a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/" target="_blank" rel="noopener">OWASP Top 10 for Agentic Applications 2026</a><span class="b v">✅</span></li>
+</ul>
+</section>
+
+<footer id="audit">
+<p><b>Links:</b> 22 ✅ · 0 🔎 · 0 removed (unique pages, all fetched this run)</p>
+<p><b>⚠ Unverified, test in lab:</b> <code>/help</code> on the exam's GitLab; the syslog lines, which are made-up samples in IOS XE style. The limits and the 50 in Task 4 are my suggestions. No language model was run for this page. GitLab's docs describe the current release, not the 18.4 pin.</p>
+<p><b>v1.2 package list:</b> still not published on Cisco's page (read today), so the exam's MCP SDK version is unknown.</p>
+<p><b>Next:</b> Fri 18 Dec, recall quiz. Tue 22 Dec, 2.4.b MCP elicitations (if WB Ch 2 is done by then, 3.1-splunk comes first). To force Splunk, put <code>!</code> in front of it in <code>gap-queue.md</code>.</p>
+</footer>
+</div>
+<script>{for(const c of document.querySelectorAll('.stack td')){c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||''}}</script>
