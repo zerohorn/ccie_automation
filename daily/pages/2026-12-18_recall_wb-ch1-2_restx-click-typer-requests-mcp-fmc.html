@@ -1,0 +1,297 @@
+<title>Recall Quiz Dec 18</title>
+<meta name="claude:search" content="A Friday recall quiz for CCIE Automation v1.2 lab prep: a pace check against the study plan, news that the v1.2 Python package list is out, and twelve exam-style questions with collapsed answers on Flask-RESTX, Click, Typer, requests, GraphQL, MCP authorization and the FMC REST API. Reads like an answer booklet with a checkpoint sheet on top.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: a study answer sheet, terse and exact
+   IDEA a planning-office checkpoint sheet with an exam answer booklet stapled behind it
+   PICTURE pace rows: items per week the plan needs vs. what the repo shows
+   COLOUR stone ground, black ink, brick accent, white panels; night #171513
+   TYPE system sans, heavy titles, monospace only for code
+   LAYOUT title + verdict across the top, pace rows full width beneath; questions in one column of cards */
+:root{--bg:#e7e4df;--panel:#ffffff;--ink:#141210;--muted:#57524b;--rule:#c9c4bc;--accent:#c8371e;--accent-soft:#f3d6cf;--code:#f4f2ee;--ok:#1f6f43;--warn:#8a5a00;--news:#1f5f8a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--news:#7cc0f0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--news:#7cc0f0;color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:11}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ink);color:var(--bg)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:9px;font-size:14px}
+nav.toc a{color:var(--bg);text-decoration:none;font-weight:600}
+nav.toc a:hover,nav.toc a:focus-visible{text-decoration:underline}
+header{padding-block:28px 8px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:36px 0 12px;font-weight:800;scroll-margin-top:56px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 18px}
+.meta div{padding:8px 10px 8px 0;font-size:14px}
+.meta b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.news{background:var(--panel);border-left:6px solid var(--news);padding:14px 16px;margin:0 0 14px}
+.news strong{font-size:18px;color:var(--news)}
+.verdict{background:var(--panel);border-left:6px solid var(--accent);padding:14px 16px;margin:0 0 14px}
+.verdict strong{font-size:20px}
+.pace{background:var(--panel);border:1px solid var(--rule);padding:14px 16px 8px}
+.pace h3{margin:0 0 10px;font-size:16px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--rule);font-size:14px}
+.row:first-of-type{border-top:0}
+.row .lbl b{display:block;font-size:15px}
+.row .lbl span{color:var(--muted)}
+.bar{height:18px;background:var(--rule);position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--muted)}
+.row.now .bar i{background:var(--ink)}
+.row.actual{border-top:2px solid var(--ink)}
+.row.actual .bar i{background:var(--accent)}
+.row.actual .val{color:var(--accent)}
+.val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+ul.tight{margin:10px 0 0;padding-left:20px}
+ul.tight li{margin:4px 0}
+.q{background:var(--panel);border:1px solid var(--rule);padding:14px 16px;margin:0 0 14px}
+.q .tag{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 6px}
+.q .tag span{color:var(--accent)}
+.q p{margin:6px 0}
+pre{background:var(--code);border:1px solid var(--rule);padding:10px 12px;overflow-x:auto;font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal;font-size:inherit}
+details{margin-top:10px;border-top:1px dashed var(--rule);padding-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:28px}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.why{color:var(--muted);font-size:15px}
+a{color:var(--accent)}
+.b{display:inline-block;font-size:12px;font-weight:700;padding:0 5px;margin-left:4px;border:1px solid currentColor;border-radius:3px;white-space:nowrap;vertical-align:1px}
+.b.v{color:var(--ok)}
+.b.i{color:var(--warn)}
+.warn{color:var(--warn);font-weight:600}
+.checks{background:var(--panel);border:1px solid var(--rule);padding:6px 16px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--rule);font-size:15px}
+.checks label:first-child{border-top:0}
+.checks input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+footer{margin:36px 0 0;padding-block:16px 40px;border-top:2px solid var(--ink);font-size:14px}
+footer p{margin:6px 0}
+@media (max-width:600px){.row{grid-template-columns:minmax(0,1fr) 3.8em}.row .bar{grid-column:1 / -1;grid-row:2}}
+</style>
+
+<nav class="toc" aria-label="Contents"><div class="wrap"><a href="#news">v1.2 packages</a><a href="#pace">Pace</a><a href="#ch2">Ch 2</a><a href="#ch1">Ch 1</a><a href="#gap">Gap labs</a><a href="#pass2">Pass 2 check</a><a href="#audit">Links and flags</a></div></nav>
+
+<div class="wrap">
+<header>
+<h1>Recall Quiz, Friday 18 December 2026</h1>
+<div class="meta">
+<div><b>Scope</b>WB Ch 1, Ch 2 (14 done items); gap labs 2.4.a, 3.1-fmc</div>
+<div><b>Time box</b>10 minutes</div>
+<div><b>Tested on</b>v1.2 exam pins</div>
+</div>
+</header>
+
+<section id="news" class="news">
+<strong>v1.2 package list published today</strong>
+<ul class="tight">
+<li><b>MCP:</b> <code>fastmcp 3.2.4</code> on <code>mcp 1.27.1</code>, protocol 2025-11-25 (<code>initialize</code> and <code>Mcp-Session-Id</code> are back). No <code>MCPServer</code>, no 2026-07-28. Labs 2.4-core and 2.4.a used mcp 2.3.0: concepts hold, code and wire details don't. 2.4.b–d will pin to fastmcp 3.2.4.</li>
+<li><b>Pins used below:</b> click 8.3.3, typer 0.25.1, requests 2.33.1, flask-restx 1.3.2, werkzeug 3.1.8.</li>
+<li><b>Absent:</b> nornir, pynetbox, graphql-core, nac-validate, vendor SDKs.</li>
+<li>Zip under Files: <a href="https://learningnetwork.cisco.com/s/article/CCIE-Automation-v1-2-Equipment-and-Software-List" target="_blank" rel="noopener">v1.2 Equipment and Software List</a><span class="b v">✅</span>, then <code>uv sync --frozen</code>.</li>
+</ul>
+</section>
+
+<h2 id="pace">Pace check</h2>
+<div class="verdict">
+<strong>Behind about 2 weeks: the study-plan trigger.</strong>
+<p>Tracker: 14/129, unchanged since Dec 3. The Jan 3 plan line is at 23.7 today, so you're 9.7 items short: 2.1 weeks at 4.5/week (1.9 if Video 2b, committed but not logged, counts). Rule: over two weeks behind, move to Aug–Oct 2027.</p>
+<p><b>My call:</b> 0.5 items/week won't become 8.8 over the holidays. Decide this weekend: move the window and re-baseline, or log 8+ items by next Friday. If gap labs eat workbook time, pause them; gaps are due 2027-04-18.</p>
+</div>
+<div class="pace">
+<h3>Workbook items per week</h3>
+<div class="row"><div class="lbl"><b>Block as planned</b><span>Dec 3 → Jan 3</span></div><div class="bar"><i style="width:45%"></i></div><div class="val">4.5</div></div>
+<div class="row now"><div class="lbl"><b>Needed now</b><span>20 items, 16 days</span></div><div class="bar"><i style="width:88%"></i></div><div class="val">8.8</div></div>
+<div class="row"><div class="lbl"><b>Jan / Feb / Mar</b><span>later blocks</span></div><div class="bar"><i style="width:93%"></i></div><div class="val">8.3–9.3</div></div>
+<div class="row actual"><div class="lbl"><b>Your commits</b><span>since Nov 8</span></div><div class="bar"><i style="width:5%"></i></div><div class="val">≈0.5</div></div>
+<p class="note">No Done dates in the tracker, so commits stand in.</p>
+</div>
+
+<div class="q">
+<p class="tag">From your repo · Video 2b</p>
+<p><code>oas-demo.yml</code> fails <code>openapi-spec-validator</code> three times: <code>$ref</code> under requestBody <code>properties</code>; <code>in: paths</code> (should be <code>path</code>); <code>FirewallRules</code> lacks <code>type: object</code> and <code>properties:</code>. Also the typo <code>alllow</code>. Fix before Task 2.4.</p>
+</div>
+
+<h2 id="ch2">Chapter 2: REST API servers</h2>
+
+<div class="q">
+<p class="tag"><span>Q1</span> · Task 2.3 · 2.1 · your network_inventory.py</p>
+<p>Inventory: R1 router, R2 router, NexusSwitch switch. <code>DELETE ?device_type=router</code> gives 204 but R2 remains; <code>?hostname=R9</code> gives 200 <code>null</code>. Why?</p>
+<pre><code>if len(records_to_delete) &gt; 0:
+    for hostname in records_to_delete:
+        inventory.pop(hostname)
+        return "", 204
+    else:
+        return "", 404</code></pre>
+<details><summary>Answer</summary>
+<p><code>return</code> sits inside the loop, so only R1 goes. The <code>else</code> belongs to <code>for</code> (for–else), so the 404 is unreachable; no match falls off the end, returning <code>None</code> → 200 <code>null</code>.</p>
+<pre><code>matches = [k for k, v in inventory.items() if args["hostname"] == k or args["device_type"] == v]
+if not matches:
+    api.abort(404, "No matching device")
+for hostname in matches:
+    inventory.pop(hostname)
+return "", 204</code></pre>
+<p class="why">Ran: 204 then 404. <a href="https://docs.python.org/3/tutorial/controlflow.html#else-clauses-on-loops" target="_blank" rel="noopener">Else clauses on loops</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<div class="q">
+<p class="tag"><span>Q2</span> · Task 2.3 · 2.1 · your network_inventory.py</p>
+<p>A test expects 201 and the new record. What does it get, and what does <code>swagger.json</code> list for POST?</p>
+<pre><code>def post(self):
+    args = add_parser.parse_args()
+    inventory[args['hostname']] = args['device_type']
+    return 201</code></pre>
+<details><summary>Answer</summary>
+<p>200 with body <code>201</code>: one return value is the body. Swagger lists <code>200: Success</code>; docs come from decorators.</p>
+<pre><code>@api.response(201, "Device added")
+...
+    return {args["hostname"]: args["device_type"]}, 201</code></pre>
+<p class="why">The 12-04 Q2 trap in a new shape. <a href="https://flask-restx.readthedocs.io/en/latest/quickstart.html#resourceful-routing" target="_blank" rel="noopener">Quick start</a><span class="b v">✅</span> · <a href="https://flask-restx.readthedocs.io/en/latest/swagger.html#documenting-with-the-api-response-decorator" target="_blank" rel="noopener">@api.response()</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<div class="q">
+<p class="tag"><span>Q3</span> · Task 2.3 · 2.1, 5.1.a · your network_inventory.py</p>
+<p>POST <code>{}</code>: how many errors come back, and what's in <code>add_parser.args</code>?</p>
+<pre><code>add_parser = search_parser.copy()             # hostname, device_type: optional
+add_parser.add_argument("hostname", required=True)
+add_parser.replace_argument("device_type", choices=(...), required=True)</code></pre>
+<details><summary>Answer</summary>
+<p>One, hostname: "Missing required parameter in the JSON body or the post body or the query string". The parser stops at the first failure. <code>args</code> holds hostname twice; use <code>replace_argument</code>. Both errors: <code>RequestParser(bundle_errors=True)</code> or <code>app.config["BUNDLE_ERRORS"] = True</code>.</p>
+<p class="why"><a href="https://flask-restx.readthedocs.io/en/latest/parsing.html#error-handling" target="_blank" rel="noopener">Request Parsing: error handling</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<div class="q">
+<p class="tag"><span>Q4</span> · Task 2.2 · 2.1 · your pizza_order.py</p>
+<p><code>GET /pizzeria/sale?quantity=2</code> returns 201; afterwards every <code>GET /pizzeria/salessummary</code> returns 500. Why, and the fix?</p>
+<pre><code>parser.add_argument('variant', choices=('margherita', 'pepperoni', 'hawaii'))
+parser.add_argument('quantity', type=int)
+    def get(self):
+        args = parser.parse_args()
+        sales_history.append({"variant": args['variant'], "quantity": args['quantity']})
+        return None, 201</code></pre>
+<details><summary>Answer</summary>
+<p>Optional <code>variant</code> stores <code>None</code>; <code>summary[None]</code> raises KeyError on every read. Validate at write time (<code>required=True</code> → 400), write with POST (GET is "safe", so retries and prefetchers repeat it), return the sale.</p>
+<p class="why"><a href="https://flask-restx.readthedocs.io/en/latest/parsing.html#required-arguments" target="_blank" rel="noopener">Required arguments</a><span class="b v">✅</span> · <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.1" target="_blank" rel="noopener">RFC 9110 §9.2.1</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<div class="q">
+<p class="tag"><span>Q5</span> · Video 2a / Task 2.1 · 2.1 · your restxserver.py</p>
+<p>Results for <code>/numberbot/double/-4</code>, <code>/numberbot/double/4.5</code> and bare <code>/numberbot/random</code>?</p>
+<pre><code>@api.route('/numberbot/double/&lt;int:number&gt;')
+parser.add_argument('low', type=int)
+parser.add_argument('high', type=int)        # random.randint(args.low, args.high)</code></pre>
+<details><summary>Answer</summary>
+<p>Flask HTML 404 twice (<code>int</code> is unsigned, no route matches); 500 from <code>randint(None, None)</code>. Fix: <code>&lt;int(signed=True):number&gt;</code>; <code>required=True, location='args'</code> → 400.</p>
+<p class="why">Second converter miss after 12-11 Q1. <a href="https://werkzeug.palletsprojects.com/en/stable/routing/#werkzeug.routing.IntegerConverter" target="_blank" rel="noopener">IntegerConverter</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<h2 id="ch1">Chapter 1: CLI applications</h2>
+
+<div class="q">
+<p class="tag"><span>Q6</span> · Task 1.4 · 2.2</p>
+<p>Click 8.3.3: output for <code>inv show_device</code> and <code>inv backup_command</code>? Which names work?</p>
+<pre><code>@inv.command()
+def show_device(): ...
+
+@inv.command()
+def backup_command(): ...</code></pre>
+<details><summary>Answer</summary>
+<p>Exit 2, "Error: No such command 'show_device'." (8.3.3 gives no hint). Working names: <code>show-device</code> and <code>backup</code> (suffix dropped). Pin names explicitly: <code>@inv.command("show-device")</code>.</p>
+<p class="why"><a href="https://click.palletsprojects.com/en/stable/commands-and-groups/#renaming-commands" target="_blank" rel="noopener">Renaming commands</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<div class="q">
+<p class="tag"><span>Q7</span> · Task 1.3 · 2.2</p>
+<p><code>--inventory</code> is <code>click.Path(exists=True, dir_okay=False)</code>. Results for <code>nope.yaml</code> and <code>.</code>? What does the function receive, and what changes with <code>click.File("r")</code>?</p>
+<details><summary>Answer</summary>
+<p>Exit 2: "Error: Invalid value for '--inventory': File 'nope.yaml' does not exist." / "File '.' is a directory." Path passes a <code>str</code>; File passes an open file object.</p>
+<p class="why"><a href="https://click.palletsprojects.com/en/stable/parameter-types/" target="_blank" rel="noopener">Parameter Types</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<div class="q">
+<p class="tag"><span>Q8</span> · Task 1.5 · 2.2</p>
+<p>Cron runs <code>push r1 --dry-run false --fmt YAML</code>. First error, second error, fixes?</p>
+<pre><code>class Fmt(str, Enum):
+    json = "json"
+    yaml = "yaml"
+
+@app.command()
+def push(hostname: str, dry_run: bool = False, fmt: Fmt = Fmt.json): ...</code></pre>
+<details><summary>Answer</summary>
+<p>Exit 2 "Invalid value for '--fmt': 'YAML' is not one of 'json', 'yaml'.", then "Got unexpected extra argument (false)". A bool is a <code>--dry-run/--no-dry-run</code> flag with no value. Fix: <code>--no-dry-run</code>; <code>typer.Option(case_sensitive=False)</code>.</p>
+<p class="why"><a href="https://typer.tiangolo.com/tutorial/parameter-types/bool/" target="_blank" rel="noopener">Boolean options</a><span class="b v">✅</span> · <a href="https://typer.tiangolo.com/tutorial/parameter-types/enum/#case-insensitive-enum-choices" target="_blank" rel="noopener">Case-insensitive Enum</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<div class="q">
+<p class="tag"><span>Q9</span> · Task 1.2 · 2.3.a</p>
+<p>No exception, 200, a list back, r9 never created. What happened, one-line proof, fix?</p>
+<pre><code>r = requests.post("http://inv.lab/api/devices", json={"hostname": "r9"}, timeout=10)
+r.raise_for_status()
+print(r.status_code, r.json())     # 200 [{'hostname': 'r1'}, ...]</code></pre>
+<details><summary>Answer</summary>
+<p>A redirect (say 301 to https): requests resends 301/302/303 as GET without the body; 307/308 keep POST. Proof: <code>r.history</code> → <code>[&lt;Response [301]&gt;]</code>. Fix: use the final URL; <code>allow_redirects=False</code> on writes.</p>
+<p class="why"><a href="https://requests.readthedocs.io/en/latest/user/quickstart/#redirection-and-history" target="_blank" rel="noopener">Redirection and history</a><span class="b v">✅</span> · <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.2" target="_blank" rel="noopener">RFC 9110 §15.4.2</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<div class="q">
+<p class="tag"><span>Q10</span> · Video 1b / Task 1.7 · 2.3.b</p>
+<p><code>Device { name: String!  site: Site }</code>, <code>Site { name: String! }</code>. What do these return?</p>
+<pre><code>{ devices { name site } }
+{ devices { name { first } } }</code></pre>
+<details><summary>Answer</summary>
+<p>Validation errors, no <code>data</code>: "Field 'site' of type 'Site' must have a selection of subfields. Did you mean 'site { ... }'?" and "Field 'name' must not have a selection since type 'String!' has no subfields." Objects need a sub-selection; scalars can't have one.</p>
+<p class="why"><a href="https://spec.graphql.org/draft/#sec-Leaf-Field-Selections" target="_blank" rel="noopener">Leaf Field Selections</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<h2 id="gap">Gap labs</h2>
+
+<div class="q">
+<p class="tag"><span>Q11</span> · Gap 2.4.a (Dec 15) · 2.4.a, 5.3 · exam pins</p>
+<p>A client sends <code>initialize</code> with no token. Response? Next two fetches (URLs)? What in the first can trip a strict client?</p>
+<pre><code>auth = RemoteAuthProvider(
+    token_verifier=StaticTokenVerifier(tokens={...}, required_scopes=["netinv:read"]),
+    authorization_servers=["http://127.0.0.1:9000"],
+    base_url="http://127.0.0.1:8000")
+mcp = FastMCP("netinv", auth=auth)             # fastmcp 3.2.4, HTTP on /mcp</code></pre>
+<details><summary>Answer</summary>
+<p>401, <code>WWW-Authenticate: Bearer error="invalid_token", …, resource_metadata="http://127.0.0.1:8000/.well-known/oauth-protected-resource/mcp"</code>. Then that resource metadata (RFC 9728), then <code>http://127.0.0.1:9000/.well-known/oauth-authorization-server</code> (RFC 8414). Trap: metadata lists <code>"http://127.0.0.1:9000/"</code>; the issuer must be identical, and the mcp 2.3.0 client refused this on Dec 15.</p>
+<p class="why"><a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization" target="_blank" rel="noopener">MCP Authorization 2025-11-25</a><span class="b v">✅</span> · <a href="https://gofastmcp.com/docs/v3/servers/auth/remote-oauth" target="_blank" rel="noopener">FastMCP v3 Remote OAuth</a><span class="b v">✅</span> · <a href="https://www.rfc-editor.org/rfc/rfc8414.html#section-3.3" target="_blank" rel="noopener">RFC 8414 §3.3</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<div class="q">
+<p class="tag"><span>Q12</span> · Gap 3.1-fmc (Dec 10) · 3.1</p>
+<p>The objects report shows 25 of 60 rows, values blank. Which parameters fix each, the page ceiling, and GETs needed?</p>
+<details><summary>Answer</summary>
+<p>Default page is 25: loop <code>offset</code>/<code>limit</code>, limit up to 1000, so one GET. <code>expanded=true</code> returns full objects instead of references.</p>
+<p class="why"><a href="https://www.cisco.com/c/en/us/td/docs/security/firepower/10-0/API/REST/firepower_management_center_rest_api_quick_start_guide_10_0/Objects_In_The_REST_API.html" target="_blank" rel="noopener">FMC 10.0 Objects in the REST API</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<h2 id="pass2">Pass 2 self-check</h2>
+<div class="checks">
+<label><input type="checkbox" id="p2-23">Task 2.3: Q1–Q3 are bugs in your committed code</label>
+<label><input type="checkbox" id="p2-22">Task 2.2: Q4, validate on write, POST not GET</label>
+<label><input type="checkbox" id="p2-21">Task 2.1: Q5, second converter miss</label>
+<label><input type="checkbox" id="p2-1x">Tasks 1.2–1.5 if Q6–Q9 missed</label>
+<label><input type="checkbox" id="p2-log">Add Done dates to the tracker</label>
+</div>
+
+<footer id="audit">
+<p><b>Links:</b> 19 ✅ · 0 🔎 · 0 removed</p>
+<p class="warn">⚠ Unverified: wording on Python 3.13.9 (ran 3.13.18); Q10 on NetBox 4.5.8; Q11 with the mcp 1.27.1 client; Q12 on a live FMC.</p>
+<p><b>Next:</b> Tue Dec 22, 2.4.b MCP elicitations on fastmcp 3.2.4 (3.1-splunk if WB Ch 2 is done).</p>
+</footer>
+</div>

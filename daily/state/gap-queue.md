@@ -3,6 +3,8 @@
 Edit freely: reorder lines, prefix `!` to run next, add `weak:` to a done unit to repeat it, mark `covered by workbook` to skip.
 Format: `- [ ] <unit> | <topic> | <task mode> | prereq: <workbook chapters>`
 
+Pins (2026-12-18, v1.2 package list published): MCP units build on fastmcp 3.2.4 / mcp 1.27.1, protocol 2025-11-25. 2.4-core and 2.4.a were built on mcp 2.3.0 / spec 2026-07-28; add `weak:` to either to get a FastMCP 3 re-run.
+
 ## Queue
 
 - [x] 2.4-core | MCP server fundamentals: tools, resources, structured inputs/outputs (2.4.e) | Build | prereq: WB Ch 2 | done 2026-12-08 (ran with Ch 2 at 4/7 + JSON Schema primer)
