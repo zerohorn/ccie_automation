@@ -113,3 +113,9 @@ GET /myapi/Matt?country=USA
 
 Python
 @api.route("myapi/<name>)
+
+### 2b OpenAPI Specifications
+Flask-restx ==> API Server ==> Documentation ==> Client Code
+OpenAPI Specifications ==> API Server, Documentation, Client Code
+YAML, or JSON
+

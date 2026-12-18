@@ -1,0 +1,80 @@
+openapi: 3.0.0
+info: 
+  title: Devnet fireall rules API
+  description: API to manage and track firewall rules
+  version: "1.0"
+servers:
+  - url: 'http://api.myfirewalls.local/v1'
+paths:
+  /firewall/rules:
+    get:
+      summary: Get all firewall rules
+      responses: 
+        '200':
+          description: A list of firewall rules
+          content: 
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FirewallRules'
+    post:
+      summary: Create a new firewall rule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                $ref: '#/components/schemas/FirewallRules'
+      responses:
+         '201':
+           description: Firewall rule created
+  /firewall/rules/{rule_id}/hits:
+    get:
+      summary: Get hit count for a firewall rule_id
+      parameters:
+        - name: rule_id
+          in: paths
+          required: true
+          description: The ID of the firewall rule
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Hit count for the firewall rule
+          content: 
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  rule_id:
+                    type: string
+                    description: The ID of the firewall rule
+                  hitcount:
+                    type: integer
+                    description: Hit Count for the firewall rule
+
+components: 
+  schemas:
+    FirewallRules:
+      rule_id:
+        type: string
+        description: Unique Identifier
+      action:
+        type: string
+        description: Action taken
+        enum:
+          - alllow
+          - deny
+          - log
+      source:
+        type: string
+        description: Source IP Address
+      destination:
+        type: string
+        description: Destination IP Address
+      port:
+        type: integer
+        description: Destination Port Number
