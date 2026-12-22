@@ -11,7 +11,7 @@ Pins (2026-12-18, v1.2 package list published): MCP units build on fastmcp 3.2.4
 - [x] 3.1-fmc | Secure Firewall Management Center API scripts | Modify/Troubleshoot | prereq: WB Ch 1-2 | done 2026-12-10 (ran with Ch 2 at 4/7 + OpenAPI primer)
 - [x] 2.4.a | MCP authentication and authorization | Build | prereq: 2.4-core | done 2026-12-15
 - [ ] 3.1-splunk | Splunk Enterprise REST API and HEC scripts | Modify/Troubleshoot | prereq: WB Ch 1-2
-- [ ] 2.4.b | MCP elicitations | Build | prereq: 2.4-core
+- [x] 2.4.b | MCP elicitations | Build | prereq: 2.4-core | done 2026-12-22 (first MCP lab on fastmcp 3.2.4 / mcp 1.27.1)
 - [ ] 1.5 | Diagnose automation issues: long-running tasks, authN/authZ, connection limits, control/data-plane impact | Troubleshoot/Diagnose | prereq: WB Ch 7
 - [ ] 2.4.c | MCP logging and auditing of activity | Build/Modify | prereq: 2.4-core
 - [ ] 3.1-sdwan | Catalyst SD-WAN Manager API scripts | Modify/Troubleshoot | prereq: WB Ch 1-2

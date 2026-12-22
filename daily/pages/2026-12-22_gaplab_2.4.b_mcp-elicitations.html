@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP elicitations lab</title>
+<meta name="claude:search" content="Hands-on lab page for CCIE Automation v1.2 topic 2.4.b: MCP elicitations on FastMCP 3.2.4 and protocol 2025-11-25. Five timed build tasks (confirmation, missing-parameter form, multi-select, a terminal client handler, Streamable HTTP), collapsed hints and solutions, two diagrams, recall questions and verified links.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE: a lab workbook page, terse and exact
+   IDEA: the server stops mid-call and asks a person
+   PICTURE: the question's path, server to client to user and back
+   COLOUR: same system as the 2.4-core and 2.4.a pages (stone, ink, brick; night #171513)
+   TYPE: system sans, heavy titles, monospace for code only
+   LAYOUT: title + facts grid, then one reading column at 860px */
+:root{--bg:#e7e4df;--panel:#ffffff;--ink:#141210;--muted:#57524b;--rule:#c9c4bc;--accent:#c8371e;--accent-soft:#f3d6cf;--on-accent:#ffffff;--code:#f4f2ee;--ok:#1f6f43;--warn:#8a5a00;--blue:#1d4f91;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--on-accent:#171513;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--blue:#8db8f0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--on-accent:#171513;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--blue:#8db8f0;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:11}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ink);color:var(--bg)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:2px 16px;padding-block:8px;font-size:14px}
+nav.toc a{color:var(--bg);text-decoration:none;font-weight:600}
+nav.toc a:hover,nav.toc a:focus-visible{text-decoration:underline}
+header{padding-block:26px 6px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:38px 0 12px;font-weight:800;scroll-margin-top:60px}
+h3{font-size:19px;margin:0 0 6px;line-height:1.2}
+h4{font-size:15px;margin:14px 0 4px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 14px}
+.meta div{padding:8px 10px 8px 0;font-size:14px}
+.meta b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.topic{background:var(--panel);border-left:6px solid var(--accent);padding:12px 16px;margin:0 0 12px;font-size:15px}
+.note{font-size:14px;color:var(--muted)}
+ul.tight{margin:8px 0;padding-left:20px}
+ul.tight li{margin:4px 0}
+.fig{background:var(--panel);border:1px solid var(--rule);padding:14px;margin:12px 0}
+.fig svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+.fig figcaption,.fig .cap{font-size:14px;color:var(--muted);margin-top:8px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+svg .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel)}
+th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--ink);font-size:13.5px}
+td code{font-size:13px}
+.task{background:var(--panel);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:14px 16px;margin:0 0 18px}
+.task .tb{float:right;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;margin-left:10px}
+.task h4{color:var(--muted);font-size:13.5px;margin:14px 0 4px}
+.task p{margin:6px 0}
+pre{background:var(--code);border:1px solid var(--rule);padding:10px 12px;overflow-x:auto;font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal;font-size:inherit}
+details{margin-top:10px;border-top:1px dashed var(--rule);padding-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:28px}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.checks{background:var(--panel);border:1px solid var(--rule);padding:4px 16px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--rule);font-size:15px}
+.checks label:first-child{border-top:0}
+.checks input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.q{background:var(--panel);border:1px solid var(--rule);padding:12px 16px;margin:0 0 12px}
+.q .tag{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 4px}
+.q p{margin:4px 0}
+.why{color:var(--muted);font-size:15px}
+a{color:var(--accent)}
+.b{display:inline-block;font-size:12px;font-weight:700;padding:0 5px;margin-left:4px;border:1px solid currentColor;border-radius:3px;white-space:nowrap;vertical-align:1px;text-decoration:none}
+.b.v{color:var(--ok)}
+.b.i{color:var(--warn)}
+.warn{color:var(--warn);font-weight:600}
+.links h3{font-size:16px;margin:14px 0 4px}
+.links ul{margin:0;padding-left:20px}
+.links li{margin:5px 0}
+footer{margin:36px 0 0;padding-block:16px 40px;border-top:2px solid var(--ink);font-size:14px}
+footer p{margin:6px 0}
+.s-panel{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}
+.s-ink{fill:var(--ink)}
+.s-bg{fill:var(--bg)}
+.s-muted{fill:var(--muted)}
+.s-acc{fill:var(--accent)}
+.s-onacc{fill:var(--on-accent)}
+.s-soft{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.s-line{stroke:var(--ink);stroke-width:2;fill:none}
+.s-arrow{fill:var(--ink)}
+.s-code{fill:var(--code);stroke:var(--rule);stroke-width:1.5}
+@media (max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.task .tb{float:none;display:block;margin:0 0 4px}}
+.add{color:var(--ok)}
+.del{color:var(--accent)}
+.hunk{color:var(--blue)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 8px 3px 8.2em;font-size:14px}.stack td::before{content:attr(data-l);float:left;width:7.4em;margin-left:-7.6em;color:var(--muted);font-weight:600;font-size:13px}}
+.s-dash{stroke:var(--rule);stroke-width:2;stroke-dasharray:4 4;fill:none}
+.s-mline{stroke:var(--muted);stroke-width:2;fill:none}
+.s-aline{stroke:var(--accent);stroke-width:2.5;fill:none}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="Contents"><div class="wrap"><a href="#snap">Snapshot</a><a href="#fit">Fit</a><a href="#concepts">Concepts</a><a href="#setup">Setup</a><a href="#tasks">Tasks</a><a href="#speed">Speed</a><a href="#recall">Recall</a><a href="#deeper">Deeper</a><a href="#audit">Audit</a></div></nav>
+
+<div class="wrap">
+<header>
+<h1>MCP elicitations: ask the user before you act</h1>
+<div class="meta">
+<div><b>Date</b>Tuesday 22 December 2026</div>
+<div><b>Domain</b>2.0 Infrastructure as Code (30%)</div>
+<div><b>Task mode</b>Build</div>
+<div><b>Time box</b>63 min + 15 min stretch</div>
+<div><b>Platform</b>Candidate Workstation, fastmcp 3.2.4, mcp 1.27.1, protocol 2025-11-25. No devices</div>
+<div><b>Queue</b>Gap unit 5 of 14 (2.4.b)</div>
+</div>
+<div class="topic"><b>2.4</b> Create Python based Model Context Protocol (MCP) servers that include the following capabilities to enable Large Language Models (LLMs) to integrate with network automation systems: <b>2.4.b Elicitations.</b></div>
+<p class="note">Wording from the exam topics PDF in <code>reference/</code>. First MCP lab on the v1.2 exam pins (the 8 and 15 Dec labs used mcp 2.3.0).</p>
+</header>
+
+<section id="snap">
+<h2>Mental snapshot</h2>
+<ul class="tight">
+<li>Elicitation lets the <b>server ask the user</b>, through the client, in the middle of a tool call. The user answers, not the model.</li>
+<li>The server sends <code>elicitation/create</code>. The user answers with one of three actions: <b>accept</b> (with content), <b>decline</b> or <b>cancel</b>.</li>
+<li><b>Form mode</b> sends a flat schema: string, number, boolean, enum. <b>URL mode</b> sends a link for anything secret.</li>
+<li>Never ask for a password, API key or token in a form. The spec says MUST NOT.</li>
+<li>FastMCP 3.2.4: <code>await ctx.elicit(message, response_type=...)</code> builds the schema and returns a typed result.</li>
+<li>Three things the SDK leaves to you: checking the client's capability, a timeout, and checking multi-select answers.</li>
+<li>Over HTTP it needs a stateful session and an SSE response. <code>stateless_http</code> or <code>json_response</code> breaks it.</li>
+</ul>
+</section>
+
+<section id="fit">
+<h2>Where this fits</h2>
+<figure class="fig">
+<svg viewBox="0 0 440 560" role="img" aria-label="Blueprint 2.4 MCP servers has five parts: a authentication and authorization (done 15 December), b elicitations (today), c logging, d metadata, e structured data (done 8 December). Tool chain: the MCP host and client (ask.py or check.py) sends tools/call to the vlanops server. The server sends elicitation/create back to the client, the client asks the user, sends the answer back, and the server changes inventory.json only after an accept.">
+<text x="0" y="16" class="s-muted" font-size="15" font-weight="700">Blueprint</text>
+<rect x="0" y="26" width="440" height="40" class="s-ink"/>
+<text x="14" y="52" class="s-bg" font-size="16" font-weight="700">2.4 Python MCP servers</text>
+<rect x="0" y="74" width="128" height="26" class="s-soft"/><text x="64" y="92" text-anchor="middle" class="s-ink" font-size="14">a authN/Z ✓</text>
+<rect x="136" y="74" width="168" height="58" class="s-acc"/><text x="220" y="98" text-anchor="middle" class="s-onacc" font-size="15" font-weight="700">b · elicitations</text><text x="220" y="119" text-anchor="middle" class="s-onacc" font-size="14">today</text>
+<rect x="312" y="74" width="128" height="26" class="s-panel"/><text x="376" y="92" text-anchor="middle" class="s-ink" font-size="14">c logging</text>
+<rect x="0" y="106" width="128" height="26" class="s-panel"/><text x="64" y="124" text-anchor="middle" class="s-ink" font-size="14">d metadata</text>
+<rect x="312" y="106" width="128" height="26" class="s-soft"/><text x="376" y="124" text-anchor="middle" class="s-ink" font-size="14">e structured ✓</text>
+<text x="0" y="156" class="s-muted" font-size="14">Same idea as 1.6: a person approves what the model may change</text>
+<text x="0" y="196" class="s-muted" font-size="15" font-weight="700">Tool chain in this lab</text>
+<rect x="0" y="208" width="120" height="52" class="s-panel"/><text x="14" y="231" class="s-ink" font-size="15" font-weight="700">User</text><text x="14" y="250" class="s-muted" font-size="13">yes, no, picks</text>
+<path d="M124 234 H166" class="s-line"/><path d="M162 228 L172 234 L162 240 Z" class="s-arrow"/><path d="M132 228 L122 234 L132 240 Z" class="s-arrow"/><text x="146" y="224" text-anchor="middle" class="s-muted" font-size="13">3</text>
+<rect x="172" y="208" width="268" height="52" class="s-panel"/><text x="186" y="231" class="s-ink" font-size="15" font-weight="700">MCP host + client</text><text x="186" y="250" class="s-muted mono" font-size="13">ask.py · check.py</text>
+<path d="M220 260 V322" class="s-line"/><path d="M214 318 L220 330 L226 318 Z" class="s-arrow"/><text x="230" y="300" class="s-muted" font-size="13">1</text>
+<path d="M305 330 V268" class="s-line"/><path d="M299 272 L305 260 L311 272 Z" class="s-arrow"/><text x="315" y="300" class="s-muted" font-size="13">2</text>
+<path d="M390 260 V322" class="s-line"/><path d="M384 318 L390 330 L396 318 Z" class="s-arrow"/><text x="400" y="300" class="s-muted" font-size="13">4</text>
+<rect x="172" y="330" width="268" height="52" class="s-soft"/><text x="186" y="353" class="s-ink" font-size="15" font-weight="700">vlanops MCP server</text><text x="186" y="372" class="s-muted mono" font-size="13">server.py · fastmcp 3.2.4</text>
+<text x="0" y="350" class="s-muted" font-size="13">The LLM picks the tool.</text><text x="0" y="368" class="s-muted" font-size="13">The user answers</text><text x="0" y="386" class="s-muted" font-size="13">the question.</text>
+<path d="M305 382 V438" class="s-line"/><path d="M299 434 L305 446 L311 434 Z" class="s-arrow"/><text x="315" y="416" class="s-muted" font-size="13">5</text>
+<rect x="172" y="446" width="268" height="46" class="s-panel"/><text x="186" y="467" class="s-ink" font-size="15" font-weight="700">inventory.json</text><text x="186" y="484" class="s-muted" font-size="13">stands in for the switches</text>
+<text x="0" y="522" class="s-muted" font-size="14">1 tools/call · 2 elicitation/create (form or URL)</text>
+<text x="0" y="542" class="s-muted" font-size="14">3 user answers · 4 accept / decline / cancel · 5 change</text>
+</svg>
+<figcaption>The question goes server → client → user. In this lab the model sees only the tool result.</figcaption>
+</figure>
+</section>
+
+<section id="concepts">
+<h2>Concepts to exam depth</h2>
+<h3>L1 · What it is for</h3>
+<p>The model decides when to call a tool. Elicitation puts a person inside that call to confirm a change, supply a missing parameter or pick from live data. It is <i>nested</i>: it only exists while a request is in flight.</p>
+<h3>L2 · How it moves</h3>
+<ul class="tight">
+<li><b>Capability.</b> At <code>initialize</code> the client declares <code>"elicitation": {"form": {}, "url": {}}</code>. An empty object means form only. The server MUST NOT send a mode the client didn't declare.</li>
+<li><b>Request.</b> <code>elicitation/create</code> is a JSON-RPC request with its own <code>id</code>. On stdio it shares the pipe. On Streamable HTTP it is an SSE event on the tool call's response stream.</li>
+<li><b>Answer.</b> A JSON-RPC result: <code>{"action": "accept", "content": {...}}</code>, or <code>decline</code> or <code>cancel</code> with no content. Over HTTP it is a separate POST that gets <code>202</code>.</li>
+<li><b>Meaning.</b> Decline is a deliberate no: offer something else. Cancel is a dismissal: asking later is fair. Tell the model which.</li>
+</ul>
+<figure class="fig">
+<svg viewBox="0 0 440 466" role="img" aria-label="Sequence over Streamable HTTP. 1: the client POSTs tools/call with id 2 and gets a 200 event stream that stays open. 2: the server sends elicitation/create with id 0 on that stream. 3: the user answers. 4: the client POSTs the result for id 0 and gets 202 with no body. 5: the server sends the tool result for id 2 on the first stream and closes it. With json_response there is no stream at step 2. With stateless_http the POST at step 4 lands in a fresh session.">
+<rect x="20" y="8" width="140" height="36" class="s-ink"/><text x="90" y="31" text-anchor="middle" class="s-bg" font-size="15" font-weight="700">MCP client</text>
+<rect x="280" y="8" width="140" height="36" class="s-ink"/><text x="350" y="31" text-anchor="middle" class="s-bg" font-size="15" font-weight="700">vlanops (HTTP)</text>
+<path d="M90 44 V352" class="s-dash"/>
+<path d="M350 44 V352" class="s-dash"/>
+<text x="220" y="80" text-anchor="middle" class="s-ink mono" font-size="13">1 POST tools/call id 2</text>
+<path d="M90 90 H340" class="s-line"/><path d="M336 84 L348 90 L336 96 Z" class="s-arrow"/>
+<text x="220" y="118" text-anchor="middle" class="s-muted mono" font-size="13">200 text/event-stream</text>
+<path d="M350 128 H100" class="s-mline"/><path d="M104 122 L92 128 L104 134 Z" class="s-muted"/>
+<text x="220" y="160" text-anchor="middle" class="s-acc mono" font-size="13" font-weight="700">2 SSE: elicitation/create id 0</text>
+<path d="M350 170 H100" class="s-aline"/><path d="M104 164 L92 170 L104 176 Z" class="s-acc"/>
+<rect x="20" y="186" width="140" height="34" class="s-soft"/><text x="90" y="208" text-anchor="middle" class="s-ink" font-size="14">3 user answers</text>
+<text x="220" y="246" text-anchor="middle" class="s-ink mono" font-size="13">4 POST result id 0: accept</text>
+<path d="M90 256 H340" class="s-line"/><path d="M336 250 L348 256 L336 262 Z" class="s-arrow"/>
+<text x="220" y="284" text-anchor="middle" class="s-muted mono" font-size="13">202, no body</text>
+<path d="M350 294 H100" class="s-mline"/><path d="M104 288 L92 294 L104 300 Z" class="s-muted"/>
+<text x="220" y="326" text-anchor="middle" class="s-ink mono" font-size="13">5 SSE: result id 2, stream ends</text>
+<path d="M350 336 H100" class="s-line"/><path d="M104 330 L92 336 L104 342 Z" class="s-arrow"/>
+<rect x="0" y="366" width="440" height="96" class="s-code"/>
+<text x="12" y="389" class="s-ink" font-size="14"><tspan font-weight="700">json_response=True:</tspan> no stream at 2, so</text>
+<text x="12" y="408" class="s-ink" font-size="14">the request never reaches the client.</text>
+<text x="12" y="433" class="s-ink" font-size="14"><tspan font-weight="700">stateless_http=True:</tspan> 4 lands in a fresh</text>
+<text x="12" y="452" class="s-ink" font-size="14">session ("unknown request ID"); the call hangs.</text>
+</svg>
+<figcaption>Captured with curl against the solution server (Task 5 has the raw lines). Over stdio the same messages share one pipe.</figcaption>
+</figure>
+<h3>L3 · Exam detail</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>Form mode</th><th>URL mode (new in 2025-11-25)</th></tr></thead>
+<tbody>
+<tr><td data-l="Request has">Request has</td><td data-l="Form"><code>message</code>, <code>requestedSchema</code> (flat object)</td><td data-l="URL"><code>message</code>, <code>url</code>, <code>elicitationId</code></td></tr>
+<tr><td data-l="Client sees">Client sees</td><td data-l="Form">The data: it comes back in <code>content</code></td><td data-l="URL">Only the URL. The user types into the page</td></tr>
+<tr><td data-l="accept means">accept means</td><td data-l="Form">The user submitted the data</td><td data-l="URL">The user agreed to open the page. Not "done"</td></tr>
+<tr><td data-l="Use for">Use for</td><td data-l="Form">Confirmations, missing parameters, choices</td><td data-l="URL">Credentials, third-party OAuth, payments</td></tr>
+<tr><td data-l="Never">Never</td><td data-l="Form">Passwords, API keys, access tokens</td><td data-l="URL">PII or credentials in the URL, pre-authenticated links, logging the user in to your own server</td></tr>
+<tr><td data-l="Done signal">Done signal</td><td data-l="Form">The answer itself</td><td data-l="URL">Optional <code>notifications/elicitation/complete</code>, or error -32042 then a retry</td></tr>
+<tr><td data-l="fastmcp 3.2.4">fastmcp 3.2.4</td><td data-l="Form"><code>ctx.elicit(...)</code></td><td data-l="URL"><code>ctx.session.elicit_url(...)</code>, no <code>ctx</code> wrapper</td></tr>
+</tbody></table></div>
+<ul class="tight">
+<li>Schema subset: string (<code>minLength</code>, <code>maxLength</code>, <code>pattern</code>, <code>format</code> email, uri, date, date-time), number or integer (<code>minimum</code>, <code>maximum</code>), boolean, and four enum shapes: single or multi, with or without titles. Every primitive may carry a <code>default</code>.</li>
+<li>Versions: elicitation arrived in 2025-06-18. URL mode, titled and multi-select enums and defaults came in 2025-11-25, the exam protocol.</li>
+<li>Elicitation state MUST NOT be keyed on the session ID alone. Use the <code>sub</code> from MCP authorization.</li>
+</ul>
+</section>
+
+<section id="setup">
+<h2>Lab setup</h2>
+<div class="checks">
+<label><input type="checkbox"><span>Repo pulled: <code>cd ~/ccie_automation &amp;&amp; git pull</code>, then <code>cd daily/labs/2026-12-22_2.4.b</code></span></label>
+<label><input type="checkbox"><span><code>fastmcp version</code> shows FastMCP 3.2.4 and MCP 1.27.1. If not: <code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -r requirements.txt</code></span></label>
+<label><input type="checkbox"><span><code>python check.py</code> runs and ends with <code>0/19 passed</code></span></label>
+<label><input type="checkbox"><span>Two terminals for Task 5. Port 8000 free on <code>127.0.0.1</code></span></label>
+</div>
+<p class="note">No CML or dCloud today. <code>inventory.json</code> stands in for the HORNLAB01 access switches and lives in memory, so each run starts clean. <code>check.py</code> plays the user.</p>
+</section>
+
+<section id="tasks">
+<h2>Tasks</h2>
+
+<div class="task" id="t1">
+<span class="tb">15 min</span>
+<h3>Task 1 · Confirm before <code>delete_vlan</code></h3>
+<h4>Requirement</h4>
+<ul class="tight">
+<li>Before deleting, ask with one boolean field titled <code>Delete this VLAN?</code>. The message names the VLAN ID and name, the site, every affected switch and the number of access ports using it.</li>
+<li>accept + yes → delete, <code>applied</code>. accept + no → <code>no_change</code>. decline → <code>declined</code>. cancel → <code>cancelled</code>. Each <code>detail</code> tells the model whether it may retry.</li>
+<li>No answer within <code>ASK_TIMEOUT</code> counts as cancel.</li>
+<li>A client that didn't declare elicitation gets your own <code>ToolError</code> before anything is sent. An unknown VLAN fails before asking.</li>
+</ul>
+<h4>Reference</h4>
+<ul class="tight">
+<li><code>await ctx.elicit(msg, response_type=bool, response_title="...")</code> sends <code>{"properties": {"value": {"title": "...", "type": "boolean"}}, "required": ["value"], ...}</code>. FastMCP unwraps <code>data</code> to <code>True</code> or <code>False</code>.</li>
+<li>Results are <code>AcceptedElicitation(data=...)</code>, <code>DeclinedElicitation()</code> and <code>CancelledElicitation()</code> from <code>fastmcp.server.elicitation</code>. They work in <code>match</code>.</li>
+<li><code>response_type=None</code> (still on the docs page) sends <code>{"type": "object", "properties": {}}</code> and raises <code>FastMCPDeprecationWarning</code> on 3.2.4.</li>
+<li>A client with a handler declares <code>{"elicitation": {"form": {}, "url": {}}}</code>. A client without one declares nothing. <b>The server still sent <code>elicitation/create</code> to it</b> (tested with curl). The tool then failed with <code>Error calling tool 'x': Elicitation not supported</code>. The check is <code>ctx.session.check_client_capability(ClientCapabilities(elicitation=ElicitationCapability()))</code>.</li>
+<li>No default timeout: an unanswered request waits forever. <code>asyncio.timeout()</code> around <code>ctx.elicit</code> gave up at 1.0 s and the session stayed usable.</li>
+</ul>
+<h4>Docs</h4>
+<p><a href="https://gofastmcp.com/docs/v3/servers/elicitation" target="_blank" rel="noopener">FastMCP v3: User Elicitation</a><span class="b v">✅</span> · <a href="https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation#response-actions" target="_blank" rel="noopener">Spec 2025-11-25: Response actions</a><span class="b v">✅</span> · <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle#capability-negotiation" target="_blank" rel="noopener">Lifecycle: capability negotiation</a><span class="b v">✅</span></p>
+<h4>Verification</h4>
+<pre><code>python check.py 1
+# 8 PASS lines, then: 8/8 passed
+# The no-answer scenario takes about 3 s: the mcp client runs its handler
+# inside its receive loop, so it sees the tool result only when the handler returns.</code></pre>
+<details><summary>Hint</summary><p>Gate first, then ask. Use one <code>match</code> with four cases. <code>case AcceptedElicitation(data=True)</code> has to come before the plain <code>case AcceptedElicitation()</code>.</p></details>
+<details><summary>Solution</summary>
+<pre data-sol="server"><code>def require_elicitation(ctx: Context) -&gt; None:
+    """Refuse before asking if the client never declared elicitation."""
+    can_ask = ctx.session.check_client_capability(
+        ClientCapabilities(elicitation=ElicitationCapability())
+    )
+    if not can_ask:
+        raise ToolError(
+            "This change needs the user's confirmation, but this client "
+            "cannot ask the user (no elicitation capability). No change made."
+        )
+
+
+async def ask(ctx: Context, message: str, response_type, **kwargs):
+    """ctx.elicit with a deadline. No answer in time counts as cancel."""
+    try:
+        async with asyncio.timeout(ASK_TIMEOUT):
+            return await ctx.elicit(message, response_type=response_type, **kwargs)
+    except TimeoutError:
+        return CancelledElicitation()
+
+
+@mcp.tool
+async def delete_vlan(vlan_id: int, site: Site, ctx: Context) -&gt; ChangeResult:
+    """Delete a VLAN from every switch at a site. Asks the user first."""
+    targets = [s for s in switches_at(site) if str(vlan_id) in s["vlans"]]
+    if not targets:
+        raise ToolError(f"VLAN {vlan_id} does not exist at {site}. No change made.")
+    require_elicitation(ctx)
+    names = [s["name"] for s in targets]
+    vname = targets[0]["vlans"][str(vlan_id)]
+    ports = sum(p["vlan"] == vlan_id for s in targets for p in s["ports"])
+    answer = await ask(
+        ctx,
+        f"Delete VLAN {vlan_id} ({vname}) at {site} from {len(names)} switch(es): "
+        f"{', '.join(names)}. {ports} access port(s) use it.",
+        bool,
+        response_title="Delete this VLAN?",
+    )
+    match answer:
+        case AcceptedElicitation(data=True):
+            for s in targets:
+                del s["vlans"][str(vlan_id)]
+            return ChangeResult(status="applied", detail=f"VLAN {vlan_id} deleted.", switches=names)
+        case AcceptedElicitation():
+            return ChangeResult(status="no_change", detail="User answered no. Do not retry.", switches=names)
+        case DeclinedElicitation():
+            return ChangeResult(status="declined", detail="User declined. Do not retry.")
+        case CancelledElicitation():
+            return ChangeResult(status="cancelled", detail="No answer. Ask the user before retrying.")
+    raise ToolError("Unexpected elicitation result")</code></pre>
+</details>
+</div>
+
+<div class="task" id="t2">
+<span class="tb">15 min</span>
+<h3>Task 2 · Ask for missing <code>add_vlan</code> details</h3>
+<h4>Requirement</h4>
+<ul class="tight">
+<li>With a <code>name</code> argument: apply, no elicitation.</li>
+<li>Without one: send the form <code>VlanDetails</code>. <code>name</code> is required (letters, digits, <code>-</code> or <code>_</code>, at most 32). <code>description</code> defaults to <code>""</code> and <code>voice</code> defaults to false.</li>
+<li>Check the answer on the server. If it's invalid, ask once more. A second invalid answer gives a <code>ToolError</code> and no change.</li>
+<li>Decline or cancel → that status. An existing VLAN fails before asking.</li>
+</ul>
+<h4>Reference</h4>
+<ul class="tight">
+<li>A Pydantic model becomes a flat object schema. <code>pattern</code>, <code>maxLength</code> and <code>default</code> are kept, and only fields without a default go into <code>required</code>.</li>
+<li>FastMCP refuses other shapes before sending: a <code>list[str]</code> field ("arrays are only allowed when items are enums") or a nested model ("contains a reference '#/$defs/Inner'"). The model reads <code>Error calling tool '&lt;name&gt;': ...</code>.</li>
+<li>The dataclass FastMCP builds on the client does not enforce <code>pattern</code>: it happily built <code>name='bad name!'</code>. The server checks the answer with Pydantic and raises <code>pydantic.ValidationError</code> out of <code>ctx.elicit</code>. If you don't catch it, the client reads the raw Pydantic text.</li>
+</ul>
+<h4>Docs</h4>
+<p><a href="https://gofastmcp.com/docs/v3/servers/elicitation#default-values" target="_blank" rel="noopener">FastMCP v3: Default Values</a><span class="b v">✅</span> · <a href="https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation#requested-schema" target="_blank" rel="noopener">Spec 2025-11-25: Requested Schema</a><span class="b v">✅</span></p>
+<h4>Verification</h4>
+<pre><code>python check.py 2          # 6/6 passed
+python check.py 2 --show   # prints each elicitation/create; look at "required" and "default"</code></pre>
+<details><summary>Hint</summary><p>Catch <code>ValidationError</code> around the <code>ask()</code> call inside a two-pass <code>for</code> loop. Keep <code>require_elicitation()</code> inside the <code>if name is None</code> branch, so a client that passes the name works without elicitation.</p></details>
+<details><summary>Solution</summary>
+<pre data-sol="server"><code>class VlanDetails(BaseModel):
+    name: VlanName = Field(description="Letters, digits, - or _ (max 32)")
+    description: str = Field(default="", max_length=80, description="Optional")
+    voice: bool = Field(default=False, description="Voice VLAN?")
+
+
+@mcp.tool
+async def add_vlan(
+    vlan_id: Annotated[int, Field(ge=2, le=4094)],
+    site: Site,
+    ctx: Context,
+    name: VlanName | None = None,
+) -&gt; ChangeResult:
+    """Add a VLAN to every switch at a site. Asks for a name if none is given."""
+    targets = switches_at(site)
+    if any(str(vlan_id) in s["vlans"] for s in targets):
+        raise ToolError(f"VLAN {vlan_id} already exists at {site}. No change made.")
+    extra = ""
+    if name is None:
+        require_elicitation(ctx)
+        for attempt in (1, 2):
+            try:
+                answer = await ask(ctx, f"New VLAN {vlan_id} at {site}: enter its details.", VlanDetails)
+                break
+            except ValidationError as exc:
+                if attempt == 2:
+                    raise ToolError(
+                        f"Invalid VLAN details twice ({exc.errors()[0]['msg']}). No change made."
+                    ) from exc
+        if isinstance(answer, DeclinedElicitation):
+            return ChangeResult(status="declined", detail="User declined. Do not retry.")
+        if isinstance(answer, CancelledElicitation):
+            return ChangeResult(status="cancelled", detail="No answer. Ask the user before retrying.")
+        name = answer.data.name
+        extra = f" description={answer.data.description!r} voice={answer.data.voice}"
+    for s in targets:
+        s["vlans"][str(vlan_id)] = name
+    return ChangeResult(
+        status="applied",
+        detail=f"VLAN {vlan_id} {name} added.{extra}",
+        switches=[s["name"] for s in targets],
+    )</code></pre>
+</details>
+</div>
+
+<div class="task" id="t3">
+<span class="tb">10 min</span>
+<h3>Task 3 · Pick ports to shut (multi-select)</h3>
+<h4>Requirement</h4>
+<ul class="tight">
+<li><code>shutdown_ports(switch)</code> offers only ports that are up and aren't uplinks (<code>desc</code> starts with <code>uplink</code>). Each choice is titled like <code>Gi1/0/1  desk-101  (VLAN 10)</code>, and the field is titled <code>Ports to shut</code>.</li>
+<li>Pick nothing → <code>no_change</code>. Any value you didn't offer → <code>ToolError</code>, nothing shut. An unknown switch fails before asking.</li>
+</ul>
+<h4>Reference</h4>
+<ul class="tight">
+<li><code>response_type=[{"Gi1/0/1": {"title": "..."}}]</code> (a list holding a dict) sends <code>{"type": "array", "items": {"anyOf": [{"const": "Gi1/0/1", "title": "..."}]}}</code>. <code>[["a", "b"]]</code> sends <code>items.enum</code>. Either way <code>data</code> is a list of keys.</li>
+<li>Single choice: <code>["hq", "dc1"]</code> sends <code>{"type": "string", "enum": [...]}</code>.</li>
+<li><b>FastMCP checks single-select and <code>list[Literal[...]]</code> answers, but not the multi-select shorthand.</b> A client that returned <code>["Gi1/0/24"]</code>, which was never offered, got <code>AcceptedElicitation(data=['Gi1/0/24'])</code>. Options built from live data need the shorthand, so check the answer yourself.</li>
+<li><code>response_title</code> labels the wrapped field. It worked on 3.2.4, though the docs mark it "New in version 3.3.0".</li>
+</ul>
+<h4>Docs</h4>
+<p><a href="https://gofastmcp.com/docs/v3/servers/elicitation#multi-select" target="_blank" rel="noopener">FastMCP v3: Multi-Select</a><span class="b v">✅</span> · <a href="https://gofastmcp.com/docs/v3/servers/elicitation#titled-options" target="_blank" rel="noopener">FastMCP v3: Titled Options</a><span class="b v">✅</span></p>
+<h4>Verification</h4>
+<pre><code>python check.py 3          # 5/5 passed, including "client returns the uplink (not offered)"</code></pre>
+<details><summary>Hint</summary><p>Build the offer as a dict first, so you have both the titles and the keys. Then the safety check is one line: compare sets.</p></details>
+<details><summary>Solution</summary>
+<pre data-sol="server"><code>@mcp.tool
+async def shutdown_ports(switch: str, ctx: Context) -&gt; ChangeResult:
+    """Shut access ports on one switch. The user picks which ones."""
+    sw = next((s for s in INV["switches"] if s["name"] == switch), None)
+    if sw is None:
+        raise ToolError(f"Unknown switch {switch}. No change made.")
+    offer = {
+        p["name"]: {"title": f"{p['name']}  {p['desc']}  (VLAN {p['vlan']})"}
+        for p in sw["ports"]
+        if p["status"] == "up" and not p["desc"].startswith("uplink")
+    }
+    if not offer:
+        return ChangeResult(status="no_change", detail="No access ports are up.", switches=[switch])
+    require_elicitation(ctx)
+    answer = await ask(ctx, f"Which ports on {switch} should be shut down?", [offer], response_title="Ports to shut")
+    if isinstance(answer, DeclinedElicitation):
+        return ChangeResult(status="declined", detail="User declined. Do not retry.")
+    if isinstance(answer, CancelledElicitation):
+        return ChangeResult(status="cancelled", detail="No answer. Ask the user before retrying.")
+    picked = answer.data
+    if not isinstance(picked, list) or not set(picked) &lt;= set(offer):
+        raise ToolError(f"Client returned ports that were not offered: {picked}. No change made.")
+    if not picked:
+        return ChangeResult(status="no_change", detail="User picked no ports.", switches=[switch])
+    for p in sw["ports"]:
+        if p["name"] in picked:
+            p["status"] = "admin-down"
+    return ChangeResult(status="applied", detail=f"Shut {', '.join(picked)}.", switches=[switch])</code></pre>
+</details>
+</div>
+
+<div class="task" id="t4">
+<span class="tb">15 min</span>
+<h3>Task 4 · The client side: <code>ask.py</code></h3>
+<h4>Requirement</h4>
+<p>Finish <code>prompt_field()</code> and <code>handler()</code> so a person can answer at the terminal:</p>
+<ul class="tight">
+<li>Show which server is asking: <code>[vlanops] asks: ...</code>.</li>
+<li>For each property, show the title (mark required ones), numbered choices, the description and the default. Enter keeps the default, or an empty list for multi-select. Ask again if <code>coerce()</code> raises <code>ValueError</code>.</li>
+<li>Show the JSON you will send, then offer send, edit, decline or cancel. Ctrl-D or Ctrl-C anywhere → cancel.</li>
+<li>URL mode: show the full URL and its host, and never open or fetch it. Accept only means the user will open it.</li>
+</ul>
+<h4>Reference</h4>
+<ul class="tight">
+<li>Handler signature: <code>(message, response_type, params, context)</code>. Return <code>ElicitResult(action=..., content=dict)</code>. Returning a bare value means accept.</li>
+<li>Form requests arrive as <code>ElicitRequestFormParams</code> (<code>params.mode == "form"</code>, <code>params.requestedSchema</code>). URL requests arrive as <code>ElicitRequestURLParams</code> (<code>params.url</code>, <code>params.elicitationId</code>) with <code>response_type=None</code>.</li>
+<li>If the handler raises, FastMCP sends JSON-RPC error -32603 with the exception text. The starter shows it: <code>Error calling tool 'delete_vlan': handler not written yet</code>.</li>
+<li><code>client.initialize_result.serverInfo.name</code> is the server name. <code>read()</code> runs <code>input()</code> in a thread.</li>
+<li>These rules are the spec's client MUSTs.</li>
+</ul>
+<h4>Docs</h4>
+<p><a href="https://gofastmcp.com/docs/v3/clients/elicitation" target="_blank" rel="noopener">FastMCP v3: client User Elicitation</a><span class="b v">✅</span> · <a href="https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation#safe-url-handling" target="_blank" rel="noopener">Spec 2025-11-25: Safe URL Handling</a><span class="b v">✅</span></p>
+<h4>Verification</h4>
+<pre><code>printf 'y\ns\n' | python ask.py delete_vlan '{"vlan_id": 20, "site": "hq"}'
+#   Result: {"status": "applied", ...}
+printf 'bad name!\nGUESTS\n\n\ns\n' | python ask.py add_vlan '{"vlan_id": 40, "site": "hq"}'
+#   "must match ^[A-Za-z0-9_-]+$" once, then applied, description='' voice=False
+printf '1,3\ns\n' | python ask.py shutdown_ports '{"switch": "hq-acc-01"}'
+#   Result: ... "Shut Gi1/0/1, Gi1/0/3."
+printf 'y\nd\n' | python ask.py delete_vlan '{"vlan_id": 20, "site": "hq"}'   # declined
+printf '' | python ask.py delete_vlan '{"vlan_id": 20, "site": "hq"}'         # cancelled (EOF)</code></pre>
+<details><summary>Hint</summary><p><code>options()</code> already decodes the four enum shapes, and <code>coerce()</code> does the typing. Your code is the loop around them: the defaults, the review step and the action names.</p></details>
+<details><summary>Solution</summary>
+<pre data-sol="ask"><code>async def prompt_field(key: str, prop: dict, required: bool):
+    """Ask for one property. Returns the value, or None to leave it out."""
+    label = prop.get("title", key) + (" *" if required else "")
+    opts = options(prop)
+    if opts:
+        for i, (_, title) in enumerate(opts, 1):
+            print(f"    {i}. {title}")
+    if prop.get("description"):
+        print(f"    ({prop['description']})")
+    default = prop.get("default")
+    hint = f" [{json.dumps(default)}]" if default is not None else ""
+    while True:
+        raw = (await read(f"  {label}{hint}: ")).strip()
+        if not raw:
+            if default is not None:
+                return default
+            if prop.get("type") == "array":
+                return []
+            if not required:
+                return None
+            print("    required")
+            continue
+        try:
+            return coerce(prop, raw)
+        except ValueError as exc:
+            print(f"    {exc}")
+
+
+async def handler(message, response_type, params, context):
+    print(f"\n[{SERVER['name']}] asks: {message}")
+    try:
+        if params.mode == "url":
+            host = urlsplit(params.url).hostname
+            print(f"  It wants you to open a page on host {host}:\n  {params.url}")
+            print("  (This client never opens or fetches the URL itself.)")
+            ans = (await read("  [o]k, I'll open it / [d]ecline / [c]ancel: ")).strip().lower()
+            return ElicitResult(action={"o": "accept", "d": "decline"}.get(ans, "cancel"))
+        schema = params.requestedSchema
+        required = schema.get("required", [])
+        while True:
+            content = {}
+            for key, prop in schema.get("properties", {}).items():
+                value = await prompt_field(key, prop, key in required)
+                if value is not None:
+                    content[key] = value
+            print(f"  Will send: {json.dumps(content)}")
+            ans = (await read("  [s]end / [e]dit / [d]ecline / [c]ancel: ")).strip().lower()
+            if ans in ("", "s"):
+                return ElicitResult(action="accept", content=content)
+            if ans == "d":
+                return ElicitResult(action="decline")
+            if ans == "c":
+                return ElicitResult(action="cancel")
+    except Cancelled:
+        return ElicitResult(action="cancel")</code></pre>
+</details>
+</div>
+
+<div class="task" id="t5">
+<span class="tb">8 min</span>
+<h3>Task 5 · Serve it over Streamable HTTP</h3>
+<h4>Requirement</h4>
+<p>Run <code>python server.py --http</code> on <code>127.0.0.1:8000/mcp</code> and get <code>python check.py --http</code> to <code>3/3</code>. The platform team's template in <code>main()</code> turns on <code>stateless_http=True</code> and <code>json_response=True</code> "so it scales". Keep what works with elicitation, and write one line for the load-balancer team.</p>
+<h4>Reference</h4>
+<div class="scroll"><table>
+<thead><tr><th>Server flags (Tasks 1–3 done)</th><th>Capability check</th><th>What <code>check.py --http</code> saw</th></tr></thead>
+<tbody>
+<tr><td>default</td><td>true</td><td>3/3</td></tr>
+<tr><td><code>json_response=True</code></td><td>true</td><td>Client never got the request. Result <code>cancelled</code> at <code>ASK_TIMEOUT</code></td></tr>
+<tr><td><code>stateless_http=True</code></td><td>false</td><td>Your Task 1 <code>ToolError</code>. Without the gate: hang, server log <code>Received response with an unknown request ID</code></td></tr>
+<tr><td>both (the template)</td><td>false</td><td>0/3, Task 1 <code>ToolError</code></td></tr>
+</tbody></table></div>
+<ul class="tight">
+<li>The spec lets the server send requests on a POST's SSE stream before the response. A JSON response is one object, with no room for <code>elicitation/create</code>.</li>
+<li>In stateless mode each request gets a fresh transport that never saw <code>initialize</code>. The answer POST lands there, and the capability check returns false.</li>
+<li>FastMCP's guide: sessions enable elicitation, and cookie-based sticky sessions fail with common clients.</li>
+</ul>
+<h4>Docs</h4>
+<p><a href="https://gofastmcp.com/docs/v3/deployment/http#understanding-sessions" target="_blank" rel="noopener">FastMCP v3: HTTP Deployment, Understanding Sessions</a><span class="b v">✅</span> · <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports#sending-messages-to-the-server" target="_blank" rel="noopener">Spec 2025-11-25 Transports: Sending Messages to the Server</a><span class="b v">✅</span></p>
+<h4>Verification</h4>
+<pre><code>python server.py --http            # terminal 1
+python check.py --http             # terminal 2: 3/3 passed, twice in a row (it cleans up VLAN 300)</code></pre>
+<details><summary>Hint</summary><p>Run <code>check.py --http</code> once with each flag removed and match the result to the table.</p></details>
+<details><summary>Solution</summary>
+<pre data-sol="diff"><code>--- server.py
++++ server.py
+<span class="hunk">@@ -103,14 +103,14 @@</span>
+ # ---------------------------------------------------------------- Task 5
+ def main() -&gt; None:
+     if "--http" in sys.argv:
+<span class="del">-        # Platform team template for every HTTP MCP server ("scales behind the LB").</span>
+<span class="add">+        # Elicitation needs a stateful session (Mcp-Session-Id) and an SSE</span>
+<span class="add">+        # response stream, so the template's two flags stay off. One instance,</span>
+<span class="add">+        # or route every request of a session to the same instance.</span>
+         mcp.run(
+             transport="http",
+             host="127.0.0.1",
+             port=8000,
+             show_banner=False,
+<span class="del">-            stateless_http=True,</span>
+<span class="del">-            json_response=True,</span>
+         )
+     else:
+         mcp.run(show_banner=False)</code></pre>
+<p><b>Note for the LB team:</b> every request in one MCP session must reach the same process: one instance, or route on the <code>Mcp-Session-Id</code> header. <span class="warn">⚠ unverified — test in lab:</span> header routing on your LB (the docs only rule out cookies).</p>
+<p>The wire, captured with curl on the solution server:</p>
+<pre><code>POST /mcp  tools/call id 2              → 200 text/event-stream (stays open)
+  event: message  {"method":"elicitation/create","params":{"mode":"form",
+                   "message":"confirm?","requestedSchema":{...}},"id":0}
+POST /mcp  {"id":0,"result":{"action":"accept","content":{"value":true}}}
+                                        → 202, no body
+  event: message  {"id":2,"result":{"content":[...],"isError":false}}</code></pre>
+</details>
+</div>
+
+<div class="task" id="stretch">
+<span class="tb">15 min · no solution</span>
+<h3>Stretch · URL mode for the device credential</h3>
+<p>Add <code>get_running_config(switch)</code>. It needs the switch's SSH credential, which the server doesn't hold. A form is ruled out (MUST NOT), so build URL mode:</p>
+<ul class="tight">
+<li>HTTP only. A <code>@mcp.custom_route("/connect", methods=["GET", "POST"])</code> page takes the credential and stores it on the server, bound to the user (the token's <code>sub</code> from 2.4.a), never to <code>Mcp-Session-Id</code> alone.</li>
+<li>The tool calls <code>ctx.session.elicit_url(message=..., url=..., elicitation_id=..., related_request_id=ctx.request_id)</code>. Until the page is done it returns "connect first". When it is done, <code>ctx.session.send_elicit_complete(elicitation_id)</code>.</li>
+<li>The credential never appears in a tool result, a log line or the URL.</li>
+</ul>
+<p class="note">Seen on 3.2.4: the answer to a URL request carries only an action. Raising <code>UrlElicitationRequiredError</code> from a tool came back as <code>isError</code> text <code>Error calling tool 'x': URL elicitation required</code>, <b>not</b> JSON-RPC -32042. Docs: <a href="https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation#url-mode-elicitation-requests" target="_blank" rel="noopener">URL Mode Elicitation Requests</a><span class="b v">✅</span> · <a href="https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices#token-passthrough" target="_blank" rel="noopener">Security Best Practices: Token Passthrough</a><span class="b v">✅</span></p>
+</div>
+</section>
+
+<section id="speed">
+<h2>Speed notes</h2>
+<ul class="tight">
+<li><code>fastmcp version</code> prints the FastMCP, MCP SDK and Python versions. Check this first, because the docs site defaults to v4.</li>
+<li><code>python -m pydoc fastmcp.server.context.Context.elicit</code> lists every <code>response_type</code> form, <code>response_title</code> and the <code>None</code> deprecation.</li>
+<li><code>python -m pydoc mcp.server.session.ServerSession.elicit_url</code> and <code>...send_elicit_complete</code> cover URL mode, which has no <code>ctx</code> helper.</li>
+<li><code>python -m pydoc mcp.types.ElicitResult</code> gives the field names and types for <code>action</code> and <code>content</code>.</li>
+<li><code>python -c "import fastmcp.server.elicitation as m; print(m.__file__)"</code>, then read <code>validate_elicitation_json_schema</code>. Its error texts are the schema rules.</li>
+<li><code>python check.py --show</code> shows the exact <code>requestedSchema</code>, which is faster than working out what Pydantic will emit.</li>
+</ul>
+</section>
+
+<section id="recall">
+<h2>Recall check</h2>
+<div class="q"><p class="tag">1 · 2.4.b</p><p>A tool calls <code>await ctx.elicit("Delete VLAN 20?", response_type=None)</code> on fastmcp 3.2.4. What schema does the client get, and what should you write instead?</p>
+<details><summary>Answer</summary><p><code>{"type": "object", "properties": {}}</code> plus a <code>FastMCPDeprecationWarning</code>. Use <code>response_type=bool</code> with <code>response_title</code> and handle accept+false.</p><p class="why">Why: the source says some clients (VS Code) render an empty form.</p></details></div>
+<div class="q"><p class="tag">2 · 2.4.b</p><p>One user closes the dialog, another clicks "No". Which actions come back, and what does each tool result tell the model?</p>
+<details><summary>Answer</summary><p>Closing: <code>cancel</code>, ask again later. "No": <code>decline</code> (or accept + <code>false</code> on a boolean field), don't retry.</p><p class="why"><a href="https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation#response-actions" target="_blank" rel="noopener">Response actions</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">3 · 2.4.b, 5.1</p><p>A tool needs the switch's enable secret. Form or URL mode? What does <code>accept</code> tell you, and how do you call it on fastmcp 3.2.4?</p>
+<details><summary>Answer</summary><p>URL mode: a form MUST NOT carry secrets. <code>accept</code> only means the user agreed to open the URL; completion is out of band. Use <code>ctx.session.elicit_url(...)</code>.</p></details></div>
+<div class="q"><p class="tag">4 · 2.4.b, 1.5</p><p>Elicitation works on your laptop over HTTP but hangs behind the platform template. Name both flags and what each one breaks.</p>
+<details><summary>Answer</summary><p><code>json_response=True</code>: one JSON object, no stream for <code>elicitation/create</code>. <code>stateless_http=True</code>: the answer POST lands in a fresh transport ("unknown request ID"). Keep it stateful with SSE, one instance or session-pinned routing.</p></details></div>
+<div class="q"><p class="tag">5 · Spaced, gap 2.4-core (14 days) · 2.4</p><p>On fastmcp 3.2.4 a tool raises <code>KeyError('secret')</code>. What does the client read, with and without <code>mask_error_details=True</code>? And for a <code>ToolError</code>?</p>
+<details><summary>Answer</summary><p>Default: <code>Error calling tool 'get_device': 'secret'</code>. Masked: <code>Error calling tool 'get_device'</code>. A <code>ToolError</code> message always goes through as written.</p><p class="why">mcp 2.3.0 (8 Dec) always masked. <a href="https://gofastmcp.com/docs/v3/servers/tools#error-handling" target="_blank" rel="noopener">FastMCP v3 Tools: Error Handling</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">6 · Spaced, gap 2.4.a (7 days) · 2.4.a, 2.4.b</p><p>Over HTTP, vlanops records who approved each delete. A teammate keys the record on <code>Mcp-Session-Id</code>. What's wrong, and what does a stdio server use instead?</p>
+<details><summary>Answer</summary><p>Elicitation state MUST NOT be tied to session IDs alone. Use the <code>sub</code> claim from MCP authorization (<code>get_access_token()</code> in FastMCP). On stdio, credentials come from the environment.</p><p class="why"><a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization" target="_blank" rel="noopener">Authorization 2025-11-25</a><span class="b v">✅</span></p></details></div>
+</section>
+
+<section id="deeper" class="links">
+<h2>Go deeper</h2>
+<h3>Cisco</h3>
+<ul>
+<li><a href="https://developer.cisco.com/codeexchange/github/repo/CiscoDevNet/cisco-pyats-mcp-network-automation/" target="_blank" rel="noopener">CiscoDevNet/cisco-pyats-mcp-network-automation</a><span class="b v">✅</span>: writes gated server-wide by <code>PYATS_MCP_ALLOW_CONFIG</code> (default off), not per call.</li>
+</ul>
+<h3>Standards</h3>
+<ul>
+<li><a href="https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation" target="_blank" rel="noopener">Elicitation, spec 2025-11-25</a><span class="b v">✅</span>: form and URL modes, the schema subset, -32042, security rules.</li>
+<li><a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports" target="_blank" rel="noopener">Transports, spec 2025-11-25</a><span class="b v">✅</span>: SSE streams, 202 for responses, sessions.</li>
+<li><a href="https://modelcontextprotocol.io/specification/2025-11-25/changelog" target="_blank" rel="noopener">Key Changes, 2025-11-25</a><span class="b v">✅</span>: URL mode (SEP-1036), enum shapes (SEP-1330), defaults (SEP-1034).</li>
+</ul>
+<h3>Third-party</h3>
+<ul>
+<li><a href="https://gofastmcp.com/docs/v3/servers/elicitation" target="_blank" rel="noopener">FastMCP v3: User Elicitation (server)</a><span class="b v">✅</span></li>
+<li><a href="https://gofastmcp.com/docs/v3/clients/elicitation" target="_blank" rel="noopener">FastMCP v3: User Elicitation (client)</a><span class="b v">✅</span></li>
+<li><a href="https://gofastmcp.com/docs/v3/deployment/http#enabling-stateless-mode" target="_blank" rel="noopener">FastMCP v3: HTTP Deployment, Enabling Stateless Mode</a><span class="b v">✅</span>: read it next to Task 5's table.</li>
+</ul>
+</section>
+
+<footer id="audit">
+<p><b>Links: 23 ✅ · 0 🔎 · 0 removed (20 unique URLs on 11 pages, all fetched this run)</b></p>
+<p><b>⚠ unverified — test in lab:</b> ran in a container (Python 3.13.18, exam pins), not on the CWS (3.13.9). <code>response_title</code> on 3.2.4 vs docs "3.3.0". Session-pinned LB routing. Real hosts' (VS Code, Claude) form rendering.</p>
+<p>Tested from the page's own solution blocks: 19/19 in memory, 3/3 over HTTP twice, every <code>ask.py</code> run above. Starter: 0/19.</p>
+<p><b>Next:</b> Thu 24 Dec, 3.1-splunk (Splunk REST and HEC), with a Ch 2 primer unless WB Ch 2 is done. 2.4.c can't follow an MCP unit, so it comes later.</p>
+</footer>
+</div>
+</body>
+</html>
