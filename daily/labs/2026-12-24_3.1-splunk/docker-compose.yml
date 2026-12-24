@@ -1,0 +1,23 @@
+# Splunk Enterprise 10.2 for the 3.1-splunk gap lab (lab Docker host).
+# Tag 10.2 resolved to 10.2.11 on 2026-12-24.
+# Start:  SPLUNK_PASSWORD='<8+ chars>' docker compose up -d   (first start takes 2-3 min)
+# Ready:  docker compose ps   -> "healthy"
+services:
+  splunk:
+    image: splunk/splunk:10.2
+    container_name: splunk-lab
+    environment:
+      SPLUNK_START_ARGS: "--accept-license"
+      # Required for Splunk Enterprise 10.x images: you accept the Splunk General Terms.
+      SPLUNK_GENERAL_TERMS: "--accept-sgt-current-at-splunk-com"
+      SPLUNK_PASSWORD: "${SPLUNK_PASSWORD:?set SPLUNK_PASSWORD before docker compose up}"
+    ports:
+      - "8000:8000"   # Splunk Web
+      - "8088:8088"   # HTTP Event Collector (HTTPS)
+      - "8089:8089"   # management REST API (HTTPS)
+    volumes:
+      - splunk-etc:/opt/splunk/etc
+      - splunk-var:/opt/splunk/var
+volumes:
+  splunk-etc:
+  splunk-var:

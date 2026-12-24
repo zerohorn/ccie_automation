@@ -1,0 +1,60 @@
+{"host": "r1", "source": "hec:lab-t4", "event": {"seq": 1, "device": "r1", "msg": "BGP neighbor 10.255.0.2 Up"}}
+{"host": "r2", "source": "hec:lab-t4", "event": {"seq": 2, "device": "r2", "msg": "Configured from console by netops"}}
+{"host": "r3", "source": "hec:lab-t4", "event": {"seq": 3, "device": "r3", "msg": "CPU utilization 87% for 5 minutes"}}
+{"host": "r4", "source": "hec:lab-t4", "event": {"seq": 4, "device": "r4", "msg": "Interface GigabitEthernet0/0/1 changed state to up"}}
+{"host": "r5", "source": "hec:lab-t4", "event": {"seq": 5, "device": "r5", "msg": "Interface GigabitEthernet0/0/1 changed state to down"}}
+{"host": "r6", "source": "hec:lab-t4", "event": {"seq": 6, "device": "r6", "msg": "BGP neighbor 10.255.0.2 Up"}}
+{"host": "r1", "source": "hec:lab-t4", "event": {"seq": 7, "device": "r1", "msg": "Configured from console by netops"}}
+{"host": "r2", "source": "hec:lab-t4", "event": {"seq": 8, "device": "r2", "msg": "CPU utilization 87% for 5 minutes"}}
+{"host": "r3", "source": "hec:lab-t4", "event": {"seq": 9, "device": "r3", "msg": "Interface GigabitEthernet0/0/1 changed state to up"}}
+{"host": "r4", "source": "hec:lab-t4", "event": {"seq": 10, "device": "r4", "msg": "Interface GigabitEthernet0/0/1 changed state to down"}}
+{"host": "r5", "source": "hec:lab-t4", "event": {"seq": 11, "device": "r5", "msg": "BGP neighbor 10.255.0.2 Up"}}
+{"host": "r6", "source": "hec:lab-t4", "event": {"seq": 12, "device": "r6", "msg": "Configured from console by netops"}}
+{"host": "r1", "source": "hec:lab-t4", "event": {"seq": 13, "device": "r1", "msg": "CPU utilization 87% for 5 minutes"}}
+{"host": "r2", "source": "hec:lab-t4", "event": {"seq": 14, "device": "r2", "msg": "Interface GigabitEthernet0/0/1 changed state to up"}}
+{"host": "r3", "source": "hec:lab-t4", "event": {"seq": 15, "device": "r3", "msg": "Interface GigabitEthernet0/0/1 changed state to down"}}
+{"host": "r4", "source": "hec:lab-t4", "event": {"seq": 16, "device": "r4", "msg": "BGP neighbor 10.255.0.2 Up"}}
+{"host": "r5", "source": "hec:lab-t4", "event": ""}
+{"host": "r6", "source": "hec:lab-t4", "event": {"seq": 18, "device": "r6", "msg": "CPU utilization 87% for 5 minutes"}}
+{"host": "r1", "source": "hec:lab-t4", "event": {"seq": 19, "device": "r1", "msg": "Interface GigabitEthernet0/0/1 changed state to up"}}
+{"host": "r2", "source": "hec:lab-t4", "event": {"seq": 20, "device": "r2", "msg": "Interface GigabitEthernet0/0/1 changed state to down"}}
+{"host": "r3", "source": "hec:lab-t4", "event": {"seq": 21, "device": "r3", "msg": "BGP neighbor 10.255.0.2 Up"}}
+{"host": "r4", "source": "hec:lab-t4", "event": {"seq": 22, "device": "r4", "msg": "Configured from console by netops"}}
+{"host": "r5", "source": "hec:lab-t4", "event": {"seq": 23, "device": "r5", "msg": "CPU utilization 87% for 5 minutes"}}
+{"host": "r6", "source": "hec:lab-t4", "event": {"seq": 24, "device": "r6", "msg": "Interface GigabitEthernet0/0/1 changed state to up"}}
+{"host": "r1", "source": "hec:lab-t4", "event": {"seq": 25, "device": "r1", "msg": "Interface GigabitEthernet0/0/1 changed state to down"}}
+{"host": "r2", "source": "hec:lab-t4", "event": {"seq": 26, "device": "r2", "msg": "BGP neighbor 10.255.0.2 Up"}}
+{"host": "r3", "source": "hec:lab-t4", "event": {"seq": 27, "device": "r3", "msg": "Configured from console by netops"}}
+{"host": "r4", "source": "hec:lab-t4", "event": {"seq": 28, "device": "r4", "msg": "CPU utilization 87% for 5 minutes"}}
+{"host": "r5", "source": "hec:lab-t4", "event": {"seq": 29, "device": "r5", "msg": "Interface GigabitEthernet0/0/1 changed state to up"}}
+{"host": "r6", "source": "hec:lab-t4", "event": {"seq": 30, "device": "r6", "msg": "Interface GigabitEthernet0/0/1 changed state to down"}}
+{"host": "r1", "source": "hec:lab-t4", "event": {"seq": 31, "device": "r1", "msg": "BGP neighbor 10.255.0.2 Up"}}
+{"host": "r2", "source": "hec:lab-t4", "event": {"seq": 32, "device": "r2", "msg": "Configured from console by netops"}}
+{"host": "r3", "source": "hec:lab-t4", "event": {"seq": 33, "device": "r3", "msg": "CPU utilization 87% for 5 minutes"}, "time": "2026-12-24T09:00:00Z"}
+{"host": "r4", "source": "hec:lab-t4", "event": {"seq": 34, "device": "r4", "msg": "Interface GigabitEthernet0/0/1 changed state to up"}}
+{"host": "r5", "source": "hec:lab-t4", "event": {"seq": 35, "device": "r5", "msg": "Interface GigabitEthernet0/0/1 changed state to down"}}
+{"host": "r6", "source": "hec:lab-t4", "event": {"seq": 36, "device": "r6", "msg": "BGP neighbor 10.255.0.2 Up"}}
+{"host": "r1", "source": "hec:lab-t4", "event": {"seq": 37, "device": "r1", "msg": "Configured from console by netops"}}
+{"host": "r2", "source": "hec:lab-t4", "event": {"seq": 38, "device": "r2", "msg": "CPU utilization 87% for 5 minutes"}}
+{"host": "r3", "source": "hec:lab-t4", "event": {"seq": 39, "device": "r3", "msg": "Interface GigabitEthernet0/0/1 changed state to up"}}
+{"host": "r4", "source": "hec:lab-t4", "event": {"seq": 40, "device": "r4", "msg": "Interface GigabitEthernet0/0/1 changed state to down"}}
+{"host": "r5", "source": "hec:lab-t4", "event": {"seq": 41, "device": "r5", "msg": "BGP neighbor 10.255.0.2 Up"}}
+{"host": "r6", "source": "hec:lab-t4", "event": {"seq": 42, "device": "r6", "msg": "Configured from console by netops"}}
+{"host": "r1", "source": "hec:lab-t4", "event": {"seq": 43, "device": "r1", "msg": "CPU utilization 87% for 5 minutes"}}
+{"host": "r2", "source": "hec:lab-t4", "event": {"seq": 44, "device": "r2", "msg": "Interface GigabitEthernet0/0/1 changed state to up"}}
+{"host": "r3", "source": "hec:lab-t4", "event": {"seq": 45, "device": "r3", "msg": "Interface GigabitEthernet0/0/1 changed state to down"}}
+{"host": "r4", "source": "hec:lab-t4", "event": {"seq": 46, "device": "r4", "msg": "BGP neighbor 10.255.0.2 Up"}}
+{"host": "r5", "source": "hec:lab-t4", "event": {"seq": 47, "device": "r5", "msg": "Configured from console by netops"}}
+{"host": "r6", "source": "hec:lab-t4", "event": {"seq": 48, "device": "r6", "msg": "CPU utilization 87% for 5 minutes"}, "index": "main"}
+{"host": "r1", "source": "hec:lab-t4", "event": {"seq": 49, "device": "r1", "msg": "Interface GigabitEthernet0/0/1 changed state to up"}}
+{"host": "r2", "source": "hec:lab-t4", "event": {"seq": 50, "device": "r2", "msg": "Interface GigabitEthernet0/0/1 changed state to down"}}
+{"host": "r3", "source": "hec:lab-t4", "event": {"seq": 51, "device": "r3", "msg": "BGP neighbor 10.255.0.2 Up"}}
+{"host": "r4", "source": "hec:lab-t4", "event": {"seq": 52, "device": "r4", "msg": "Configured from console by netops"}}
+{"host": "r5", "source": "hec:lab-t4", "event": {"seq": 53, "device": "r5", "msg": "CPU utilization 87% for 5 minutes"}}
+{"host": "r6", "source": "hec:lab-t4", "event": {"seq": 54, "device": "r6", "msg": "Interface GigabitEthernet0/0/1 changed state to up"}}
+{"host": "r1", "source": "hec:lab-t4", "event": {"seq": 55, "device": "r1", "msg": "Interface GigabitEthernet0/0/1 changed state to down"}}
+{"host": "r2", "source": "hec:lab-t4", "event": {"seq": 56, "device": "r2", "msg": "BGP neighbor 10.255.0.2 Up"}}
+{"host": "r3", "source": "hec:lab-t4", "event": {"seq": 57, "device": "r3", "msg": "Configured from console by netops"}}
+{"host": "r4", "source": "hec:lab-t4", "event": {"seq": 58, "device": "r4", "msg": "CPU utilization 87% for 5 minutes"}}
+{"host": "r5", "source": "hec:lab-t4", "event": {"seq": 59, "device": "r5", "msg": "Interface GigabitEthernet0/0/1 changed state to up"}}
+{"host": "r6", "source": "hec:lab-t4", "event": {"seq": 60, "device": "r6", "msg": "Interface GigabitEthernet0/0/1 changed state to down"}}

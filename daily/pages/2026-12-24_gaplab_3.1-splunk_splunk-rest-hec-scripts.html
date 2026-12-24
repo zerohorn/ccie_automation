@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splunk REST and HEC scripts lab</title>
+<meta name="claude:search" content="Hands-on lab page for CCIE Automation v1.2 topic 3.1 (Splunk): troubleshoot and modify Python requests scripts against Splunk Enterprise 10.2, the management REST API on 8089 (session login, search jobs, v2 results) and the HTTP Event Collector on 8088 (tokens, channels, indexer acknowledgment, partial batches). Four timed tasks with collapsed hints and solutions, two diagrams, recall questions and verified links.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE: a lab workbook page, terse and exact
+   IDEA: two front doors, two dialects: splunkd :8089 and HEC :8088
+   PICTURE: two async lifecycles, search job and HEC ack
+   COLOUR: same system as the earlier gap-lab pages (stone, ink, brick; night #171513)
+   TYPE: system sans, heavy titles, monospace for code only
+   LAYOUT: title + facts grid, then one reading column at 860px */
+:root{--bg:#e7e4df;--panel:#ffffff;--ink:#141210;--muted:#57524b;--rule:#c9c4bc;--accent:#c8371e;--accent-soft:#f3d6cf;--on-accent:#ffffff;--code:#f4f2ee;--ok:#1f6f43;--warn:#8a5a00;--blue:#1d4f91;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--on-accent:#171513;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--blue:#8db8f0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--on-accent:#171513;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--blue:#8db8f0;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:11}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ink);color:var(--bg)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:2px 16px;padding-block:8px;font-size:14px}
+nav.toc a{color:var(--bg);text-decoration:none;font-weight:600}
+nav.toc a:hover,nav.toc a:focus-visible{text-decoration:underline}
+header{padding-block:26px 6px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:38px 0 12px;font-weight:800;scroll-margin-top:60px}
+h3{font-size:19px;margin:0 0 6px;line-height:1.2}
+h4{font-size:15px;margin:14px 0 4px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 14px}
+.meta div{padding:8px 10px 8px 0;font-size:14px}
+.meta b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.topic{background:var(--panel);border-left:6px solid var(--accent);padding:12px 16px;margin:0 0 12px;font-size:15px}
+.note{font-size:14px;color:var(--muted)}
+ul.tight{margin:8px 0;padding-left:20px}
+ul.tight li{margin:4px 0}
+.fig{background:var(--panel);border:1px solid var(--rule);padding:14px;margin:12px 0}
+.fig svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+.fig figcaption,.fig .cap{font-size:14px;color:var(--muted);margin-top:8px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+svg .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel)}
+th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--ink);font-size:13.5px}
+td code{font-size:13px}
+.task{background:var(--panel);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:14px 16px;margin:0 0 18px}
+.task .tb{float:right;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;margin-left:10px}
+.task h4{color:var(--muted);font-size:13.5px;margin:14px 0 4px}
+.task p{margin:6px 0}
+pre{background:var(--code);border:1px solid var(--rule);padding:10px 12px;overflow-x:auto;font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal;font-size:inherit}
+details{margin-top:10px;border-top:1px dashed var(--rule);padding-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:28px}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.checks{background:var(--panel);border:1px solid var(--rule);padding:4px 16px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--rule);font-size:15px}
+.checks label:first-child{border-top:0}
+.checks input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.q{background:var(--panel);border:1px solid var(--rule);padding:12px 16px;margin:0 0 12px}
+.q .tag{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 4px}
+.q p{margin:4px 0}
+.why{color:var(--muted);font-size:15px}
+a{color:var(--accent)}
+.b{display:inline-block;font-size:12px;font-weight:700;padding:0 5px;margin-left:4px;border:1px solid currentColor;border-radius:3px;white-space:nowrap;vertical-align:1px;text-decoration:none}
+.b.v{color:var(--ok)}
+.b.i{color:var(--warn)}
+.warn{color:var(--warn);font-weight:600}
+.links h3{font-size:16px;margin:14px 0 4px}
+.links ul{margin:0;padding-left:20px}
+.links li{margin:5px 0}
+footer{margin:36px 0 0;padding-block:16px 40px;border-top:2px solid var(--ink);font-size:14px}
+footer p{margin:6px 0}
+.s-panel{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}
+.s-ink{fill:var(--ink)}
+.s-bg{fill:var(--bg)}
+.s-muted{fill:var(--muted)}
+.s-acc{fill:var(--accent)}
+.s-onacc{fill:var(--on-accent)}
+.s-soft{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.s-line{stroke:var(--ink);stroke-width:2;fill:none}
+.s-arrow{fill:var(--ink)}
+.s-code{fill:var(--code);stroke:var(--rule);stroke-width:1.5}
+@media (max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.task .tb{float:none;display:block;margin:0 0 4px}}
+.add{color:var(--ok)}
+.del{color:var(--accent)}
+.hunk{color:var(--blue)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 8px 3px 8.2em;font-size:14px}.stack td::before{content:attr(data-l);float:left;width:7.4em;margin-left:-7.6em;color:var(--muted);font-weight:600;font-size:13px}}
+.s-dash{stroke:var(--rule);stroke-width:2;stroke-dasharray:4 4;fill:none}
+.s-mline{stroke:var(--muted);stroke-width:2;fill:none}
+.s-aline{stroke:var(--accent);stroke-width:2.5;fill:none}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="Contents"><div class="wrap"><a href="#snap">Snapshot</a><a href="#fit">Fit</a><a href="#concepts">Concepts</a><a href="#setup">Setup</a><a href="#tasks">Tasks</a><a href="#speed">Speed</a><a href="#recall">Recall</a><a href="#deeper">Deeper</a><a href="#audit">Audit</a></div></nav>
+
+<div class="wrap">
+<header>
+<h1>Splunk scripts: two ports, two dialects</h1>
+<div class="meta">
+<div><b>Date</b>Thursday 24 December 2026</div>
+<div><b>Domain</b>3.0 Network Programmability and Automation (25%)</div>
+<div><b>Task mode</b>Troubleshoot (T1–T3) · Modify (T4)</div>
+<div><b>Time box</b>57 min + 10 min setup + stretch</div>
+<div><b>Platform</b>Splunk Enterprise 10.2 (image 10.2.11) in Docker on the lab Docker host; CWS Python 3.13, requests 2.33.1</div>
+<div><b>Queue</b>Gap unit 4 of 14 (3.1-splunk)</div>
+</div>
+<div class="topic"><b>3.1</b> Modify and troubleshoot Python scripts that automate against Cisco APIs using SDKs and libraries (ACI, Catalyst Center, Cisco Secure Firewall Management Center, Splunk, Catalyst SD-WAN). <b>Today: Splunk.</b></div>
+<p class="note">Wording from the exam topics PDF in <code>reference/</code>. Every Splunk behaviour here, except HEC back-off, ran against a live 10.2.11 container this morning. No unit was eligible (WB Ch 2 at 4/7; 2.4.c can't follow 2.4.b), so this is the first remaining one.</p>
+</header>
+
+<section id="snap">
+<h2>Mental snapshot</h2>
+<ul class="tight">
+<li>Splunk has <b>two front doors</b>: splunkd's management REST API on <b>8089</b> (search, config, auth) and the <b>HTTP Event Collector</b> on <b>8088</b> (ingest). Different auth, bodies and errors.</li>
+<li>splunkd answers in <b>XML unless you ask</b> for <code>output_mode=json</code>, on every call, login included.</li>
+<li>splunkd takes parameters as <b>form fields</b> (<code>data=</code>). HEC takes <b>JSON events</b>.</li>
+<li>A search is an <b>async job</b>: 201 + <code>sid</code>, poll <code>dispatchState</code> until <code>DONE</code> or <code>FAILED</code>, then page the results.</li>
+<li>HEC replies <code>{"text", "code"}</code>. The code tells you whether to fix the request, retry later, or quarantine one event.</li>
+<li>An HEC <b>200 isn't "searchable"</b>. Partial batches, unknown indexes and acks all need checking.</li>
+</ul>
+</section>
+
+<section id="fit">
+<h2>Where this fits</h2>
+<figure class="fig">
+<svg viewBox="0 0 440 500" role="img" aria-label="Blueprint 3.0 holds 3.1, modify and troubleshoot Python scripts against five Cisco platforms: ACI (workbook chapter 18), Catalyst Center, FMC (gap lab done 10 December), Splunk (today) and Catalyst SD-WAN. Tool chain: your requests script on the workstation calls splunkd on port 8089 for auth/login, search jobs and v2 results, and HEC on port 8088 for collector/event and collector/ack. HEC writes into index netops, which splunkd searches. Consumers of the index include the Splunk MCP Server from unit 1.6, dashboards and alerts.">
+<text x="0" y="16" class="s-muted" font-size="15" font-weight="700">Blueprint</text>
+<rect x="0" y="26" width="440" height="40" class="s-ink"/>
+<text x="14" y="51" class="s-bg" font-size="15" font-weight="700">3.0 Network Programmability and Automation (25%)</text>
+<rect x="0" y="74" width="440" height="30" class="s-panel"/>
+<text x="14" y="94" class="s-ink" font-size="15" font-weight="700">3.1 Modify / troubleshoot Python scripts</text>
+<rect x="0" y="112" width="83" height="30" class="s-panel"/><text x="41" y="132" text-anchor="middle" class="s-ink" font-size="13">ACI · WB 18</text>
+<rect x="89" y="112" width="83" height="30" class="s-panel"/><text x="130" y="132" text-anchor="middle" class="s-ink" font-size="13">Cat Center</text>
+<rect x="178" y="112" width="83" height="30" class="s-soft"/><text x="219" y="132" text-anchor="middle" class="s-ink" font-size="13">FMC ✓</text>
+<rect x="267" y="112" width="83" height="44" class="s-acc"/><text x="308" y="131" text-anchor="middle" class="s-onacc" font-size="14" font-weight="700">Splunk</text><text x="308" y="149" text-anchor="middle" class="s-onacc" font-size="12">today</text>
+<rect x="356" y="112" width="84" height="30" class="s-panel"/><text x="398" y="132" text-anchor="middle" class="s-ink" font-size="13">SD-WAN</text>
+<text x="0" y="182" class="s-muted" font-size="15" font-weight="700">Tool chain in this lab</text>
+<rect x="0" y="194" width="150" height="64" class="s-panel"/><text x="12" y="216" class="s-ink" font-size="15" font-weight="700">Your script</text><text x="12" y="235" class="s-muted mono" font-size="12">requests 2.33.1</text><text x="12" y="251" class="s-muted" font-size="12">CWS</text>
+<path d="M150 226 H200" class="s-line"/><path d="M196 220 L208 226 L196 232 Z" class="s-arrow"/>
+<rect x="208" y="194" width="232" height="64" class="s-soft"/><text x="220" y="216" class="s-ink" font-size="15" font-weight="700">splunkd :8089</text><text x="220" y="235" class="s-ink mono" font-size="12">auth/login · search/jobs</text><text x="220" y="251" class="s-ink mono" font-size="12">search/v2/jobs/{sid}/results</text>
+<path d="M75 258 V306 H200" class="s-line"/><path d="M196 300 L208 306 L196 312 Z" class="s-arrow"/>
+<rect x="208" y="276" width="232" height="64" class="s-soft"/><text x="220" y="298" class="s-ink" font-size="15" font-weight="700">HEC :8088</text><text x="220" y="317" class="s-ink mono" font-size="12">collector/event</text><text x="220" y="333" class="s-ink mono" font-size="12">collector/ack</text>
+<path d="M300 340 V366" class="s-line"/><path d="M294 362 L300 374 L306 362 Z" class="s-arrow"/>
+<rect x="208" y="374" width="232" height="48" class="s-panel"/><text x="220" y="394" class="s-ink" font-size="15" font-weight="700">index netops</text><text x="220" y="412" class="s-muted" font-size="12">searched by splunkd</text>
+<path d="M324 422 V436" class="s-mline"/>
+<rect x="0" y="436" width="440" height="40" class="s-panel"/><text x="12" y="461" class="s-ink" font-size="14">Consumers: Splunk MCP Server (1.6), dashboards, alerts</text>
+<text x="0" y="494" class="s-muted" font-size="13">1.5 diagnose: async jobs, auth, partial success all show up here</text>
+</svg>
+<figcaption>3.1 hands you someone else's Splunk script and a symptom. The workbook has no Splunk chapter, and the v1.2 Python package list has no Splunk SDK, so it's plain <code>requests</code>.</figcaption>
+</figure>
+</section>
+
+<section id="concepts">
+<h2>Concepts to exam depth</h2>
+<h3>L1 · Two APIs on one server</h3>
+<p>splunkd's REST API runs the platform: logins, searches, indexes, inputs, users. HEC only ingests events. A network script often does both: events in through HEC, a report out through a search job.</p>
+
+<h3>L2 · How each one talks</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>Management REST (splunkd)</th><th>HEC</th></tr></thead>
+<tbody>
+<tr><td data-l="Port">Port</td><td data-l="REST">8089, HTTPS</td><td data-l="HEC">8088, HTTPS</td></tr>
+<tr><td data-l="Auth">Auth</td><td data-l="REST">Basic, or <code>Authorization: Splunk &lt;sessionKey&gt;</code> from <code>/services/auth/login</code>, or <code>Bearer &lt;JWT&gt;</code> auth token</td><td data-l="HEC"><code>Authorization: Splunk &lt;HEC token&gt;</code>; Basic <code>x:&lt;token&gt;</code> also works</td></tr>
+<tr><td data-l="Request">Request</td><td data-l="REST">Form fields (every reference example uses <code>curl -d</code>)</td><td data-l="HEC">JSON event objects, concatenated or in an array</td></tr>
+<tr><td data-l="Reply">Reply</td><td data-l="REST">Atom XML by default; <code>output_mode=json</code></td><td data-l="HEC">Always JSON: <code>{"text":"Success","code":0}</code></td></tr>
+<tr><td data-l="Async">Async</td><td data-l="REST">Search job: <code>sid</code> → <code>dispatchState</code> → results</td><td data-l="HEC">Indexer ack: ack id → <code>/services/collector/ack</code></td></tr>
+<tr><td data-l="Session">Session</td><td data-l="REST">Session timeout 1 h by default (<code>sessionTimeout</code> in server.conf)</td><td data-l="HEC">Token until disabled; ack tokens need a channel GUID</td></tr>
+</tbody></table></div>
+<p class="note"><a href="https://help.splunk.com/en/splunk-enterprise/leverage-rest-apis/rest-api-user-manual/10.2/rest-api-user-manual/basic-concepts-about-the-splunk-platform-rest-api" target="_blank" rel="noopener">Basic concepts about the Splunk platform REST API</a><span class="b v">✅</span> · <a href="https://help.splunk.com/en/splunk-enterprise/get-started/get-data-in/10.2/get-data-with-http-event-collector/format-events-for-http-event-collector" target="_blank" rel="noopener">Format events for HTTP Event Collector</a><span class="b v">✅</span> (both 10.2; every row also ran here).</p>
+
+<figure class="fig">
+<svg viewBox="0 0 440 560" role="img" aria-label="Two async lifecycles. Search job on port 8089: 1, POST /services/search/jobs with the form field search, answered 201 with a sid. 2, GET /services/search/jobs/sid, whose dispatchState moves from QUEUED through PARSING, RUNNING and FINALIZING to DONE, or FAILED. 3, GET /services/search/v2/jobs/sid/results, which returns 204 with an empty body until the job is done and 100 rows by default. 4, page with count and offset until a short page. HEC with indexer acknowledgment on port 8088: 5, POST /services/collector/event with the Splunk token and an X-Splunk-Request-Channel GUID. 6, the reply carries an ack id, and a 400 for event N still carries an ack id for the events before N. 7, POST /services/collector/ack with the same channel and a list of ack ids, answered with true or false per id. 8, true is reported once; asking again returns false.">
+<text x="0" y="16" class="s-muted" font-size="15" font-weight="700">Search job · splunkd :8089</text>
+<rect x="0" y="28" width="440" height="50" class="s-panel"/><circle cx="18" cy="53" r="11" class="s-ink"/><text x="18" y="58" text-anchor="middle" class="s-bg" font-size="13" font-weight="700">1</text>
+<text x="38" y="48" class="s-ink mono" font-size="13">POST /services/search/jobs</text><text x="38" y="68" class="s-muted" font-size="12">form field search=search … → 201 {"sid": "…"}</text>
+<rect x="0" y="90" width="440" height="50" class="s-panel"/><circle cx="18" cy="115" r="11" class="s-ink"/><text x="18" y="120" text-anchor="middle" class="s-bg" font-size="13" font-weight="700">2</text>
+<text x="38" y="110" class="s-ink mono" font-size="13">GET /services/search/jobs/{sid}</text><text x="38" y="130" class="s-muted" font-size="12">QUEUED → PARSING → RUNNING → FINALIZING → DONE | FAILED</text>
+<rect x="0" y="152" width="440" height="50" class="s-soft"/><circle cx="18" cy="177" r="11" class="s-acc"/><text x="18" y="182" text-anchor="middle" class="s-onacc" font-size="13" font-weight="700">3</text>
+<text x="38" y="172" class="s-ink mono" font-size="13">GET …/search/v2/jobs/{sid}/results</text><text x="38" y="192" class="s-ink" font-size="12">204, empty body, until DONE · then 100 rows by default</text>
+<rect x="0" y="214" width="440" height="50" class="s-panel"/><circle cx="18" cy="239" r="11" class="s-ink"/><text x="18" y="244" text-anchor="middle" class="s-bg" font-size="13" font-weight="700">4</text>
+<text x="38" y="234" class="s-ink mono" font-size="13">count=N, offset=k; then k += N</text><text x="38" y="254" class="s-muted" font-size="12">stop at a short page (count=0 asks for everything)</text>
+<text x="0" y="302" class="s-muted" font-size="15" font-weight="700">HEC with indexer acknowledgment · :8088</text>
+<rect x="0" y="314" width="440" height="50" class="s-panel"/><circle cx="18" cy="339" r="11" class="s-ink"/><text x="18" y="344" text-anchor="middle" class="s-bg" font-size="13" font-weight="700">5</text>
+<text x="38" y="334" class="s-ink mono" font-size="13">POST /services/collector/event</text><text x="38" y="354" class="s-muted" font-size="12">Splunk &lt;token&gt; + X-Splunk-Request-Channel: &lt;GUID&gt;</text>
+<rect x="0" y="376" width="440" height="50" class="s-soft"/><circle cx="18" cy="401" r="11" class="s-acc"/><text x="18" y="406" text-anchor="middle" class="s-onacc" font-size="13" font-weight="700">6</text>
+<text x="38" y="396" class="s-ink mono" font-size="13">← ack id per request</text><text x="38" y="416" class="s-ink" font-size="12">a 400 for event N still acks the events before N</text>
+<rect x="0" y="438" width="440" height="50" class="s-panel"/><circle cx="18" cy="463" r="11" class="s-ink"/><text x="18" y="468" text-anchor="middle" class="s-bg" font-size="13" font-weight="700">7</text>
+<text x="38" y="458" class="s-ink mono" font-size="13">POST /services/collector/ack?channel=…</text><text x="38" y="478" class="s-muted mono" font-size="12">{"acks":[0,1]} → {"acks":{"0":true,"1":false}}</text>
+<rect x="0" y="500" width="440" height="50" class="s-panel"/><circle cx="18" cy="525" r="11" class="s-ink"/><text x="18" y="530" text-anchor="middle" class="s-bg" font-size="13" font-weight="700">8</text>
+<text x="38" y="520" class="s-ink" font-size="13" font-weight="700">true is reported once</text><text x="38" y="540" class="s-muted" font-size="12">ask again for the same id and the answer is false</text>
+</svg>
+<figcaption>Both are tracking-number patterns: you get an id now and ask about it later. Highlighted rows are where scripts break.</figcaption>
+</figure>
+
+<h3>L3 · Exam detail</h3>
+<ul class="tight">
+<li><b>SPL starts with a command</b> (<code>search …</code> or <code>| …</code>). REST searches run over all time unless you set <code>earliest_time</code>/<code>latest_time</code>.</li>
+<li><b>v1 vs v2.</b> The 10.2 reference lists <code>search/jobs/{sid}/results</code> as "deprecated and disabled" since 9.0.1; use <code>search/v2/…</code>. 10.2.11 still answered v1 here.</li>
+<li><b>HEC codes are the retry policy.</b> 400: fix the request or the event. 503 (9, 18–20, 23) and 429 (26, 27): back off. 401/403 (1–4): token or header.</li>
+<li><b>Unknown index, unrestricted token:</b> 200 Success, then the indexer drops the events and posts <code>INDEXER_MISSING_INDEX</code> to <code>/services/messages</code>. Restricting the token's indexes turns that into a 400.</li>
+<li><b>The default certificate</b> has no subjectAltName, so Python rejects it even with <code>SplunkCommonCA</code> trusted. Lab: <code>verify=False</code>. Production: a real certificate (WB Ch 13).</li>
+</ul>
+<div class="topic"><b>Ch 2 bridge</b> (Video 2b, Task 2.4, Quiz 2 still open). Your Task 2.2/2.3 servers chose which part of a request to read and returned <code>obj, 201</code>. splunkd chose too: form fields only, and 204 for "not ready", which has no content by definition (<a href="https://www.rfc-editor.org/rfc/rfc9110.html#status.204" target="_blank" rel="noopener">RFC 9110 §15.3.5</a><span class="b v">✅</span>). requests raises <code>JSONDecodeError</code> on a 204 (<a href="https://requests.readthedocs.io/en/latest/user/quickstart/#json-response-content" target="_blank" rel="noopener">Quickstart</a><span class="b v">✅</span>). Read the reference's "Request parameters" tables the way Video 2b reads <code>parameters</code> and <code>requestBody</code>.</div>
+</section>
+
+<section id="setup">
+<h2>Lab setup</h2>
+<div class="checks">
+<label><input type="checkbox"> Docker host reachable from the CWS on 8000, 8088 and 8089. The image is a 2.2 GB download, about 8 GB on disk.</label>
+<label><input type="checkbox"> <code>python3 -c "import requests; print(requests.__version__)"</code> shows 2.33.x on the CWS.</label>
+<label><input type="checkbox"> <code>env | grep -i ca_bundle</code> is empty. If <code>REQUESTS_CA_BUNDLE</code> or <code>CURL_CA_BUNDLE</code> is set, requests 2.33.1 ignores <code>Session.verify = False</code> (tested here). Unset them for the lab.</label>
+<label><input type="checkbox"> Splunk healthy, <code>setup_lab.py</code> run once, <code>SPLUNK_HEC_TOKEN</code> exported.</label>
+</div>
+<p><b>Platform:</b> the lab Docker host, no dCloud. Scripts read host, credentials and token from the environment.</p>
+<pre><code>cd ~/ccie_automation &amp;&amp; git pull
+cd daily/labs/2026-12-24_3.1-splunk            # README.md has every step
+export SPLUNK_PASSWORD='&lt;8+ chars&gt;'
+docker compose up -d &amp;&amp; docker compose ps       # wait for "healthy"
+export SPLUNK_HOST=https://&lt;docker-host&gt;:8089 SPLUNK_HEC=https://&lt;docker-host&gt;:8088
+export SPLUNK_USER=admin SPLUNK_PASS="$SPLUNK_PASSWORD" SPLUNK_VERIFY=false
+export PYTHONWARNINGS="ignore:Unverified HTTPS request"
+python3 setup_lab.py                            # index netops, HEC token netops-ack, 760 syslog lines
+export SPLUNK_HEC_TOKEN=&lt;printed value&gt;</code></pre>
+<p class="note">10.x images need <code>SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com</code> as well as <code>--accept-license</code>; starting the compose file accepts both (<a href="https://help.splunk.com/ja-jp/splunk-enterprise/get-started/install-and-upgrade/10.2/install-splunk-enterprise-in-virtual-and-containerized-environments/deploy-and-run-splunk-enterprise-inside-a-docker-container" target="_blank" rel="noopener">Deploy and run Splunk Enterprise inside a Docker container</a><span class="b v">✅</span>, 10.2, ja-jp URL, English text). Seed data is made up: 760 IOS XE-style lines, 340 of them <code>%SEC_LOGIN-4-LOGIN_FAILED</code>.</p>
+</section>
+
+<section id="tasks">
+<h2>Tasks</h2>
+
+<div class="task" id="t1">
+<span class="tb">12 min</span>
+<h3>Task 1 · Troubleshoot · The client can't start a search</h3>
+<h4>Symptom</h4>
+<p><code>python3 splunk_client.py</code> should print <code>logged in</code> and a sid for <code>index=netops | head 3</code>. It crashes. The script must keep the session-key login.</p>
+<h4>Given evidence</h4>
+<pre><code>$ python3 splunk_client.py
+Traceback (most recent call last):
+  ...
+  File "splunk_client.py", line 33, in login
+    key = r.json()["sessionKey"]
+requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+$ curl -sk -o /dev/null -w '%{http_code} %{content_type}\n' "$SPLUNK_HOST/services/auth/login" \
+    --data-urlencode username=admin --data-urlencode "password=$SPLUNK_PASS"
+200 text/xml; charset=UTF-8</code></pre>
+<p>Expect more than one fault between the login and the sid.</p>
+<h4>Docs</h4>
+<p><a href="https://help.splunk.com/en/splunk-enterprise/leverage-rest-apis/rest-api-user-manual/10.2/rest-api-user-manual/basic-concepts-about-the-splunk-platform-rest-api" target="_blank" rel="noopener">Basic concepts about the Splunk platform REST API</a><span class="b v">✅</span> · <a href="https://help.splunk.com/en/splunk-enterprise/leverage-rest-apis/rest-api-reference/10.2/search-endpoints/search-endpoint-descriptions" target="_blank" rel="noopener">Search endpoint descriptions</a><span class="b v">✅</span> (10.2, <code>search/jobs</code> POST)</p>
+<h4>Diagnostic verification</h4>
+<pre><code>from splunk_client import SplunkClient
+c = SplunkClient()
+r = c.s.post(f"{c.base}/services/auth/login", data={"username": c.user, "password": c.password})
+print(r.status_code, r.headers.get("Content-Type"), r.text[:80])
+# after each fix: print status, Content-Type and r.text[:120] before any .json(),
+# and r.json().keys() when a key is missing</code></pre>
+<details><summary>Hint</summary><p>Each failure is the server answering a different question from the one you meant to ask. Read status, Content-Type and the first characters of the body at every step. Then compare how <code>create_job</code> sends its fields with how the reference's curl examples send theirs.</p></details>
+<details><summary>Solution</summary>
+<h4>Root cause</h4>
+<ol>
+<li><code>auth/login</code> answers in XML unless asked (<code>output_mode</code> defaults to xml). <code>r.json()</code> fails on the <code>&lt;</code> at char 0.</li>
+<li><code>create_job</code> sends a JSON body. splunkd reads form fields, so the POST arrives with no <code>search</code> field, and 10.2.11 answers <b>200 with the job listing</b> (<code>links, origin, updated, generator, entry, paging</code>). <code>raise_for_status()</code> passes; <code>["sid"]</code> raises <code>KeyError: 'sid'</code>.</li>
+<li>With <code>data=</code>, the test SPL has no leading command: 400, body <code>{"messages":[{"type":"FATAL","text":"Unknown search command 'index'."}]}</code>. <code>HTTPError</code> only shows "400 Client Error", so you need <code>r.text</code>.</li>
+</ol>
+<h4>Fix</h4>
+<pre><code>--- a/splunk_client.py
++++ b/splunk_client.py
+<span class="hunk">@@ -27,6 +27,7 @@</span>
+     def login(self):
+         """Get a session key and use it on every later call."""
+         r = self.s.post(f"{self.base}/services/auth/login",
+<span class="add">+                        params={"output_mode": "json"},</span>
+                         data={"username": self.user, "password": self.password},
+                         timeout=self.timeout)
+         r.raise_for_status()
+<span class="hunk">@@ -36,9 +37,11 @@</span>
+ 
+     def create_job(self, spl, **params):
+         """Start a search job and return its sid."""
+<span class="add">+        if not spl.lstrip().startswith(("search ", "|")):</span>
+<span class="add">+            spl = f"search {spl}"</span>
+         r = self.s.post(f"{self.base}/services/search/jobs",
+                         params={"output_mode": "json"},
+<span class="del">-                        json={"search": spl, **params},</span>
+<span class="add">+                        data={"search": spl, **params},</span>
+                         timeout=self.timeout)
+         r.raise_for_status()
+         return r.json()["sid"]</code></pre>
+<h4>Verification</h4>
+<pre><code>$ python3 splunk_client.py
+logged in
+sid: 1798110756.6</code></pre>
+</details>
+</div>
+
+<div class="task" id="t2">
+<span class="tb">15 min</span>
+<h3>Task 2 · Troubleshoot · The NOC report is wrong</h3>
+<h4>Symptom</h4>
+<p>With Task 1 fixed, <code>failed_logins.py</code> crashes. A teammate "fixed" it with <code>time.sleep(3)</code> before <code>results()</code>; it now runs, but r1 and r2 are missing. Splunk Web shows 340 login failures for the same search over 24 h.</p>
+<h4>Given evidence</h4>
+<pre><code>$ python3 failed_logins.py
+  File "splunk_client.py", line 55, in results
+    return r.json()["results"]
+requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+# the results call, logged:  status 204  Content-Type None  Content-Length 0
+
+$ python3 failed_logins.py        # with the sleep(3) patch
+device   failures
+r3             40
+r4             40
+r5             20
+TOTAL         100</code></pre>
+<h4>Docs</h4>
+<p><a href="https://help.splunk.com/en/splunk-enterprise/leverage-rest-apis/rest-api-reference/10.2/search-endpoints/search-endpoint-descriptions" target="_blank" rel="noopener">Search endpoint descriptions</a><span class="b v">✅</span> (<code>search/jobs/{search_id}</code>, <code>search/v2/jobs/{search_id}/results</code>) · <a href="https://help.splunk.com/en/splunk-enterprise/leverage-rest-apis/rest-api-tutorials/10.2/rest-api-tutorials/creating-searches-using-the-rest-api" target="_blank" rel="noopener">Creating searches using the REST API</a><span class="b v">✅</span> (10.2)</p>
+<h4>Diagnostic verification</h4>
+<pre><code>import time
+from splunk_client import SplunkClient
+import failed_logins as f
+c = SplunkClient(); c.login()
+sid = c.create_job(f.SPL, earliest_time="-24h")
+for _ in range(4):
+    job = c.s.get(f"{c.base}/services/search/jobs/{sid}", params={"output_mode": "json"}).json()
+    j = job["entry"][0]["content"]
+    print(j["dispatchState"], j.get("isDone"), j.get("resultCount")); time.sleep(1)</code></pre>
+<details><summary>Hint</summary><p>Two separate questions: when are the results ready, and how many does one GET return? The job resource answers the first. The results endpoint's parameter table answers the second. While you're in the reference, compare the path the client uses with the 10.2 entry.</p></details>
+<details><summary>Solution</summary>
+<h4>Root cause</h4>
+<ol>
+<li>Search jobs are asynchronous. Until <code>dispatchState</code> is <code>DONE</code>, the results endpoint returns <b>204 with an empty body</b>, and <code>r.json()</code> raises. <code>sleep(3)</code> is a race.</li>
+<li><code>count</code> defaults to <b>100</b>. The report counted 100 rows (the newest, so r1 and r2 fell off). <code>resultCount</code> on the job says 340.</li>
+<li>The client uses the v1 results path, which the 10.2 reference lists as deprecated and disabled. Move to <code>search/v2/…</code> while you're there.</li>
+</ol>
+<h4>Fix</h4>
+<pre><code>--- a/splunk_client.py
++++ b/splunk_client.py
+<span class="hunk">@@ -7,6 +7,7 @@</span>
+      SPLUNK_VERIFY (true | false | /path/to/ca.pem, default true)
+ """
+ import os
+<span class="add">+import time</span>
+ 
+ import requests
+ 
+<span class="hunk">@@ -46,16 +47,39 @@</span>
+         r.raise_for_status()
+         return r.json()["sid"]
+ 
+<span class="del">-    def results(self, sid):</span>
+<span class="del">-        """Return the job's result rows as a list of dicts."""</span>
+<span class="del">-        r = self.s.get(f"{self.base}/services/search/jobs/{sid}/results",</span>
+<span class="del">-                       params={"output_mode": "json"},</span>
+<span class="del">-                       timeout=self.timeout)</span>
+<span class="del">-        r.raise_for_status()</span>
+<span class="del">-        return r.json()["results"]</span>
+<span class="add">+    def wait(self, sid, timeout=120, interval=1.0):</span>
+<span class="add">+        """Poll the job until dispatchState is DONE; raise if it fails or takes too long."""</span>
+<span class="add">+        deadline = time.monotonic() + timeout</span>
+<span class="add">+        while True:</span>
+<span class="add">+            r = self.s.get(f"{self.base}/services/search/jobs/{sid}",</span>
+<span class="add">+                           params={"output_mode": "json"}, timeout=self.timeout)</span>
+<span class="add">+            r.raise_for_status()</span>
+<span class="add">+            job = r.json()["entry"][0]["content"]</span>
+<span class="add">+            if job["dispatchState"] == "DONE":</span>
+<span class="add">+                return job</span>
+<span class="add">+            if job["dispatchState"] == "FAILED" or job.get("isFailed"):</span>
+<span class="add">+                raise RuntimeError(f"search {sid} failed: {job.get('messages')}")</span>
+<span class="add">+            if time.monotonic() &gt; deadline:</span>
+<span class="add">+                raise TimeoutError(f"search {sid} still {job['dispatchState']} after {timeout} s")</span>
+<span class="add">+            time.sleep(interval)</span>
+<span class="add">+</span>
+<span class="add">+    def results(self, sid, page=1000):</span>
+<span class="add">+        """Return all result rows of a finished job, page by page (v2 endpoint)."""</span>
+<span class="add">+        rows, offset = [], 0</span>
+<span class="add">+        while True:</span>
+<span class="add">+            r = self.s.get(f"{self.base}/services/search/v2/jobs/{sid}/results",</span>
+<span class="add">+                           params={"output_mode": "json", "count": page, "offset": offset},</span>
+<span class="add">+                           timeout=self.timeout)</span>
+<span class="add">+            r.raise_for_status()</span>
+<span class="add">+            batch = r.json()["results"]</span>
+<span class="add">+            rows.extend(batch)</span>
+<span class="add">+            if len(batch) &lt; page:</span>
+<span class="add">+                return rows</span>
+<span class="add">+            offset += page</span>
+ 
+     def search(self, spl, **params):
+         sid = self.create_job(spl, **params)
+<span class="add">+        self.wait(sid)</span>
+         return self.results(sid)
+ 
+ </code></pre>
+<p class="why">Tested: a missing lookup gives 201, then fails, and <code>wait()</code> raises Splunk's FATAL text. <code>| stats count by host</code> in the SPL would return five rows, but paging is the general fix.</p>
+<h4>Verification</h4>
+<pre><code>$ python3 failed_logins.py
+device   failures
+r1            120
+r2             95
+r3             60
+r4             40
+r5             25
+TOTAL         340          # same total with results(sid, page=25)</code></pre>
+</details>
+</div>
+
+<div class="task" id="t3">
+<span class="tb">10 min</span>
+<h3>Task 3 · Troubleshoot · Nothing gets acknowledged</h3>
+<h4>Symptom</h4>
+<p><code>python3 hec_forward.py sample.jsonl</code> should print <code>acknowledged</code> for 10 events sent with the <code>netops-ack</code> token from <code>setup_lab.py</code>. It fails.</p>
+<h4>Given evidence</h4>
+<pre><code>$ python3 hec_forward.py sample.jsonl
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://&lt;host&gt;:8088/services/collector/event
+
+$ curl -sk "$SPLUNK_HEC/services/collector/event" -H "Authorization: Bearer $SPLUNK_HEC_TOKEN" -d '{"event":"probe"}'
+{"text":"Invalid authorization","code":3}</code></pre>
+<p>Expect more than one fault.</p>
+<h4>Docs</h4>
+<p><a href="https://help.splunk.com/en/splunk-enterprise/get-started/get-data-in/10.2/get-data-with-http-event-collector/troubleshoot-http-event-collector" target="_blank" rel="noopener">Troubleshoot HTTP Event Collector</a><span class="b v">✅</span> (code table) · <a href="https://help.splunk.com/en/splunk-enterprise/get-started/get-data-in/10.2/get-data-with-http-event-collector/about-http-event-collector-indexer-acknowledgment" target="_blank" rel="noopener">About HTTP Event Collector Indexer Acknowledgment</a><span class="b v">✅</span> (10.2)</p>
+<h4>Diagnostic verification</h4>
+<pre><code># the token's settings, in Splunk Web's search bar or one oneshot call:
+| rest /services/data/inputs/http | table title index indexes useACK disabled
+# then print r.status_code and r.text on every HEC reply before .json()</code></pre>
+<details><summary>Hint</summary><p>Every HEC 4xx body has a numeric code; look each one up in the table. The token's settings explain one of them. When a key lookup fails, print the reply you got, not the one in the docs.</p></details>
+<details><summary>Solution</summary>
+<h4>Root cause</h4>
+<ol>
+<li>HEC takes <code>Authorization: Splunk &lt;token&gt;</code> (or Basic <code>x:&lt;token&gt;</code>). <code>Bearer</code> is code 3. The habit comes from 8089, where 10.2.11 accepted <code>Bearer</code> with a session key.</li>
+<li>The token has <code>useACK=1</code>, so every send and every ack query needs <code>X-Splunk-Request-Channel</code> with a GUID: otherwise 400, code 10, "Data channel is missing".</li>
+<li>10.2.11 replies <code>{"text":"Success","code":0,"ackId":0}</code>. The docs print <code>ackID</code>. <code>KeyError: 'ackID'</code> came <b>after</b> a 200, so those 10 events were indexed.</li>
+</ol>
+<h4>Fix</h4>
+<pre><code>--- a/hec_forward.py
++++ b/hec_forward.py
+<span class="hunk">@@ -10,6 +10,7 @@</span>
+ import os
+ import sys
+ import time
+<span class="add">+import uuid</span>
+ 
+ import requests
+ 
+<span class="hunk">@@ -29,7 +30,7 @@</span>
+     body = "".join(json.dumps(e) for e in events)
+     r = s.post(f"{HEC}/services/collector/event", data=body, timeout=30)
+     r.raise_for_status()
+<span class="del">-    return r.json()["ackID"]</span>
+<span class="add">+    return r.json()["ackId"]          # 10.2.11 sends ackId; the docs print ackID</span>
+ 
+ 
+ def wait_ack(s, ack_id, timeout=30):
+<span class="hunk">@@ -47,7 +48,8 @@</span>
+ def main(path):
+     s = requests.Session()
+     s.verify = VERIFY
+<span class="del">-    s.headers["Authorization"] = f"Bearer {TOKEN}"</span>
+<span class="add">+    s.headers["Authorization"] = f"Splunk {TOKEN}"</span>
+<span class="add">+    s.headers["X-Splunk-Request-Channel"] = str(uuid.uuid4())   # one channel per client run</span>
+     events = load(path)
+     ack_id = send(s, events)
+     print(f"sent {len(events)} events, ack id {ack_id}")</code></pre>
+<h4>Verification</h4>
+<pre><code>$ python3 hec_forward.py sample.jsonl
+sent 10 events, ack id 0
+acknowledged                       # about 2 s; source=hec:lab-t3 holds 20 if a run reached the KeyError</code></pre>
+<p class="why">Ack ids start at 0 on each new channel. A GUID per client run follows the doc's rule: create your own GUID and send only on it (<a href="https://www.rfc-editor.org/info/rfc9562/" target="_blank" rel="noopener">RFC 9562</a><span class="b v">✅</span> defines UUIDs).</p>
+</details>
+</div>
+
+<div class="task" id="t4">
+<span class="tb">20 min</span>
+<h3>Task 4 · Modify · Forward the full feed safely</h3>
+<h4>Starting point</h4>
+<p>Your fixed <code>hec_forward.py</code> (the Task 3 solution). Don't run it on <code>events.jsonl</code>; this is what it did here:</p>
+<pre><code>$ python3 hec_forward.py events.jsonl
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: .../services/collector/event
+# and in Splunk: source=hec:lab-t4 holds seq 1-16, nothing after</code></pre>
+<h4>Change requirement</h4>
+<ul class="tight">
+<li>Before sending, reject records whose <code>event</code> is missing or blank, or whose <code>time</code> isn't a number (epoch seconds). Write them to <code>rejects.jsonl</code> with line number and reason.</li>
+<li>Send in chunks of <code>HEC_CHUNK</code> events (default 20).</li>
+<li>On a 400 with <code>invalid-event-number</code>: don't resend the events before it, reject that event with HEC's text, send the rest of the chunk.</li>
+<li>On a busy code (9, 18–20, 23, 26, 27): back off 1, 2, 4, 8, 16 s and resend the same chunk; give up after five tries.</li>
+<li>Poll all ack ids together until all are true or 60 s pass. Print sent and rejected counts.</li>
+</ul>
+<h4>Reference (run on 10.2.11 this morning)</h4>
+<ul class="tight">
+<li><code>"event":""</code> → 400 code 13; no <code>event</code> → 12; ISO-string <code>time</code> → 15; an index outside the token's list → 7.</li>
+<li>Events before the refused one are indexed; it and everything after it aren't.</li>
+<li><code>invalid-event-number</code> counts from <b>0</b> for codes 6, 12, 13, 15 and from <b>1</b> for code 7.</li>
+<li>On an ack token that 400 still carries an <code>ackId</code> for the indexed prefix.</li>
+</ul>
+<h4>Docs</h4>
+<p><a href="https://help.splunk.com/en/splunk-enterprise/get-started/get-data-in/10.2/get-data-with-http-event-collector/troubleshoot-http-event-collector" target="_blank" rel="noopener">Troubleshoot HTTP Event Collector</a><span class="b v">✅</span> · <a href="https://help.splunk.com/en/splunk-enterprise/get-started/get-data-in/10.2/get-data-with-http-event-collector/about-http-event-collector-indexer-acknowledgment" target="_blank" rel="noopener">About HTTP Event Collector Indexer Acknowledgment</a><span class="b v">✅</span> (client behaviour) · <a href="https://help.splunk.com/en/splunk-enterprise/get-started/get-data-in/10.2/get-data-with-http-event-collector/format-events-for-http-event-collector" target="_blank" rel="noopener">Format events for HTTP Event Collector</a><span class="b v">✅</span> (<code>time</code>, batching)</p>
+<h4>Verification</h4>
+<pre><code>$ python3 hec_forward.py events.jsonl
+sent 57 of 60 events in 4 requests; rejected 3 (rejects.jsonl)
+all acknowledged
+$ cut -c1-60 rejects.jsonl            # lines 17, 33, 48
+# README's oneshot curl: distinct_seq 57, events 57 (no duplicates, no 17/33/48)</code></pre>
+<details><summary>Hint</summary><p>Keep each record paired with its line number from the moment you read the file; every later decision needs it. Treat the 400 reply as a cursor into the chunk, not as the chunk failing.</p></details>
+<details><summary>Solution (diff against the Task 3 solution)</summary>
+<pre><code>--- a/hec_forward.py
++++ b/hec_forward.py
+<span class="hunk">@@ -25,24 +25,67 @@</span>
+         return [json.loads(line) for line in fh if line.strip()]
+ 
+ 
+<span class="add">+CHUNK = int(os.environ.get("HEC_CHUNK", "20"))</span>
+<span class="add">+BUSY = {9, 18, 19, 20, 23, 26, 27}      # 503/429 codes: nothing taken, try the same chunk later</span>
+<span class="add">+</span>
+<span class="add">+</span>
+<span class="add">+def check(e):</span>
+<span class="add">+    """Return None if HEC should take the event, else why not."""</span>
+<span class="add">+    ev = e.get("event")</span>
+<span class="add">+    if ev is None or (isinstance(ev, str) and not ev.strip()):</span>
+<span class="add">+        return "event missing or blank (HEC code 12/13)"</span>
+<span class="add">+    t = e.get("time")</span>
+<span class="add">+    if t is not None and (isinstance(t, bool) or not isinstance(t, (int, float))):</span>
+<span class="add">+        return "time is not epoch seconds (HEC code 15)"</span>
+<span class="add">+    return None</span>
+<span class="add">+</span>
+<span class="add">+</span>
+ def send(s, events):
+<span class="del">-    """POST one batch to the event endpoint and return its ack id."""</span>
+<span class="del">-    body = "".join(json.dumps(e) for e in events)</span>
+<span class="del">-    r = s.post(f"{HEC}/services/collector/event", data=body, timeout=30)</span>
+<span class="del">-    r.raise_for_status()</span>
+<span class="del">-    return r.json()["ackId"]          # 10.2.11 sends ackId; the docs print ackID</span>
+<span class="add">+    """POST one chunk. Return (ack_id, None), or (ack_id, (i, text)) if HEC refused event i."""</span>
+<span class="add">+    body = "".join(json.dumps(e) for _, e in events)</span>
+<span class="add">+    for attempt in range(5):</span>
+<span class="add">+        r = s.post(f"{HEC}/services/collector/event", data=body, timeout=30)</span>
+<span class="add">+        reply = r.json()</span>
+<span class="add">+        if r.status_code in (429, 503) and reply.get("code") in BUSY:</span>
+<span class="add">+            time.sleep(2 ** attempt)</span>
+<span class="add">+            continue</span>
+<span class="add">+        if r.status_code == 400 and "invalid-event-number" in reply:</span>
+<span class="add">+            n = reply["invalid-event-number"]</span>
+<span class="add">+            i = n - 1 if reply["code"] == 7 else n    # 10.2.11: code 7 counts from 1, others from 0</span>
+<span class="add">+            return reply.get("ackId"), (i, reply["text"])</span>
+<span class="add">+        r.raise_for_status()</span>
+<span class="add">+        return reply["ackId"], None</span>
+<span class="add">+    raise RuntimeError(f"HEC still busy after 5 tries: {reply}")</span>
+ 
+ 
+<span class="del">-def wait_ack(s, ack_id, timeout=30):</span>
+<span class="del">-    """Poll the ack endpoint until the batch is acknowledged or the timeout runs out."""</span>
+<span class="add">+def forward(s, events):</span>
+<span class="add">+    """Send in chunks. Events before a refused one are already indexed: never resend them."""</span>
+<span class="add">+    acks, refused = [], []</span>
+<span class="add">+    for start in range(0, len(events), CHUNK):</span>
+<span class="add">+        chunk = events[start:start + CHUNK]</span>
+<span class="add">+        while chunk:</span>
+<span class="add">+            ack_id, bad = send(s, chunk)</span>
+<span class="add">+            if ack_id is not None:</span>
+<span class="add">+                acks.append(ack_id)</span>
+<span class="add">+            if bad is None:</span>
+<span class="add">+                break</span>
+<span class="add">+            i, text = bad</span>
+<span class="add">+            refused.append((*chunk[i], text))</span>
+<span class="add">+            chunk = chunk[i + 1:]</span>
+<span class="add">+    return acks, refused</span>
+<span class="add">+</span>
+<span class="add">+</span>
+<span class="add">+def wait_acks(s, ack_ids, timeout=60):</span>
+<span class="add">+    """Poll all open ack ids together. Return the ids still unconfirmed at the timeout."""</span>
+<span class="add">+    pending = set(ack_ids)</span>
+     deadline = time.monotonic() + timeout
+<span class="del">-    while time.monotonic() &lt; deadline:</span>
+<span class="del">-        r = s.post(f"{HEC}/services/collector/ack", json={"acks": [ack_id]}, timeout=30)</span>
+<span class="add">+    while pending and time.monotonic() &lt; deadline:</span>
+<span class="add">+        r = s.post(f"{HEC}/services/collector/ack", json={"acks": sorted(pending)}, timeout=30)</span>
+         r.raise_for_status()
+<span class="del">-        if r.json()["acks"][str(ack_id)]:</span>
+<span class="del">-            return True</span>
+<span class="del">-        time.sleep(2)</span>
+<span class="del">-    return False</span>
+<span class="add">+        pending -= {int(k) for k, ok in r.json()["acks"].items() if ok}</span>
+<span class="add">+        if pending:</span>
+<span class="add">+            time.sleep(2)</span>
+<span class="add">+    return pending</span>
+ 
+ 
+ def main(path):
+<span class="hunk">@@ -50,10 +93,23 @@</span>
+     s.verify = VERIFY
+     s.headers["Authorization"] = f"Splunk {TOKEN}"
+     s.headers["X-Splunk-Request-Channel"] = str(uuid.uuid4())   # one channel per client run
+<span class="del">-    events = load(path)</span>
+<span class="del">-    ack_id = send(s, events)</span>
+<span class="del">-    print(f"sent {len(events)} events, ack id {ack_id}")</span>
+<span class="del">-    print("acknowledged" if wait_ack(s, ack_id) else "NOT acknowledged within 30 s")</span>
+<span class="add">+    records = load(path)</span>
+<span class="add">+    good, rejects = [], []</span>
+<span class="add">+    for line, e in enumerate(records, 1):</span>
+<span class="add">+        reason = check(e)</span>
+<span class="add">+        if reason:</span>
+<span class="add">+            rejects.append((line, e, reason))</span>
+<span class="add">+        else:</span>
+<span class="add">+            good.append((line, e))</span>
+<span class="add">+    acks, refused = forward(s, good)</span>
+<span class="add">+    rejects += refused</span>
+<span class="add">+    with open("rejects.jsonl", "w") as fh:</span>
+<span class="add">+        for line, e, reason in sorted(rejects, key=lambda x: x[0]):</span>
+<span class="add">+            fh.write(json.dumps({"line": line, "reason": reason, "record": e}) + "\n")</span>
+<span class="add">+    pending = wait_acks(s, acks)</span>
+<span class="add">+    print(f"sent {len(records) - len(rejects)} of {len(records)} events in {len(acks)} requests; "</span>
+<span class="add">+          f"rejected {len(rejects)} (rejects.jsonl)")</span>
+<span class="add">+    print("all acknowledged" if not pending else f"NOT acknowledged: ack ids {sorted(pending)}")</span>
+ 
+ 
+ if __name__ == "__main__":</code></pre>
+<p class="why">The client catches lines 17 and 33. Only the server knows the token's indexes, so line 48 comes back as code 7 in the third chunk and the rest is resent: 4 requests. Back-off was tested against fake 503/429 replies. A rerun duplicates everything; idempotency is a 1.5 design question.</p>
+</details>
+</div>
+
+<div class="task" id="stretch">
+<span class="tb">15 min · no solution</span>
+<h3>Stretch · Least privilege for the report</h3>
+<p>Through REST only: role <code>netops_ro</code> (search <code>netops</code> only), user <code>svc-report</code>, and a 7-day auth token for it. Add a <code>SPLUNK_TOKEN</code> mode to <code>SplunkClient</code> that skips <code>login()</code> and sends <code>Bearer</code>. Show the report still says 340, then run <code>search index=main | stats count</code> with the token and explain why the answer is a 1.5 trap.</p>
+<p class="note"><a href="https://help.splunk.com/en/splunk-enterprise/administer/manage-users-and-security/10.2/authenticate-into-the-splunk-platform-with-tokens/create-authentication-tokens" target="_blank" rel="noopener">Create authentication tokens</a><span class="b v">✅</span> · <a href="https://help.splunk.com/en/splunk-enterprise/administer/manage-users-and-security/10.2/authenticate-into-the-splunk-platform-with-tokens/use-authentication-tokens" target="_blank" rel="noopener">Use authentication tokens</a><span class="b v">✅</span> (10.2). Token auth is on in the 10.2.11 image.</p>
+</div>
+</section>
+
+<section id="speed">
+<h2>Speed notes</h2>
+<ul class="tight">
+<li><b>Read before you parse:</b> <code>print(r.status_code, r.headers.get("Content-Type"), r.text[:200])</code>. <code>python3 -m pydoc requests.Response.json</code> shows when it raises.</li>
+<li><b>One-call search:</b> <code>-d exec_mode=oneshot</code> returns results inline (200, no sid). For checks, not big jobs.</li>
+<li><b>HEC token settings:</b> <code>| rest /services/data/inputs/http | table title index indexes useACK disabled</code>.</li>
+<li><b>Why did it fail?</b> <code>…/search/jobs/&lt;sid&gt;/search.log</code> for a job; <code>/services/messages</code> for dropped events.</li>
+<li><b>Is HEC up?</b> <code>GET :8088/services/collector/health</code>, no token: code 17.</li>
+<li><b>Export streams</b> one JSON object per line: iterate <code>r.iter_lines()</code>, not <code>r.json()</code>.</li>
+<li><b>CA bundle env vars</b> override <code>Session.verify = False</code>; a per-request <code>verify=False</code> still works (requests 2.33.1). <a href="https://requests.readthedocs.io/en/latest/user/advanced/#ssl-cert-verification" target="_blank" rel="noopener">SSL Cert Verification</a><span class="b v">✅</span>.</li>
+</ul>
+</section>
+
+<section id="recall">
+<h2>Recall check</h2>
+<div class="q"><p class="tag">Today · 3.1 Splunk</p><p>A script sends <code>Authorization: Bearer &lt;sessionKey&gt;</code> to 8089, then the HEC token the same way to 8088. What does each port answer on 10.2.11?</p>
+<details><summary>Answer</summary><p>8089: 200 (<code>Splunk &lt;key&gt;</code> is the documented form). 8088: 401, code 3 "Invalid authorization"; HEC wants <code>Splunk &lt;token&gt;</code> or Basic <code>x:&lt;token&gt;</code>.</p></details></div>
+<div class="q"><p class="tag">Today · 3.1, 1.5</p><p>Straight after a 201 with a sid, you GET <code>…/v2/jobs/{sid}/results?output_mode=json</code>. What comes back, and how many rows will you get once the job is done?</p>
+<details><summary>Answer</summary><p>204, empty body, so <code>.json()</code> raises. When DONE, 100 rows by default: poll <code>dispatchState</code>, then page <code>count</code>/<code>offset</code>.</p><p class="why"><a href="https://help.splunk.com/en/splunk-enterprise/leverage-rest-apis/rest-api-reference/10.2/search-endpoints/search-endpoint-descriptions" target="_blank" rel="noopener">Search endpoint descriptions</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">Today · 3.1, 1.5</p><p>Events with <code>"index":"netops2"</code> (a typo), sent with an unrestricted token, get 200 Success and never show up. Why, where's the proof, and how do you make it fail loudly?</p>
+<details><summary>Answer</summary><p>The indexer drops events for an unconfigured index and posts <code>INDEXER_MISSING_INDEX</code> to <code>/services/messages</code>. Restrict the token's indexes and the request gets 400, code 7.</p></details></div>
+<div class="q"><p class="tag">Today · 3.1, 1.5</p><p>A batch of 20 returns 400 <code>{"text":"Event field cannot be blank","code":13,"invalid-event-number":5}</code>. What's indexed, and what do you send next?</p>
+<details><summary>Answer</summary><p>Events 0–4 are in. Quarantine 5, send 6–19; resending all 20 duplicates five. For code 7 (10.2.11) the number counts from 1.</p><p class="why"><a href="https://help.splunk.com/en/splunk-enterprise/get-started/get-data-in/10.2/get-data-with-http-event-collector/troubleshoot-http-event-collector" target="_blank" rel="noopener">Troubleshoot HTTP Event Collector</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">Spaced · gap 3.1-fmc, 14 days old · 3.1</p><p>FMC and Splunk side by side: where does each one return its token after you log in, and which request header carries it afterwards?</p>
+<details><summary>Answer</summary><p>FMC: <b>response headers</b> <code>X-auth-access-token</code>/<code>X-auth-refresh-token</code>; send <code>X-auth-access-token</code> (30 min, three refreshes). Splunk: <code>sessionKey</code> in the <b>body</b>, XML unless <code>output_mode=json</code>; send <code>Authorization: Splunk &lt;key&gt;</code>.</p><p class="why"><a href="https://ciscolearning.github.io/cisco-learning-codelabs/posts/fmc-rest-token-authentication/" target="_blank" rel="noopener">FMC REST API Token Authentication</a><span class="b v">✅</span> · <a href="https://help.splunk.com/en/splunk-enterprise/leverage-rest-apis/rest-api-user-manual/10.2/rest-api-user-manual/basic-concepts-about-the-splunk-platform-rest-api" target="_blank" rel="noopener">Basic concepts</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">Spaced · gap 1.6, 7 days old · 1.6</p><p>Splunk MCP Server 2.2 offers <code>splunk_run_query</code> and <code>splunk_submit_query</code> + <code>splunk_get_query_results</code>. When should the agent use each, and which REST pattern from today does each look like?</p>
+<details><summary>Answer</summary><p><code>splunk_run_query</code> for quick, small searches: one call, like <code>exec_mode=oneshot</code>. Submit + get for long or large ones: the search-job shape, then paged results.</p><p class="why"><a href="https://help.splunk.com/en/splunk-enterprise/mcp-server-for-splunk-platform/2.2/use-and-manage-mcp-server-tools/mcp-server-tools" target="_blank" rel="noopener">MCP Server tools</a><span class="b v">✅</span></p></details></div>
+</section>
+
+<section id="deeper" class="links">
+<h2>Go deeper</h2>
+<h3>Cisco</h3>
+<ul><li><a href="https://ciscolearning.github.io/cisco-learning-codelabs/posts/fmc-rest-token-authentication/" target="_blank" rel="noopener">Cisco Secure Firewall Management Center REST API Token Authentication</a><span class="b v">✅</span></li></ul>
+<h3>Standards</h3>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9110.html#status.204" target="_blank" rel="noopener">RFC 9110 §15.3.5, 204 No Content</a><span class="b v">✅</span></li>
+<li><a href="https://www.rfc-editor.org/info/rfc9562/" target="_blank" rel="noopener">RFC 9562, Universally Unique IDentifiers (UUIDs)</a><span class="b v">✅</span></li>
+</ul>
+<h3>Third-party (Splunk Enterprise 10.2 docs)</h3>
+<ul>
+<li><a href="https://help.splunk.com/en/splunk-enterprise/leverage-rest-apis/rest-api-user-manual/10.2/rest-api-user-manual/basic-concepts-about-the-splunk-platform-rest-api" target="_blank" rel="noopener">Basic concepts about the Splunk platform REST API</a><span class="b v">✅</span></li>
+<li><a href="https://help.splunk.com/en/splunk-enterprise/leverage-rest-apis/rest-api-reference/10.2/search-endpoints/search-endpoint-descriptions" target="_blank" rel="noopener">Search endpoint descriptions</a><span class="b v">✅</span></li>
+<li><a href="https://help.splunk.com/en/splunk-enterprise/get-started/get-data-in/10.2/get-data-with-http-event-collector/troubleshoot-http-event-collector" target="_blank" rel="noopener">Troubleshoot HTTP Event Collector</a><span class="b v">✅</span></li>
+<li><a href="https://help.splunk.com/en/splunk-enterprise/get-started/get-data-in/10.2/get-data-with-http-event-collector/about-http-event-collector-indexer-acknowledgment" target="_blank" rel="noopener">About HTTP Event Collector Indexer Acknowledgment</a><span class="b v">✅</span></li>
+<li><a href="https://help.splunk.com/en/splunk-enterprise/administer/manage-users-and-security/10.2/authenticate-into-the-splunk-platform-with-tokens/use-authentication-tokens" target="_blank" rel="noopener">Use authentication tokens</a><span class="b v">✅</span></li>
+
+</ul>
+</section>
+
+<footer id="audit">
+<p><b>Links: 31 ✅ · 0 🔎 · 0 removed (15 unique URLs, every one fetched this run)</b></p>
+<p><b>⚠ unverified — test in lab:</b> everything ran on Splunk 10.2.11 in a container with Python 3.13.18 (CWS pin 3.13.9); the exam's 10.2 build may differ on <code>ackId</code> spelling, <code>Bearer</code> with a session key, code 7 numbering and v1 results still answering. HEC busy-code back-off tested against fake replies only. Whether the exam workstation sets <code>REQUESTS_CA_BUNDLE</code>. Syslog lines and events are made up.</p>
+<p>Tested from the page's own solution blocks on a fresh container: untouched starters fail as the evidence shows (JSONDecodeError at login; 401 at HEC); T1 → <code>logged in</code> + sid; T2 → TOTAL 340 (also with <code>page=25</code>); T3 → acknowledged in about 2 s; T4 → 57 sent, 3 rejected (lines 17, 33, 48), all acknowledged, 57 distinct <code>seq</code> and 57 events in Splunk.</p>
+<p><b>Next:</b> Fri 25 Dec recall quiz with pace check. Tue 29 Dec gap lab: 2.4.c MCP logging and auditing (first eligible; the last gap lab isn't MCP).</p>
+</footer>
+</div>
+</body>
+</html>
