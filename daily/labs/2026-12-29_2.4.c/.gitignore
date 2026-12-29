@@ -1,0 +1,4 @@
+audit.jsonl
+ops.log
+.venv/
+__pycache__/

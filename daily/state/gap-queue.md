@@ -13,7 +13,7 @@ Pins (2026-12-18, v1.2 package list published; re-issued 2026-12-23 as requireme
 - [x] 3.1-splunk | Splunk Enterprise REST API and HEC scripts | Modify/Troubleshoot | prereq: WB Ch 1-2 | done 2026-12-24 (ran with Ch 2 at 4/7 + Ch 2 bridge; live Splunk 10.2.11 container)
 - [x] 2.4.b | MCP elicitations | Build | prereq: 2.4-core | done 2026-12-22 (first MCP lab on fastmcp 3.2.4 / mcp 1.27.1)
 - [ ] 1.5 | Diagnose automation issues: long-running tasks, authN/authZ, connection limits, control/data-plane impact | Troubleshoot/Diagnose | prereq: WB Ch 7
-- [ ] 2.4.c | MCP logging and auditing of activity | Build/Modify | prereq: 2.4-core
+- [x] 2.4.c | MCP logging and auditing of activity | Build/Modify | prereq: 2.4-core | done 2026-12-29 (fastmcp 3.2.4 / mcp 1.27.1; + one Troubleshoot task)
 - [ ] 3.1-sdwan | Catalyst SD-WAN Manager API scripts | Modify/Troubleshoot | prereq: WB Ch 1-2
 - [ ] 2.4.d | MCP custom metadata (`_meta`) between client and server | Build | prereq: 2.4-core
 - [ ] 3.1-catc | Catalyst Center API scripts (beyond auth/pagination) | Modify/Troubleshoot | prereq: WB Ch 1-2

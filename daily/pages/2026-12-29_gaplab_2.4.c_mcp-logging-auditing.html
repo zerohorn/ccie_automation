@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP logging and auditing lab</title>
+<meta name="claude:search" content="Hands-on lab page for CCIE Automation v1.2 topic 2.4.c: logging and auditing in a Python MCP server on FastMCP 3.2.4 and protocol 2025-11-25. Four timed tasks (client log messages, an audit middleware, a stdio and redaction troubleshoot, a hash-chained audit store), collapsed hints and solutions, two diagrams, recall questions and verified links.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE: a lab workbook page, terse and exact
+   IDEA: one tool call leaves three trails for three readers
+   PICTURE: a call fanning out to the client, the ops log and the audit chain
+   COLOUR: same system as the earlier MCP pages (stone, ink, brick; night #171513)
+   TYPE: system sans, heavy titles, monospace for code only
+   LAYOUT: title + facts grid, then one reading column at 860px */
+:root{--bg:#e7e4df;--panel:#ffffff;--ink:#141210;--muted:#57524b;--rule:#c9c4bc;--accent:#c8371e;--accent-soft:#f3d6cf;--on-accent:#ffffff;--code:#f4f2ee;--ok:#1f6f43;--warn:#8a5a00;--blue:#1d4f91;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--on-accent:#171513;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--blue:#8db8f0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--on-accent:#171513;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--blue:#8db8f0;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:11}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ink);color:var(--bg)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:2px 16px;padding-block:8px;font-size:14px}
+nav.toc a{color:var(--bg);text-decoration:none;font-weight:600}
+nav.toc a:hover,nav.toc a:focus-visible{text-decoration:underline}
+header{padding-block:26px 6px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:38px 0 12px;font-weight:800;scroll-margin-top:60px}
+h3{font-size:19px;margin:0 0 6px;line-height:1.2}
+h4{font-size:15px;margin:14px 0 4px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 14px}
+.meta div{padding:8px 10px 8px 0;font-size:14px}
+.meta b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.topic{background:var(--panel);border-left:6px solid var(--accent);padding:12px 16px;margin:0 0 12px;font-size:15px}
+.note{font-size:14px;color:var(--muted)}
+ul.tight{margin:8px 0;padding-left:20px}
+ul.tight li{margin:4px 0}
+.fig{background:var(--panel);border:1px solid var(--rule);padding:14px;margin:12px 0}
+.fig svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+.fig figcaption,.fig .cap{font-size:14px;color:var(--muted);margin-top:8px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+svg .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel)}
+th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--ink);font-size:13.5px}
+td code{font-size:13px}
+.task{background:var(--panel);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:14px 16px;margin:0 0 18px}
+.task .tb{float:right;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;margin-left:10px}
+.task h4{color:var(--muted);font-size:13.5px;margin:14px 0 4px}
+.task p{margin:6px 0}
+pre{background:var(--code);border:1px solid var(--rule);padding:10px 12px;overflow-x:auto;font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal;font-size:inherit}
+details{margin-top:10px;border-top:1px dashed var(--rule);padding-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:28px}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.checks{background:var(--panel);border:1px solid var(--rule);padding:4px 16px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--rule);font-size:15px}
+.checks label:first-child{border-top:0}
+.checks input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.q{background:var(--panel);border:1px solid var(--rule);padding:12px 16px;margin:0 0 12px}
+.q .tag{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 4px}
+.q p{margin:4px 0}
+.why{color:var(--muted);font-size:15px}
+a{color:var(--accent)}
+.b{display:inline-block;font-size:12px;font-weight:700;padding:0 5px;margin-left:4px;border:1px solid currentColor;border-radius:3px;white-space:nowrap;vertical-align:1px;text-decoration:none}
+.b.v{color:var(--ok)}
+.b.i{color:var(--warn)}
+.warn{color:var(--warn);font-weight:600}
+.links h3{font-size:16px;margin:14px 0 4px}
+.links ul{margin:0;padding-left:20px}
+.links li{margin:5px 0}
+footer{margin:36px 0 0;padding-block:16px 40px;border-top:2px solid var(--ink);font-size:14px}
+footer p{margin:6px 0}
+.s-panel{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}
+.s-ink{fill:var(--ink)}
+.s-bg{fill:var(--bg)}
+.s-muted{fill:var(--muted)}
+.s-acc{fill:var(--accent)}
+.s-onacc{fill:var(--on-accent)}
+.s-soft{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.s-line{stroke:var(--ink);stroke-width:2;fill:none}
+.s-arrow{fill:var(--ink)}
+.s-code{fill:var(--code);stroke:var(--rule);stroke-width:1.5}
+@media (max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.task .tb{float:none;display:block;margin:0 0 4px}}
+.add{color:var(--ok)}
+.del{color:var(--accent)}
+.hunk{color:var(--blue)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 8px 3px 8.2em;font-size:14px}.stack td::before{content:attr(data-l);float:left;width:7.4em;margin-left:-7.6em;color:var(--muted);font-weight:600;font-size:13px}}
+.s-dash{stroke:var(--rule);stroke-width:2;stroke-dasharray:4 4;fill:none}
+.s-mline{stroke:var(--muted);stroke-width:2;fill:none}
+.s-aline{stroke:var(--accent);stroke-width:2.5;fill:none}
+
+.stack td.rh{font-weight:700}
+@media(max-width:600px){.stack td.rh{padding-left:8px;font-size:14.5px}.stack td.rh::before{content:none}}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="Contents"><div class="wrap"><a href="#snap">Snapshot</a><a href="#fit">Fit</a><a href="#concepts">Concepts</a><a href="#setup">Setup</a><a href="#tasks">Tasks</a><a href="#speed">Speed</a><a href="#recall">Recall</a><a href="#deeper">Deeper</a><a href="#audit">Audit</a></div></nav>
+
+<div class="wrap">
+<header>
+<h1>MCP logging and auditing: three trails, three readers</h1>
+<div class="meta">
+<div><b>Date</b>Tuesday 29 December 2026</div>
+<div><b>Domain</b>2.0 Infrastructure as Code (30%)</div>
+<div><b>Task mode</b>Build + Modify, one Troubleshoot</div>
+<div><b>Time box</b>54 min + 15 min stretch</div>
+<div><b>Platform</b>Candidate Workstation, fastmcp 3.2.4, mcp 1.27.1, protocol 2025-11-25. No devices</div>
+<div><b>Queue</b>Gap unit 7 of 14 (2.4.c)</div>
+</div>
+<div class="topic"><b>2.4</b> Create Python based Model Context Protocol (MCP) servers that include the following capabilities to enable Large Language Models (LLMs) to integrate with network automation systems: <b>2.4.c Logging/Auditing of activity.</b></div>
+<p class="note">Wording from the exam topics PDF in <code>reference/</code>. Same switches as the 2.4.b lab; the server is new.</p>
+</header>
+
+<section id="snap">
+<h2>Mental snapshot</h2>
+<ul class="tight">
+<li>One tool call leaves <b>three trails for three readers</b>: client log messages, an ops log, an audit trail.</li>
+<li>Only the first is protocol: <code>logging</code> capability, optional <code>logging/setLevel</code>, then <code>notifications/message</code>.</li>
+<li>FastMCP 3.2.4: <code>await ctx.info(msg, logger_name=..., extra={...})</code>. With no default level, clients get debug too.</li>
+<li>Auditing is yours: middleware around <code>tools/call</code>, one record per call, written in <code>finally</code>.</li>
+<li>A record answers when, who, what and outcome. Hash the session ID, mask secrets, never store the token.</li>
+<li>On stdio, stdout <i>is</i> the protocol. Logs go to stderr or a file.</li>
+<li>A hash chain exposes edits, deletions and reordering, not a full rewrite. Copy records off the box.</li>
+</ul>
+</section>
+
+<section id="fit">
+<h2>Where this fits</h2>
+<figure class="fig">
+<svg viewBox="0 0 440 520" role="img" aria-label="Blueprint 2.4 MCP servers has five parts: a authentication and authorization (done), b elicitations (done), c logging and auditing (today), d metadata, e structured data (done). In this lab the netchange server sends three trails: notifications/message to the MCP host and client, the ops log to a file, and one audit record per call to audit.jsonl, which the stretch task forwards to Splunk HEC.">
+<text x="0" y="16" class="s-muted" font-size="15" font-weight="700">Blueprint</text>
+<rect x="0" y="26" width="440" height="40" class="s-ink"/>
+<text x="14" y="52" class="s-bg" font-size="16" font-weight="700">2.4 Python MCP servers</text>
+<rect x="0" y="74" width="128" height="26" class="s-soft"/><text x="64" y="92" text-anchor="middle" class="s-ink" font-size="14">a authN/Z ✓</text>
+<rect x="136" y="74" width="168" height="58" class="s-acc"/><text x="220" y="98" text-anchor="middle" class="s-onacc" font-size="15" font-weight="700">c · logging/auditing</text><text x="220" y="119" text-anchor="middle" class="s-onacc" font-size="14">today</text>
+<rect x="312" y="74" width="128" height="26" class="s-soft"/><text x="376" y="92" text-anchor="middle" class="s-ink" font-size="14">b elicitation ✓</text>
+<rect x="0" y="106" width="128" height="26" class="s-panel"/><text x="64" y="124" text-anchor="middle" class="s-ink" font-size="14">d metadata</text>
+<rect x="312" y="106" width="128" height="26" class="s-soft"/><text x="376" y="124" text-anchor="middle" class="s-ink" font-size="14">e structured ✓</text>
+<text x="0" y="156" class="s-muted" font-size="14">Leans on 5.1 (no secrets in logs) and feeds 1.5 (diagnosis)</text>
+<text x="0" y="196" class="s-muted" font-size="15" font-weight="700">Three trails in this lab</text>
+<rect x="0" y="210" width="130" height="56" class="s-panel"/><text x="12" y="234" class="s-ink" font-size="15" font-weight="700">MCP host</text><text x="12" y="254" class="s-muted mono" font-size="13">check.py</text>
+<path d="M134 230 H200" class="s-line"/><path d="M196 224 L208 230 L196 236 Z" class="s-arrow"/>
+<text x="168" y="222" text-anchor="middle" class="s-muted" font-size="13">call</text>
+<path d="M208 250 H142" class="s-aline"/><path d="M146 244 L134 250 L146 256 Z" class="s-acc"/>
+<text x="171" y="270" text-anchor="middle" class="s-acc" font-size="13" font-weight="700">1</text>
+<rect x="210" y="210" width="230" height="56" class="s-soft"/><text x="222" y="234" class="s-ink" font-size="15" font-weight="700">netchange server</text><text x="222" y="254" class="s-muted mono" font-size="13">server.py · fastmcp 3.2.4</text>
+<path d="M270 266 V330" class="s-line"/><path d="M264 326 L270 338 L276 326 Z" class="s-arrow"/><text x="250" y="306" text-anchor="end" class="s-ink" font-size="13" font-weight="700">2</text>
+<path d="M390 266 V330" class="s-line"/><path d="M384 326 L390 338 L396 326 Z" class="s-arrow"/><text x="402" y="306" class="s-ink" font-size="13" font-weight="700">3</text>
+<rect x="190" y="338" width="120" height="56" class="s-panel"/><text x="202" y="362" class="s-ink" font-size="15" font-weight="700">ops.log</text><text x="202" y="382" class="s-muted" font-size="13">operator</text>
+<rect x="320" y="338" width="120" height="56" class="s-panel"/><text x="332" y="362" class="s-ink mono" font-size="14" font-weight="700">audit.jsonl</text><text x="332" y="382" class="s-muted" font-size="13">security</text>
+<path d="M380 394 V430" class="s-dash"/><path d="M374 426 L380 438 L386 426 Z" class="s-muted"/>
+<rect x="320" y="438" width="120" height="46" class="s-code"/><text x="332" y="457" class="s-ink" font-size="13">Splunk HEC</text><text x="332" y="475" class="s-muted" font-size="13">stretch task</text>
+<text x="0" y="300" class="s-muted" font-size="13">The user reads 1.</text><text x="0" y="318" class="s-muted" font-size="13">The model reads only</text><text x="0" y="336" class="s-muted" font-size="13">the tool result.</text>
+<text x="0" y="500" class="s-muted" font-size="13">1 notifications/message · 2 Python logging · 3 one record per call</text>
+</svg>
+<figcaption>Only trail 1 is MCP. Trails 2 and 3 are ordinary Python, and the blueprint's "auditing" lives there.</figcaption>
+</figure>
+</section>
+
+<section id="concepts">
+<h2>Concepts to exam depth</h2>
+<h3>L1 · Three readers, three questions</h3>
+<p>The user asks "what is it doing?", the operator "why did it fail?", security "who changed what, and can I prove it?" Each needs its own channel, level and secrets rule. Mix them and secrets reach the chat window while audit gaps hide in a debug log.</p>
+<h3>L2 · How each one moves</h3>
+<ul class="tight">
+<li><b>Client log.</b> The server lists <code>"logging": {}</code> at <code>initialize</code>. The client may send <code>logging/setLevel</code> (eight RFC 5424 levels; a bad one is -32602). The server sends <code>notifications/message</code>: <code>{"level": "warning", "logger": "netchange.change", "data": {...}}</code>.</li>
+<li><b>Ops log.</b> A record created on <code>netchange.devices</code> propagates to the handlers of <code>netchange</code>. Logger filters run only where a record is created; handler filters run on everything the handler writes.</li>
+<li><b>Audit trail.</b> Middleware wraps each request, first added = outermost. <code>on_call_tool</code> sees the arguments before the tool runs and any exception after.</li>
+</ul>
+<figure class="fig">
+<svg viewBox="0 0 440 480" role="img" aria-label="One tools/call in five steps. 1 AuditMiddleware starts the timer. 2 the tool calls ctx.info and ctx.warning, which reach the client as notifications/message. 3 the tool logs with Python logging and pushes config, which reaches ops.log through a FileHandler with the redaction filter on the handler. 4 the tool returns or raises, which reaches the client as the result or isError. 5 in finally, AUDIT.append writes a record with seq, prev and hash to audit.jsonl. Records chain: record 1 prev is zeros, record 2 prev is record 1 hash. On stdio, stdout carries JSON-RPC only; text printed without a newline joins the next message and the client drops it.">
+<rect x="0" y="0" width="200" height="46" class="s-panel"/><text x="12" y="19" class="s-ink" font-size="14" font-weight="700">1 AuditMiddleware</text><text x="12" y="37" class="s-muted" font-size="13">timer starts, args seen</text>
+<rect x="0" y="60" width="200" height="46" class="s-panel"/><text x="12" y="79" class="s-ink" font-size="14" font-weight="700">2 ctx.info / warning</text><text x="12" y="97" class="s-muted" font-size="13">inside the tool</text>
+<path d="M200 83 H232" class="s-aline"/><path d="M228 77 L240 83 L228 89 Z" class="s-acc"/>
+<rect x="240" y="60" width="200" height="46" class="s-soft"/><text x="252" y="79" class="s-ink" font-size="14" font-weight="700">client</text><text x="252" y="97" class="s-muted mono" font-size="13">notifications/message</text>
+<rect x="0" y="120" width="200" height="46" class="s-panel"/><text x="12" y="139" class="s-ink" font-size="14" font-weight="700">3 LOG.info, push()</text><text x="12" y="157" class="s-muted" font-size="13">Python logging</text>
+<path d="M200 143 H232" class="s-line"/><path d="M228 137 L240 143 L228 149 Z" class="s-arrow"/>
+<rect x="240" y="120" width="200" height="46" class="s-panel"/><text x="252" y="139" class="s-ink" font-size="14" font-weight="700">ops.log</text><text x="252" y="157" class="s-muted" font-size="13">FileHandler + filter</text>
+<rect x="0" y="180" width="200" height="46" class="s-panel"/><text x="12" y="199" class="s-ink" font-size="14" font-weight="700">4 return or raise</text><text x="12" y="217" class="s-muted" font-size="13">Denied, ToolError, …</text>
+<path d="M200 203 H232" class="s-line"/><path d="M228 197 L240 203 L228 209 Z" class="s-arrow"/>
+<rect x="240" y="180" width="200" height="46" class="s-panel"/><text x="252" y="199" class="s-ink" font-size="14" font-weight="700">client</text><text x="252" y="217" class="s-muted" font-size="13">result or isError</text>
+<rect x="0" y="240" width="200" height="46" class="s-acc"/><text x="12" y="259" class="s-onacc" font-size="14" font-weight="700">5 finally:</text><text x="12" y="277" class="s-onacc mono" font-size="13">AUDIT.append()</text>
+<path d="M200 263 H232" class="s-line"/><path d="M228 257 L240 263 L228 269 Z" class="s-arrow"/>
+<rect x="240" y="240" width="200" height="46" class="s-soft"/><text x="252" y="259" class="s-ink mono" font-size="14" font-weight="700">audit.jsonl</text><text x="252" y="277" class="s-muted mono" font-size="13">seq · prev · hash</text>
+<rect x="0" y="306" width="132" height="50" class="s-code"/><text x="10" y="326" class="s-ink mono" font-size="13">#1 prev 0000…</text><text x="10" y="344" class="s-ink mono" font-size="13">hash 5256…</text>
+<path d="M132 331 H148" class="s-line"/><path d="M144 325 L154 331 L144 337 Z" class="s-arrow"/>
+<rect x="154" y="306" width="132" height="50" class="s-code"/><text x="164" y="326" class="s-ink mono" font-size="13">#2 prev 5256…</text><text x="164" y="344" class="s-ink mono" font-size="13">hash e137…</text>
+<path d="M286 331 H302" class="s-line"/><path d="M298 325 L308 331 L298 337 Z" class="s-arrow"/>
+<rect x="308" y="306" width="132" height="50" class="s-code"/><text x="318" y="326" class="s-ink mono" font-size="13">#3 prev e137…</text><text x="318" y="344" class="s-ink mono" font-size="13">hash …</text>
+<rect x="0" y="378" width="440" height="96" class="s-code"/>
+<text x="12" y="400" class="s-ink" font-size="14"><tspan font-weight="700">stdio:</tspan> stdout carries JSON-RPC only, one</text>
+<text x="12" y="419" class="s-ink" font-size="14">message per line. Text with no newline joins</text>
+<text x="12" y="438" class="s-ink" font-size="14">the next message, and the client drops it:</text>
+<text x="12" y="461" class="s-acc mono" font-size="13">hq-acc-01 ok; {"method":"notifications/…</text>
+</svg>
+<figcaption>Hashes are the first two records from the HTTP check run. Step 2 goes out over SSE on HTTP and as stdout lines on stdio.</figcaption>
+</figure>
+<h3>L3 · Exam detail</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>Client log</th><th>Ops log</th><th>Audit trail</th></tr></thead>
+<tbody>
+<tr><td class="rh">Reader</td><td data-l="Client log">User, host UI</td><td data-l="Ops log">Whoever runs the server</td><td data-l="Audit">Security, change review</td></tr>
+<tr><td class="rh">Channel</td><td data-l="Client log"><code>notifications/message</code></td><td data-l="Ops log">stderr or a file, never stdout on stdio</td><td data-l="Audit">Append-only file, then off the box</td></tr>
+<tr><td class="rh">Level set by</td><td data-l="Client log">Client <code>setLevel</code>, else your default</td><td data-l="Ops log">You (<code>FASTMCP_LOG_LEVEL</code> for FastMCP's own)</td><td data-l="Audit">Nobody: every call, never sampled</td></tr>
+<tr><td class="rh">Holds</td><td data-l="Client log">Progress, warnings, context in <code>extra</code></td><td data-l="Ops log">Detail for debugging</td><td data-l="Audit">When, who, what, outcome, duration</td></tr>
+<tr><td class="rh">Never</td><td data-l="Client log">Credentials, personal data, internals (spec MUST NOT)</td><td data-l="Ops log">Secrets: mask on the handler</td><td data-l="Audit">Tokens, passwords, raw session IDs</td></tr>
+<tr><td class="rh">fastmcp 3.2.4</td><td data-l="Client log"><code>ctx.info(...)</code>, <code>client_log_level=</code></td><td data-l="Ops log"><code>logging</code>; built-in <code>LoggingMiddleware</code></td><td data-l="Audit">Your <code>Middleware.on_call_tool</code></td></tr>
+</tbody></table></div>
+<ul class="tight">
+<li>FastMCP copies each client message into Python logging with your <code>extra</code>. A key that is a LogRecord attribute (<code>name</code>, <code>msg</code>, <code>args</code>, <code>message</code>) failed the tool with <code>"Attempt to overwrite 'name' in LogRecord"</code> at the default <code>FASTMCP_LOG_LEVEL=INFO</code>, and passed at <code>WARNING</code>.</li>
+<li>Built-in <code>StructuredLoggingMiddleware(include_payloads=True)</code> logged the arguments in clear, community included, with no principal and no result. Its loggers sit under <code>fastmcp</code>, which doesn't propagate: pass <code>logger=</code>.</li>
+<li><code>%(asctime)s</code> is local time with no offset (ops log 06:02, audit <code>ts</code> 11:02+00:00). Use <code>Formatter.converter = time.gmtime</code> or UTC ISO fields.</li>
+</ul>
+</section>
+
+<section id="setup">
+<h2>Lab setup</h2>
+<div class="checks">
+<label><input type="checkbox"><span>Repo pulled: <code>cd ~/ccie_automation &amp;&amp; git pull</code>, then <code>cd daily/labs/2026-12-29_2.4.c</code></span></label>
+<label><input type="checkbox"><span><code>fastmcp version</code> shows FastMCP 3.2.4 and MCP 1.27.1. If not: <code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -r requirements.txt</code></span></label>
+<label><input type="checkbox"><span><code>python check.py</code> runs and ends with <code>0/19 passed</code> (Task 3's stdio check waits 10 s)</span></label>
+<label><input type="checkbox"><span>Port 8000 free on <code>127.0.0.1</code> for the HTTP part of Task 2</span></label>
+</div>
+<p class="note">No CML or dCloud. <code>inventory.json</code> stands in for the HORNLAB01 access switches; <code>check.py</code> plays the host and uses temporary trail files.</p>
+</section>
+
+<section id="tasks">
+<h2>Tasks</h2>
+
+<div class="task" id="t1">
+<span class="tb">12 min</span>
+<h3>Task 1 · Tell the client what's happening <span class="note">(Build)</span></h3>
+<h4>Requirement</h4>
+<ul class="tight">
+<li>Clients that never send <code>logging/setLevel</code> get <code>info</code> and up; others get what they asked for.</li>
+<li><code>delete_vlan</code> logs on <code>netchange.change</code>: one info before the change (<code>extra</code>: <code>vlan_id</code>, <code>site</code>, <code>switches</code>); one warning if access ports use the VLAN (<code>extra.ports</code> like <code>"hq-acc-01 Gi1/0/3"</code>); one debug per switch once it's removed (<code>extra.switch</code>).</li>
+<li><code>rotate_community</code> sends one info after the change with <code>extra.switch</code>. The community value appears in no message.</li>
+</ul>
+<h4>Reference</h4>
+<ul class="tight">
+<li><code>await ctx.info(message, logger_name=..., extra={...})</code>; also <code>debug</code>, <code>warning</code>, <code>error</code> and <code>ctx.log(message, level=...)</code>. On the wire: <code>"logger": "netchange.change", "data": {"msg": "...", "extra": {...}}</code>.</li>
+<li>FastMCP declares <code>"logging": {}</code> and stores each session's <code>setLevel</code>. With no default it sent debug to a client that never asked. <code>FastMCP(..., client_log_level="info")</code> or <code>FASTMCP_CLIENT_LOG_LEVEL=info</code> sets one.</li>
+<li><code>extra</code> keys must not be LogRecord attributes (L3). Spec: no credentials, personal data or attack-useful internals in log messages.</li>
+</ul>
+<h4>Docs</h4>
+<p><a href="https://gofastmcp.com/docs/v3/servers/logging#structured-logging" target="_blank" rel="noopener">FastMCP v3: Client Logging</a><span class="b v">✅</span> · <a href="https://modelcontextprotocol.io/specification/2025-11-25/server/utilities/logging#setting-log-level" target="_blank" rel="noopener">Spec 2025-11-25 Logging: Setting Log Level</a><span class="b v">✅</span> · <a href="https://modelcontextprotocol.io/specification/2025-11-25/server/utilities/logging#security" target="_blank" rel="noopener">Logging: Security</a><span class="b v">✅</span> · <a href="https://docs.python.org/3.13/library/logging.html#logrecord-attributes" target="_blank" rel="noopener">Python: LogRecord attributes</a><span class="b v">✅</span></p>
+<h4>Verification</h4>
+<pre><code>python check.py 1          # 5/5 passed
+python check.py 1 -v       # prints each log message the client received
+# Ignore stray text between the result lines for now.</code></pre>
+<details><summary>Hint</summary><p>The default is one constructor argument. FastMCP already honours <code>setLevel</code> per session, so the rest is three awaits in <code>delete_vlan</code> and one in <code>rotate_community</code>.</p></details>
+<details><summary>Solution</summary>
+<pre data-sol="t1"><code>mcp = FastMCP("netchange", auth=lab_auth(), client_log_level="info")
+
+
+@mcp.tool
+async def delete_vlan(vlan_id: int, site: Site, ctx: Context) -&gt; ChangeResult:
+    """Delete a VLAN from every switch at a site."""
+    who = require_writer(ctx)
+    targets = [s for s in switches_at(site) if str(vlan_id) in s["vlans"]]
+    if not targets:
+        raise ToolError(f"VLAN {vlan_id} does not exist at {site}. No change made.")
+    names = [s["name"] for s in targets]
+    ports = [f"{s['name']} {p['name']}" for s in targets for p in s["ports"] if p["vlan"] == vlan_id]
+    await ctx.info(
+        f"Deleting VLAN {vlan_id} at {site} from {len(names)} switch(es): {', '.join(names)}",
+        logger_name="netchange.change",
+        extra={"vlan_id": vlan_id, "site": site, "switches": names},
+    )
+    if ports:
+        await ctx.warning(
+            f"{len(ports)} access port(s) still in VLAN {vlan_id}: {', '.join(ports)}",
+            logger_name="netchange.change",
+            extra={"vlan_id": vlan_id, "ports": ports},
+        )
+    for s in targets:
+        devices.remove_vlan(s, vlan_id)
+        await ctx.debug(
+            f"VLAN {vlan_id} removed from {s['name']}",
+            logger_name="netchange.change",
+            extra={"switch": s["name"]},
+        )
+    LOG.info("delete_vlan %s at %s by %s on %s", vlan_id, site, who, ",".join(names))
+    return ChangeResult(status="applied", detail=f"VLAN {vlan_id} deleted.", switches=names)
+
+
+@mcp.tool
+async def rotate_community(switch: str, community: str, ctx: Context) -&gt; ChangeResult:
+    """Replace the SNMP read-only community on one switch.
+
+    Lab construct: a real server would read the value from Vault (5.4) or use
+    URL elicitation (2.4.b), so the model never sees it.
+    """
+    who = require_writer(ctx)
+    sw = find_switch(switch)
+    devices.set_ro_community(sw, community)
+    LOG.info("rotate_community on %s by %s: snmp-server community %s RO", switch, who, community)
+    await ctx.info(
+        f"SNMP read-only community rotated on {switch}",
+        logger_name="netchange.change",
+        extra={"switch": switch},
+    )
+    return ChangeResult(status="applied", detail=f"Community rotated on {switch}.", switches=[switch])</code></pre>
+</details>
+</div>
+
+<div class="task" id="t2">
+<span class="tb">18 min</span>
+<h3>Task 2 · Audit every tool call <span class="note">(Build)</span></h3>
+<h4>Requirement</h4>
+<ul class="tight">
+<li><code>AuditMiddleware.on_call_tool</code> writes one record per <code>tools/call</code> via the module-level <code>AUDIT.append()</code>: outcome <code>ok</code>, <code>denied</code> (<code>Denied</code>) or <code>error</code> (anything else, bad arguments and unknown tools included). Re-raise; the client's view doesn't change.</li>
+<li>Fields: <code>ts</code> (UTC, ISO 8601), <code>request_id</code>, <code>session</code> (first 16 hex characters of SHA-256 of the session ID), <code>client</code> (<code>name/version</code>), <code>principal</code>, <code>tool</code>, <code>args</code> (redacted), <code>outcome</code>, <code>error_type</code> (class name or null), <code>duration_ms</code>.</li>
+<li><code>principal()</code>: <code>oauth:&lt;sub&gt;</code> (else <code>oauth:&lt;client_id&gt;</code>) when there's an access token. The local branch is done.</li>
+<li><code>redact()</code>: a copy with every <code>SECRET_KEYS</code> value (any key case) as <code>"***"</code>, through nested dicts and lists.</li>
+</ul>
+<h4>Reference</h4>
+<ul class="tight">
+<li><code>MiddlewareContext</code>: <code>message</code> (<code>CallToolRequestParams</code>: <code>name</code>, <code>arguments</code>), <code>timestamp</code> (UTC <code>datetime</code> at receipt), <code>fastmcp_context</code>.</li>
+<li><code>Context</code>: <code>request_id</code> (string), <code>session_id</code> (<code>Mcp-Session-Id</code> on HTTP, a generated UUID otherwise), <code>session.client_params.clientInfo</code>.</li>
+<li><code>get_access_token()</code>: <code>None</code> on stdio; with <code>StaticTokenVerifier</code>, <code>claims</code> is the token's dict.</li>
+<li>OWASP: when, where, who, what; no access tokens or passwords; hash session IDs.</li>
+</ul>
+<div class="scroll"><table>
+<thead><tr><th>Call (tested)</th><th>Exception in <code>on_call_tool</code></th><th>Client reads (isError)</th></tr></thead>
+<tbody>
+<tr><td>tool raises <code>Denied</code></td><td>the same <code>Denied</code></td><td>its text</td></tr>
+<tr><td><code>vlan_id: "abc"</code></td><td><code>pydantic_core.ValidationError</code></td><td><code>1 validation error for call[delete_vlan] ...</code></td></tr>
+<tr><td>unknown tool</td><td><code>fastmcp.exceptions.NotFoundError</code></td><td><code>Unknown tool: 'drop_all_vlans'</code></td></tr>
+<tr><td>tool raises <code>KeyError('secret')</code></td><td><code>ToolError</code></td><td><code>Error calling tool 't': 'secret'</code></td></tr>
+</tbody></table></div>
+<h4>Docs</h4>
+<p><a href="https://gofastmcp.com/docs/v3/servers/middleware#on_call_tool" target="_blank" rel="noopener">FastMCP v3 Middleware: on_call_tool</a><span class="b v">✅</span> · <a href="https://gofastmcp.com/docs/v3/servers/middleware#middlewarecontext" target="_blank" rel="noopener">MiddlewareContext</a><span class="b v">✅</span> · <a href="https://gofastmcp.com/docs/v3/servers/middleware#execution-order" target="_blank" rel="noopener">Execution Order</a><span class="b v">✅</span> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html#event-attributes" target="_blank" rel="noopener">OWASP Logging: Event attributes</a><span class="b v">✅</span> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html#data-to-exclude" target="_blank" rel="noopener">Data to exclude</a><span class="b v">✅</span></p>
+<h4>Verification</h4>
+<pre><code>python check.py 2          # 5/5 passed
+python check.py 2 -v       # prints each audit record
+python server.py --http &amp;   # then, in the same folder:
+python check.py --http     # 2/2 passed: oauth:ops-bot ok, oauth:noc-view denied
+kill %1</code></pre>
+<details><summary>Hint</summary><p>Set <code>outcome</code> in the <code>except</code> blocks and write in <code>finally</code>. Catch <code>Denied</code> before <code>Exception</code>: it is a <code>ToolError</code>.</p></details>
+<details><summary>Solution</summary>
+<pre data-sol="t2"><code>def principal(ctx: Context | None) -&gt; str:
+    """Who is calling: 'oauth:&lt;sub&gt;' over HTTP, 'local:&lt;user&gt;' on stdio."""
+    token = get_access_token()
+    if token is not None:
+        return f"oauth:{token.claims.get('sub') or token.client_id}"
+    user = os.environ.get("NETCHANGE_USER")
+    return f"local:{user}" if user else "anonymous"
+
+
+def redact(value: Any) -&gt; Any:
+    """Copy of value with every SECRET_KEYS entry replaced by '***'."""
+    if isinstance(value, dict):
+        return {
+            k: "***" if str(k).lower() in SECRET_KEYS else redact(v)
+            for k, v in value.items()
+        }
+    if isinstance(value, list):
+        return [redact(v) for v in value]
+    return value
+
+
+class AuditMiddleware(Middleware):
+    """One audit record per tools/call, whatever the outcome."""
+
+    async def on_call_tool(self, context: MiddlewareContext, call_next):
+        ctx = context.fastmcp_context
+        start = time.perf_counter()
+        outcome, error_type = "ok", None
+        try:
+            return await call_next(context)
+        except Denied:
+            outcome, error_type = "denied", "Denied"
+            raise
+        except Exception as exc:
+            outcome, error_type = "error", type(exc).__name__
+            raise
+        finally:
+            params = ctx.session.client_params if ctx else None
+            client = params.clientInfo if params else None
+            AUDIT.append({
+                "ts": context.timestamp.isoformat(),
+                "request_id": ctx.request_id if ctx else None,
+                "session": hashlib.sha256(ctx.session_id.encode()).hexdigest()[:16] if ctx else None,
+                "client": f"{client.name}/{client.version}" if client else None,
+                "principal": principal(ctx),
+                "tool": context.message.name,
+                "args": redact(context.message.arguments or {}),
+                "outcome": outcome,
+                "error_type": error_type,
+                "duration_ms": round((time.perf_counter() - start) * 1000, 2),
+            })</code></pre>
+<p class="note">A record from the HTTP run (after Task 4, hence <code>seq</code>, <code>prev</code>, <code>hash</code>): <code>"principal":"oauth:ops-bot"</code>, <code>"args":{"community":"***","switch":"branch1-acc-01"}</code>, <code>"session":"921d90035252e101"</code>, <code>"duration_ms":4.72</code>.</p>
+</details>
+</div>
+
+<div class="task" id="t3">
+<span class="tb">12 min</span>
+<h3>Task 3 · The missing warning and the leaked community <span class="note">(Troubleshoot)</span></h3>
+<h4>Symptom</h4>
+<ul class="tight">
+<li>NOC, stdio host: <code>delete_vlan 20 hq</code> said <code>applied</code>, but the warning about two ports in VLAN 20 never showed. Before Task 1 the same call hung.</li>
+<li>Security review: the SNMP community is in <code>ops.log</code>, despite the redaction filter.</li>
+<li>In memory, checks 1 and 2 pass.</li>
+</ul>
+<h4>Given evidence</h4>
+<pre><code>$ python check.py 3          # Tasks 1 and 2 done
+FAIL  3a stdio host: delete_vlan result in 10 s, every server message readable
+      -&gt; result came back, but the client dropped 1 line(s) it could not parse: 'hq-acc-01 ok; hq-acc-02 ...2"]}}},"jsonrpc":"2.0"}'; log levels received: ['info']
+FAIL  3b ops.log has the push and rotate lines, without the community
+      -&gt; ops.log contains the community:
+         2026-12-29 06:13:24,497 INFO netchange.devices push to hq-acc-02: snmp-server community N3tW0rk-RO-7731 RO
+
+# same check on the untouched starter
+      -&gt; no delete_vlan result within 10 s (list_vlans came back). Lines the client could not parse: 'hq-acc-01 ok; hq-acc-02 ...02"]},"isError":false}}'
+
+# host stderr (mcp 1.27.1 stdio client, untouched starter; traceback lines cut)
+Failed to parse JSONRPC message from server
+pydantic_core._pydantic_core.ValidationError: 1 validation error for JSONRPCMessage
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='hq-acc-01 ok; hq-acc-02 ...02"]},"isError":false}}', input_type=str]
+
+# ops.log after one rotate_community
+2026-12-29 06:11:16,638 INFO netchange.devices push to hq-acc-02: snmp-server community N3tW0rk-RO-7731 RO
+2026-12-29 06:11:16,638 INFO netchange rotate_community on hq-acc-02 by local:matt: snmp-server community *** RO</code></pre>
+<p class="note">pydantic shortens long values with <code>...</code> in the middle.</p>
+<h4>Docs</h4>
+<p><a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports#stdio" target="_blank" rel="noopener">Spec 2025-11-25 Transports: stdio</a><span class="b v">✅</span> · <a href="https://docs.python.org/3.13/library/logging.html#filter-objects" target="_blank" rel="noopener">Python logging: Filter Objects</a><span class="b v">✅</span> · <a href="https://docs.python.org/3.13/library/logging.html#logging.Logger.propagate" target="_blank" rel="noopener">Logger.propagate</a><span class="b v">✅</span> · <a href="https://developer.cisco.com/codeexchange/github/repo/CiscoDevNet/cisco-pyats-mcp-network-automation/" target="_blank" rel="noopener">Cisco pyATS MCP Server (Code Exchange)</a><span class="b v">✅</span></p>
+<h4>Diagnostic verification</h4>
+<pre><code>./raw_stdio.sh             # one line per message; each should start with {"jsonrpc" or {"method"
+python -c "import logging, server; L = logging.getLogger; print(L('netchange').filters, L('netchange').handlers[0].filters, L('netchange.devices').filters)"
+rm -f ops.log audit.jsonl  # both commands above start the server, which creates them</code></pre>
+<details><summary>Hint</summary><p>3a: read the first characters of the line the client rejected, then everything the server writes while <code>delete_vlan</code> runs. 3b: one line is masked and one isn't. Compare the logger names, then check where the filter is attached.</p></details>
+<details><summary>Solution</summary>
+<h4>Root cause</h4>
+<ul class="tight">
+<li><b>3a.</b> <code>devices.push()</code> prints progress to stdout with <code>end=""</code>. On stdio, stdout carries one JSON-RPC message per line and nothing else (spec MUST NOT). The text became the start of the next message, which the client dropped: the result before Task 1 (hang), the warning after it. The SDK writes from a worker thread, so the victim can vary. In memory there's no stdout stream.</li>
+<li><b>3b.</b> <code>RedactFilter</code> is on the <code>netchange</code> logger, so it runs only for records created there. Records from <code>netchange.devices</code> propagate to the parent's handlers and skip the parent's filters.</li>
+</ul>
+<h4>Fix</h4>
+<pre class="diff" data-sol="t3"><code><span class="hunk">--- a/devices.py</span>
+<span class="hunk">+++ b/devices.py</span>
+<span class="hunk">@@ -14,8 +14,8 @@</span>
+     """Send config lines to one switch."""
+     log.info("push to %s: %s", switch["name"], "; ".join(lines))
+     switch.setdefault("config", []).extend(lines)
+<span class="del">-    # Progress for the CLI demo, so you can see each switch finish.</span>
+<span class="del">-    print(f"{switch['name']} ok; ", end="", flush=True)</span>
+<span class="add">+    # stdout is the JSON-RPC channel on stdio: progress goes to the log.</span>
+<span class="add">+    log.info("%s ok", switch["name"])</span>
+ 
+ 
+ def remove_vlan(switch: dict, vlan_id: int) -&gt; None:
+<span class="hunk">--- a/ops_logging.py</span>
+<span class="hunk">+++ b/ops_logging.py</span>
+<span class="hunk">@@ -35,6 +35,8 @@</span>
+     handler.setFormatter(
+         logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s")
+     )
+<span class="add">+    # On the handler, not the logger: logger filters skip records that</span>
+<span class="add">+    # propagate up from child loggers such as netchange.devices.</span>
+<span class="add">+    handler.addFilter(RedactFilter())</span>
+     log.addHandler(handler)
+<span class="del">-    log.addFilter(RedactFilter())</span>
+     return log</code></pre>
+<h4>Verification</h4>
+<pre><code>python check.py 3          # 2/2 passed
+./raw_stdio.sh             # 4 lines: initialize result, info, warning, tools/call result
+python check.py            # 19/19 once Task 4 is done</code></pre>
+<p class="note">Cisco's pyATS MCP server does this by design: every log line to stderr, stdout for protocol frames.</p>
+</details>
+</div>
+
+<div class="task" id="t4">
+<span class="tb">12 min</span>
+<h3>Task 4 · Make the audit trail tamper-evident <span class="note">(Modify)</span></h3>
+<h4>Starting point</h4>
+<p><code>audit_store.py</code>: <code>append()</code> writes one canonical JSON line per record; <code>verify()</code> is a stub.</p>
+<h4>Change requirement</h4>
+<ul class="tight">
+<li><code>append()</code> adds <code>seq</code> (from 1), <code>prev</code> (previous <code>hash</code>; <code>GENESIS</code> first) and <code>hash</code> (SHA-256 hex of <code>canonical()</code> without <code>hash</code>), and returns what it wrote.</li>
+<li>A new <code>AuditStore</code> on an existing file continues the chain.</li>
+<li><code>verify(path)</code>: <code>(True, "OK: N records")</code>, or <code>(False, "line N: ...")</code> for the first edited, deleted or swapped record. The CLI exits 0 or 1 from it.</li>
+</ul>
+<h4>Reference</h4>
+<ul class="tight">
+<li><code>canonical()</code> sorts keys and drops spaces, so a record always hashes the same. <code>hashlib.sha256(text.encode()).hexdigest()</code> gives 64 hex characters.</li>
+<li>A chain catches edits, deletions and reordering, not a cut-off tail or a full rewrite. OWASP: tamper detection <i>and</i> an early copy to read-only media.</li>
+</ul>
+<h4>Docs</h4>
+<p><a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html#protection" target="_blank" rel="noopener">OWASP Logging: Protection</a><span class="b v">✅</span></p>
+<h4>Verification</h4>
+<pre><code>python check.py 4          # 7/7 passed
+./raw_stdio.sh list_vlans '{"site":"hq"}' &gt;/dev/null   # run 2-3 times to write records
+python audit_store.py verify audit.jsonl              # OK: 3 records, exit 0
+sed -i '1s/"outcome":"ok"/"outcome":"denied"/' audit.jsonl
+python audit_store.py verify audit.jsonl; echo $?     # line 1: hash mismatch, record was changed / 1</code></pre>
+<details><summary>Hint</summary><p>Keep the last <code>seq</code> and <code>hash</code> on the instance; read them from the file's last line in <code>__init__</code>. <code>verify()</code> repeats what <code>append()</code> did: pop <code>hash</code>, check <code>seq</code> and <code>prev</code>, recompute.</p></details>
+<details><summary>Solution</summary>
+<pre class="diff" data-sol="t4"><code><span class="hunk">--- a/audit_store.py</span>
+<span class="hunk">+++ b/audit_store.py</span>
+<span class="hunk">@@ -7,7 +7,7 @@</span>
+     python audit_store.py verify audit.jsonl     # exit 0 = intact, 1 = broken
+ """
+ 
+<span class="del">-import hashlib  # noqa: F401  (Task 4)</span>
+<span class="add">+import hashlib</span>
+ import json
+ import sys
+ from pathlib import Path
+<span class="hunk">@@ -24,12 +24,18 @@</span>
+     def __init__(self, path: str | Path = "audit.jsonl") -&gt; None:
+         self.path = Path(path)
+         self.path.touch(exist_ok=True)
+<span class="add">+        last = self.records()[-1:]  # restart: carry on from the last record</span>
+<span class="add">+        self.seq = last[0]["seq"] if last else 0</span>
+<span class="add">+        self.prev = last[0]["hash"] if last else GENESIS</span>
+ 
+     def append(self, record: dict) -&gt; dict:
+         """Write one record as one line and return what was written."""
+<span class="add">+        body = {**record, "seq": self.seq + 1, "prev": self.prev}</span>
+<span class="add">+        body["hash"] = hashlib.sha256(canonical(body).encode()).hexdigest()</span>
+         with self.path.open("a", encoding="utf-8") as f:
+<span class="del">-            f.write(canonical(record) + "\n")</span>
+<span class="del">-        return record</span>
+<span class="add">+            f.write(canonical(body) + "\n")</span>
+<span class="add">+        self.seq, self.prev = body["seq"], body["hash"]</span>
+<span class="add">+        return body</span>
+ 
+     def records(self) -&gt; list[dict]:
+         lines = self.path.read_text(encoding="utf-8").splitlines()
+<span class="hunk">@@ -38,9 +44,22 @@</span>
+ 
+ def verify(path: str | Path) -&gt; tuple[bool, str]:
+     """Check the chain. Returns (True, "OK: N records") or (False, reason)."""
+<span class="del">-    # TODO Task 4</span>
+<span class="del">-    n = len(AuditStore(path).records())</span>
+<span class="del">-    return True, f"OK: {n} records (not checked: no chain yet)"</span>
+<span class="add">+    seq, prev = 0, GENESIS</span>
+<span class="add">+    text = Path(path).read_text(encoding="utf-8")</span>
+<span class="add">+    for n, line in enumerate(text.splitlines(), start=1):</span>
+<span class="add">+        if not line.strip():</span>
+<span class="add">+            continue</span>
+<span class="add">+        try:</span>
+<span class="add">+            r = json.loads(line)</span>
+<span class="add">+        except json.JSONDecodeError:</span>
+<span class="add">+            return False, f"line {n}: not JSON"</span>
+<span class="add">+        claimed = r.pop("hash", None)</span>
+<span class="add">+        if r.get("seq") != seq + 1 or r.get("prev") != prev:</span>
+<span class="add">+            return False, f"line {n}: chain broken (seq {r.get('seq')}, expected {seq + 1})"</span>
+<span class="add">+        if hashlib.sha256(canonical(r).encode()).hexdigest() != claimed:</span>
+<span class="add">+            return False, f"line {n}: hash mismatch, record was changed"</span>
+<span class="add">+        seq, prev = r["seq"], claimed</span>
+<span class="add">+    return True, f"OK: {seq} records"</span>
+ 
+ 
+ if __name__ == "__main__":</code></pre>
+</details>
+</div>
+
+<div class="task" id="stretch">
+<span class="tb">15 min · no solution</span>
+<h3>Stretch · Ship the trail off the box</h3>
+<p>After each <code>append()</code>, send the record to the 24 Dec lab's Splunk HEC (index <code>netops</code>, <code>time</code> from <code>ts</code> as epoch). If HEC is down, the call still succeeds and records queue on disk. Prove it: stop and restart the container mid-run, then match the last <code>hash</code> in Splunk to the last line of <code>audit.jsonl</code>.</p>
+<p><a href="https://help.splunk.com/en/splunk-enterprise/get-started/get-data-in/10.2/get-data-with-http-event-collector/format-events-for-http-event-collector" target="_blank" rel="noopener">Format events for HTTP Event Collector (10.2)</a><span class="b v">✅</span> <span class="warn">⚠ unverified — test in lab</span></p>
+</div>
+</section>
+
+<section id="speed">
+<h2>Speed notes</h2>
+<ul class="tight">
+<li><code>fastmcp version</code> first: the v3 docs track the latest 3.x.</li>
+<li><code>python -m pydoc fastmcp.server.context.Context.log</code>: <code>level</code>, <code>logger_name</code>, <code>extra</code>.</li>
+<li><code>python -c "import inspect, fastmcp; print(inspect.signature(fastmcp.FastMCP))" | tr ',' '\n' | grep log</code> finds <code>client_log_level</code>, missing from the logging page.</li>
+<li><code>python -m pydoc fastmcp.server.middleware.MiddlewareContext</code>: the fields for a record.</li>
+<li><code>python -c "import fastmcp.server.middleware.logging as m; print(m.__file__)"</code>, then read it: real logger names are <code>fastmcp.middleware.logging</code> and <code>...structured_logging</code> (docstrings differ); <code>max_payload_length</code> is 1000 (docs: 500).</li>
+<li><code>python -m pydoc logging.Filter</code>; <code>./raw_stdio.sh</code> shows exactly what a stdio server puts on stdout.</li>
+</ul>
+</section>
+
+<section id="recall">
+<h2>Recall check</h2>
+<div class="q"><p class="tag">1 · 2.4.c</p><p>A host never sends <code>logging/setLevel</code>. Which levels does fastmcp 3.2.4 send it, and how do you change that without touching tools (two ways)?</p>
+<details><summary>Answer</summary><p>All, debug included. <code>client_log_level="info"</code> or <code>FASTMCP_CLIENT_LOG_LEVEL=info</code>; a client's <code>setLevel</code> still wins for its session.</p></details></div>
+<div class="q"><p class="tag">2 · 2.4.c, 1.5</p><p><code>ctx.info("VLAN added", extra={"name": vname})</code> works where <code>FASTMCP_LOG_LEVEL=WARNING</code> and fails on your laptop. Error and fix?</p>
+<details><summary>Answer</summary><p><code>"Attempt to overwrite 'name' in LogRecord"</code>: FastMCP also logs the message server-side with <code>extra</code>, only when that level is enabled. Rename the key (<code>vlan_name</code>).</p><p class="why"><a href="https://docs.python.org/3.13/library/logging.html#logrecord-attributes" target="_blank" rel="noopener">LogRecord attributes</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">3 · 2.4.c, 5.1</p><p>The audit write in <code>finally</code> fails (disk full) after <code>delete_vlan</code> succeeds. What do the client and the switches see? Safer design?</p>
+<details><summary>Answer</summary><p>isError <code>[Errno 28] No space left on device</code>, yet the VLAN was deleted (tested with an <code>append()</code> that raises it). The model may retry. For changes, write an intent record before <code>call_next</code> (no record, no change), the outcome after.</p></details></div>
+<div class="q"><p class="tag">4 · 2.4.c, 5.x</p><p>With the chain in place, what can someone with write access still do unnoticed, and what closes it?</p>
+<details><summary>Answer</summary><p>Cut records off the end, or rewrite them all with fresh hashes. Send each record (or the latest hash) off the box as it's written, and compare.</p><p class="why"><a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html#protection" target="_blank" rel="noopener">OWASP Logging: Protection</a><span class="b v">✅</span></p></details></div>
+<div class="q"><p class="tag">5 · Spaced, gap 2.4.a (14 days) · 2.4.a, 1.5</p><p>The IdP is down and every call gets 401. Your verifier catches <code>jwt.InvalidTokenError</code> and logs "bad token". What's really raised, and what should the ops log say?</p>
+<details><summary>Answer</summary><p><code>PyJWKClientConnectionError: Fail to fetch data from the url, err: "&lt;urlopen error [Errno 111] Connection refused&gt;"</code>: a <code>PyJWTError</code>, not an <code>InvalidTokenError</code>, so your handler misses it. Catch it, log the JWKS failure at error level, never the token.</p><p class="why">Tested on pyjwt 2.12.1 (exam pin).</p></details></div>
+<div class="q"><p class="tag">6 · Spaced, gap 1.6 (12 days) · 1.6, 2.4.c</p><p><code>measure.py events</code> (17 Dec) compared four views of <code>events.log</code>. Which goes to the model, and what must happen to it first?</p>
+<details><summary>Answer</summary><p>The rollup: 14 lines, 1,707 characters, under the 60,000 cap, with the hub1 link-down the first and last 50 lines miss. It still holds the SNMP community and the neighbour's <code>NOTE-TO-ASSISTANT</code> text: mask secrets, treat device text as data.</p><p class="why">Re-run today. Cap: <a href="https://developer.cisco.com/codeexchange/github/repo/CiscoDevNet/cisco-pyats-mcp-network-automation/" target="_blank" rel="noopener">pyATS MCP Server, PYATS_MCP_MAX_OUTPUT_CHARS</a><span class="b v">✅</span></p></details></div>
+</section>
+
+<section id="deeper" class="links">
+<h2>Go deeper</h2>
+<h3>Cisco</h3>
+<ul>
+<li><a href="https://developer.cisco.com/codeexchange/github/repo/CiscoDevNet/cisco-pyats-mcp-network-automation/" target="_blank" rel="noopener">CiscoDevNet/cisco-pyats-mcp-network-automation</a><span class="b v">✅</span>: tool-call logs on stderr, stdout for protocol frames. Community project, not TAC-supported.</li>
+</ul>
+<h3>Standards</h3>
+<ul>
+<li><a href="https://modelcontextprotocol.io/specification/2025-11-25/server/utilities/logging" target="_blank" rel="noopener">Logging, spec 2025-11-25</a><span class="b v">✅</span>: capability, <code>setLevel</code>, <code>notifications/message</code>, -32602, security rules.</li>
+<li><a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports#stdio" target="_blank" rel="noopener">Transports, spec 2025-11-25: stdio</a><span class="b v">✅</span>: newline-delimited messages, stderr for logs.</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc5424.html#section-6.2.1" target="_blank" rel="noopener">RFC 5424 §6.2.1: severities</a><span class="b v">✅</span>: the eight levels MCP reuses.</li>
+</ul>
+<h3>Third-party</h3>
+<ul>
+<li><a href="https://gofastmcp.com/docs/v3/servers/middleware#logging" target="_blank" rel="noopener">FastMCP v3 Middleware: built-in Logging</a><span class="b v">✅</span></li>
+<li><a href="https://gofastmcp.com/docs/v3/clients/logging.md" target="_blank" rel="noopener">FastMCP v3: Server Logging (client side, markdown)</a><span class="b v">✅</span>: <code>log_handler</code> and <code>LogMessage</code>.</li>
+<li><a href="https://docs.python.org/3.13/library/logging.html#logging.Formatter" target="_blank" rel="noopener">Python 3.13 logging: Formatter</a><span class="b v">✅</span>: <code>converter</code> for UTC times.</li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html#which-events-to-log" target="_blank" rel="noopener">OWASP Logging Cheat Sheet: Which events to log</a><span class="b v">✅</span>: authorization and input-validation failures are on the list.</li>
+</ul>
+</section>
+
+<footer id="audit">
+<p><b>Links: 26 ✅ · 0 🔎 · 0 removed (21 unique URLs on 10 pages, all fetched this run)</b></p>
+<p><b>⚠ unverified — test in lab:</b> the CWS itself (Python 3.13.9; ran 3.13.18 on exam pins). Real hosts' (VS Code, Claude) handling of stray stdout and log messages. Which stdio message the stray text hits (the warning in every run here). The HEC stretch.</p>
+<p>Tested from this page's solution blocks: 19/19, plus 2/2 over HTTP. Starter 0/19; each Task 3 fix clears only its own check.</p>
+<p><b>Next:</b> Thu 31 Dec, 1.5 (diagnose automation issues) with a WB Ch 7 primer. No unit is eligible while WB Ch 2 is open, and 2.4.d can't follow an MCP unit.</p>
+</footer>
+</div>
+</body>
+</html>

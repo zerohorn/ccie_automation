@@ -1,0 +1,44 @@
+{
+  "sites": ["hq", "dc1", "branch1"],
+  "switches": [
+    {
+      "name": "hq-acc-01",
+      "site": "hq",
+      "vlans": {"10": "USERS", "20": "VOICE", "99": "MGMT"},
+      "ports": [
+        {"name": "Gi1/0/1", "desc": "desk-101", "vlan": 10, "status": "up"},
+        {"name": "Gi1/0/2", "desc": "desk-102", "vlan": 10, "status": "up"},
+        {"name": "Gi1/0/3", "desc": "phone-101", "vlan": 20, "status": "up"},
+        {"name": "Gi1/0/24", "desc": "uplink-core", "vlan": 99, "status": "up"}
+      ]
+    },
+    {
+      "name": "hq-acc-02",
+      "site": "hq",
+      "vlans": {"10": "USERS", "20": "VOICE", "99": "MGMT"},
+      "ports": [
+        {"name": "Gi1/0/1", "desc": "printer-2f", "vlan": 10, "status": "up"},
+        {"name": "Gi1/0/2", "desc": "phone-201", "vlan": 20, "status": "up"},
+        {"name": "Gi1/0/3", "desc": "spare", "vlan": 10, "status": "down"}
+      ]
+    },
+    {
+      "name": "dc1-leaf-01",
+      "site": "dc1",
+      "vlans": {"100": "WEB", "200": "DB", "99": "MGMT"},
+      "ports": [
+        {"name": "Eth1/1", "desc": "web-01", "vlan": 100, "status": "up"},
+        {"name": "Eth1/2", "desc": "db-01", "vlan": 200, "status": "up"}
+      ]
+    },
+    {
+      "name": "branch1-acc-01",
+      "site": "branch1",
+      "vlans": {"10": "USERS", "99": "MGMT"},
+      "ports": [
+        {"name": "Gi0/1", "desc": "pos-01", "vlan": 10, "status": "up"},
+        {"name": "Gi0/2", "desc": "kiosk-01", "vlan": 10, "status": "up"}
+      ]
+    }
+  ]
+}
