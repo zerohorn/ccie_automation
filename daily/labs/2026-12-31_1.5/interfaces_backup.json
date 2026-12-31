@@ -1,0 +1,68 @@
+{
+  "ietf-interfaces:interfaces": {
+    "interface": [
+      {
+        "name": "GigabitEthernet1",
+        "description": "MGMT - do not touch",
+        "type": "iana-if-type:ethernetCsmacd",
+        "enabled": true,
+        "ietf-ip:ipv4": {
+          "address": [
+            {
+              "ip": "10.0.0.251",
+              "netmask": "255.255.255.0"
+            }
+          ]
+        }
+      },
+      {
+        "name": "GigabitEthernet2",
+        "description": "to switch1",
+        "type": "iana-if-type:ethernetCsmacd",
+        "enabled": true,
+        "ietf-ip:ipv4": {
+          "address": [
+            {
+              "ip": "192.168.12.1",
+              "netmask": "255.255.255.0"
+            }
+          ]
+        }
+      },
+      {
+        "name": "GigabitEthernet3",
+        "description": "to router2",
+        "type": "iana-if-type:ethernetCsmacd",
+        "enabled": true,
+        "ietf-ip:ipv4": {
+          "address": [
+            {
+              "ip": "192.168.13.1",
+              "netmask": "255.255.255.252"
+            }
+          ]
+        }
+      },
+      {
+        "name": "GigabitEthernet4",
+        "description": "spare",
+        "type": "iana-if-type:ethernetCsmacd",
+        "enabled": false
+      },
+      {
+        "name": "Loopback0",
+        "description": "router-id",
+        "type": "iana-if-type:softwareLoopback",
+        "enabled": true,
+        "ietf-ip:ipv4": {
+          "address": [
+            {
+              "ip": "10.255.0.1",
+              "netmask": "255.255.255.255"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

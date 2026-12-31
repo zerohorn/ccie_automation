@@ -1,0 +1,4 @@
+interface,description
+GigabitEthernet2,to switch1 Gi0/1 [CHG-1042]
+GigabitEthernet4,spare - reserved for CHG-1050
+Loopback0,router-id / BGP update-source [CHG-1042]

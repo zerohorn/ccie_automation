@@ -1,0 +1,114 @@
+{
+  "_note": "mock device farm for mock_ios.py; NOT real devices",
+  "devices": [
+    {
+      "hostname": "edge-sw1",
+      "port": 2201,
+      "vty": 5,
+      "exec_timeout": 600,
+      "enable_secret": "Lab-Enable-1",
+      "users": {
+        "svc-backup": {
+          "password": "Lab-Backup-1",
+          "privilege": 15
+        },
+        "netops": {
+          "password": "Lab-Ops-1",
+          "privilege": 15
+        }
+      },
+      "tech_pauses": [
+        3.0,
+        0,
+        4.0,
+        0,
+        4.0
+      ]
+    },
+    {
+      "hostname": "edge-sw2",
+      "port": 2202,
+      "vty": 5,
+      "exec_timeout": 600,
+      "enable_secret": "Lab-Enable-1",
+      "users": {
+        "svc-backup": {
+          "password": "Lab-Backup-1",
+          "privilege": 15
+        },
+        "netops": {
+          "password": "Lab-Ops-1",
+          "privilege": 15
+        }
+      }
+    },
+    {
+      "hostname": "edge-sw3",
+      "port": 2203,
+      "vty": 5,
+      "exec_timeout": 600,
+      "enable_secret": "Lab-Enable-1",
+      "users": {
+        "svc-backup": {
+          "password": "Lab-Backup-1",
+          "privilege": 1
+        },
+        "netops": {
+          "password": "Lab-Ops-1",
+          "privilege": 15
+        }
+      }
+    },
+    {
+      "hostname": "edge-sw4",
+      "port": 2204,
+      "vty": 5,
+      "exec_timeout": 600,
+      "enable_secret": "Lab-Enable-1",
+      "users": {
+        "svc-backup": {
+          "password": "Lab-Backup-1",
+          "privilege": 15
+        },
+        "netops": {
+          "password": "Lab-Ops-1",
+          "privilege": 15
+        }
+      }
+    },
+    {
+      "hostname": "edge-sw5",
+      "port": 2205,
+      "vty": 5,
+      "exec_timeout": 600,
+      "enable_secret": "Lab-Enable-1",
+      "users": {
+        "svc-backup": {
+          "password": "Rotated-2027",
+          "privilege": 15
+        },
+        "netops": {
+          "password": "Lab-Ops-1",
+          "privilege": 15
+        }
+      }
+    },
+    {
+      "hostname": "edge-sw6",
+      "port": 2206,
+      "vty": 5,
+      "exec_timeout": 600,
+      "enable_secret": "Lab-Enable-1",
+      "users": {
+        "svc-backup": {
+          "password": "Lab-Backup-1",
+          "privilege": 15
+        },
+        "netops": {
+          "password": "Lab-Ops-1",
+          "privilege": 15
+        }
+      }
+    }
+  ]
+}

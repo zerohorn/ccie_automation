@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnose automation issues lab</title>
+<meta name="claude:search" content="Hands-on lab page for CCIE Automation v1.2 topic 1.5: diagnosing network automation issues (long-running tasks, authentication and authorization, connection limits, control-plane and data-plane impact) with Netmiko 4.6.0 and RESTCONF against local mocks. Four timed troubleshoot tasks, collapsed hints and solutions, two diagrams, recall questions and verified links.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE: a lab workbook page, terse and exact
+   IDEA: name the layer that broke before you touch the code
+   PICTURE: one automation call falling through six layers, each with its own error
+   COLOUR: same system as the earlier gap-lab pages (stone, ink, brick; night #171513)
+   TYPE: system sans, heavy titles, monospace for code only
+   LAYOUT: title + facts grid, then one reading column at 860px */
+:root{--bg:#e7e4df;--panel:#ffffff;--ink:#141210;--muted:#57524b;--rule:#c9c4bc;--accent:#c8371e;--accent-soft:#f3d6cf;--on-accent:#ffffff;--code:#f4f2ee;--ok:#1f6f43;--warn:#8a5a00;--blue:#1d4f91;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--on-accent:#171513;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--blue:#8db8f0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--accent-soft:#4a221a;--on-accent:#171513;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--blue:#8db8f0;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:11}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ink);color:var(--bg)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:2px 16px;padding-block:8px;font-size:14px}
+nav.toc a{color:var(--bg);text-decoration:none;font-weight:600}
+nav.toc a:hover,nav.toc a:focus-visible{text-decoration:underline}
+header{padding-block:26px 6px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:38px 0 12px;font-weight:800;scroll-margin-top:60px}
+h3{font-size:19px;margin:0 0 6px;line-height:1.2}
+h4{font-size:15px;margin:14px 0 4px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 14px}
+.meta div{padding:8px 10px 8px 0;font-size:14px}
+.meta b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.topic{background:var(--panel);border-left:6px solid var(--accent);padding:12px 16px;margin:0 0 12px;font-size:15px}
+.note{font-size:14px;color:var(--muted)}
+ul.tight{margin:8px 0;padding-left:20px}
+ul.tight li{margin:4px 0}
+.fig{background:var(--panel);border:1px solid var(--rule);padding:14px;margin:12px 0}
+.fig svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+.fig figcaption,.fig .cap{font-size:14px;color:var(--muted);margin-top:8px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+svg .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel)}
+th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--ink);font-size:13.5px}
+td code{font-size:13px}
+.task{background:var(--panel);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:14px 16px;margin:0 0 18px}
+.task .tb{float:right;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;margin-left:10px}
+.task h4{color:var(--muted);font-size:13.5px;margin:14px 0 4px}
+.task p{margin:6px 0}
+pre{background:var(--code);border:1px solid var(--rule);padding:10px 12px;overflow-x:auto;font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal;font-size:inherit}
+details{margin-top:10px;border-top:1px dashed var(--rule);padding-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:28px}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.checks{background:var(--panel);border:1px solid var(--rule);padding:4px 16px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--rule);font-size:15px}
+.checks label:first-child{border-top:0}
+.checks input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.q{background:var(--panel);border:1px solid var(--rule);padding:12px 16px;margin:0 0 12px}
+.q .tag{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 4px}
+.q p{margin:4px 0}
+.why{color:var(--muted);font-size:15px}
+a{color:var(--accent)}
+.b{display:inline-block;font-size:12px;font-weight:700;padding:0 5px;margin-left:4px;border:1px solid currentColor;border-radius:3px;white-space:nowrap;vertical-align:1px;text-decoration:none}
+.b.v{color:var(--ok)}
+.b.i{color:var(--warn)}
+.warn{color:var(--warn);font-weight:600}
+.links h3{font-size:16px;margin:14px 0 4px}
+.links ul{margin:0;padding-left:20px}
+.links li{margin:5px 0}
+footer{margin:36px 0 0;padding-block:16px 40px;border-top:2px solid var(--ink);font-size:14px}
+footer p{margin:6px 0}
+.s-panel{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}
+.s-ink{fill:var(--ink)}
+.s-bg{fill:var(--bg)}
+.s-muted{fill:var(--muted)}
+.s-acc{fill:var(--accent)}
+.s-onacc{fill:var(--on-accent)}
+.s-soft{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.s-line{stroke:var(--ink);stroke-width:2;fill:none}
+.s-arrow{fill:var(--ink)}
+.s-code{fill:var(--code);stroke:var(--rule);stroke-width:1.5}
+@media (max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.task .tb{float:none;display:block;margin:0 0 4px}}
+.add{color:var(--ok)}
+.del{color:var(--accent)}
+.hunk{color:var(--blue)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 8px 3px 8.2em;font-size:14px}.stack td::before{content:attr(data-l);float:left;width:7.4em;margin-left:-7.6em;color:var(--muted);font-weight:600;font-size:13px}}
+.s-dash{stroke:var(--rule);stroke-width:2;stroke-dasharray:4 4;fill:none}
+.s-mline{stroke:var(--muted);stroke-width:2;fill:none}
+.s-aline{stroke:var(--accent);stroke-width:2.5;fill:none}
+
+.stack td.rh{font-weight:700}
+@media(max-width:600px){.stack td.rh{padding-left:8px;font-size:14.5px}.stack td.rh::before{content:none}}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="Contents"><div class="wrap"><a href="#snap">Snapshot</a><a href="#fit">Fit</a><a href="#concepts">Concepts</a><a href="#setup">Setup</a><a href="#tasks">Tasks</a><a href="#speed">Speed</a><a href="#recall">Recall</a><a href="#deeper">Deeper</a><a href="#audit">Audit</a></div></nav>
+
+<div class="wrap">
+<header>
+<h1>Diagnose automation issues: name the layer that broke</h1>
+<div class="meta">
+<div><b>Date</b>Thursday 31 December 2026</div>
+<div><b>Domain</b>1.0 Software Design, Development, and Deployment (20%)</div>
+<div><b>Task mode</b>Troubleshoot / Diagnose (4 tasks)</div>
+<div><b>Time box</b>58 min + 15 min stretch</div>
+<div><b>Platform</b>Candidate Workstation, Netmiko 4.6.0, paramiko 5.0.0, requests 2.33.1, local mocks. Optional replay on HORNLAB01 router1</div>
+<div><b>Queue</b>Gap unit 6 of 14 (1.5), with a WB Ch 7 bridge</div>
+</div>
+<div class="topic"><b>1.5</b> Diagnose network automation issues - such as long running tasks, authentication/authorization problems, connection limits, control plane impact, data plane impact</div>
+<p class="note">Wording from the exam topics PDF in <code>reference/</code>. The prerequisite, WB Ch 7, isn't done, so Concepts opens with a Netmiko bridge. All tasks run against local mocks, marked [mock] where their behaviour matters.</p>
+</header>
+
+<section id="snap">
+<h2>Mental snapshot</h2>
+<ul class="tight">
+<li>The error you read is usually one layer above the cause. Name the layer first: <b>read, reach, session, identity, permission, effect</b>.</li>
+<li>Netmiko class names mislead. <code>NetmikoTimeoutException</code> covers a refused port and a dropped SSH banner. Read the message.</li>
+<li>A CLI authorization failure doesn't raise. The device prints <code>% Invalid input</code> and your script saves it. Check the prompt, validate the output.</li>
+<li><code>send_command</code> stops at the prompt (10 s budget). <code>send_command_timing</code> stops after 2 s of silence. Slow commands need the first, with a bigger <code>read_timeout</code>.</li>
+<li>Each SSH session holds a vty line. A long-lived process that never disconnects runs the box out of lines.</li>
+<li>A 2xx is not "no impact". RESTCONF PUT replaces the target. PATCH merges everything you send, including leaves you don't own.</li>
+<li>Prove impact with a read before and after. Compare everything except the field you meant to change.</li>
+</ul>
+</section>
+
+<section id="fit">
+<h2>Where this fits</h2>
+<figure class="fig">
+<svg viewBox="0 0 440 556" role="img" aria-label="Blueprint domain 1.0 has six items; 1.6 is done and 1.5, diagnose, is today. Below, one automation call passes six layers: read in the library (task 1, long-running), reach over TCP, session on a vty line (task 3, connection limits), identity through AAA login (task 2, authentication), permission by privilege level (task 2, authorization), and effect on the control and data plane (task 4, PUT versus PATCH). Each layer lists the error you see there.">
+<text x="0" y="16" class="s-muted" font-size="15" font-weight="700">Blueprint</text>
+<rect x="0" y="26" width="440" height="40" class="s-ink"/>
+<text x="14" y="52" class="s-bg" font-size="15" font-weight="700">1.0 Design, Development, Deployment · 20%</text>
+<rect x="0" y="74" width="140" height="28" class="s-panel"/><text x="70" y="93" text-anchor="middle" class="s-ink" font-size="13">1.1 compare</text>
+<rect x="150" y="74" width="140" height="28" class="s-panel"/><text x="220" y="93" text-anchor="middle" class="s-ink" font-size="13">1.2 modify, SoT</text>
+<rect x="300" y="74" width="140" height="28" class="s-panel"/><text x="370" y="93" text-anchor="middle" class="s-ink" font-size="13">1.3 Git CI/CD</text>
+<rect x="0" y="108" width="140" height="28" class="s-panel"/><text x="70" y="127" text-anchor="middle" class="s-ink" font-size="13">1.4 pipeline faults</text>
+<rect x="150" y="108" width="140" height="28" class="s-acc"/><text x="220" y="127" text-anchor="middle" class="s-onacc" font-size="13" font-weight="700">1.5 diagnose · today</text>
+<rect x="300" y="108" width="140" height="28" class="s-soft"/><text x="370" y="127" text-anchor="middle" class="s-ink" font-size="13">1.6 AI design ✓</text>
+<text x="0" y="168" class="s-muted" font-size="15" font-weight="700">One automation call, six places to fail</text>
+<line x1="14" y1="186" x2="14" y2="540" class="s-line"/><polygon points="8,532 20,532 14,546" class="s-arrow"/>
+<g font-size="13">
+<rect x="28" y="182" width="412" height="52" class="s-soft"/>
+<text x="40" y="202" class="s-ink" font-weight="700">Read · Netmiko / requests</text><text x="400" y="202" text-anchor="end" class="s-acc" font-weight="700">T1</text>
+<text x="40" y="222" class="s-ink mono" font-size="12">ReadTimeout, or short output and no error</text>
+<rect x="28" y="240" width="412" height="52" class="s-panel"/>
+<text x="40" y="260" class="s-ink" font-weight="700">Reach · TCP 22 / 443</text>
+<text x="40" y="280" class="s-ink mono" font-size="12">TCP connection to device failed.</text>
+<rect x="28" y="298" width="412" height="52" class="s-soft"/>
+<text x="40" y="318" class="s-ink" font-weight="700">Session · vty lines, SSH limits</text><text x="400" y="318" text-anchor="end" class="s-acc" font-weight="700">T3</text>
+<text x="40" y="338" class="s-ink mono" font-size="12">Error reading SSH protocol banner</text>
+<rect x="28" y="356" width="412" height="52" class="s-soft"/>
+<text x="40" y="376" class="s-ink" font-weight="700">Identity · AAA login (authN)</text><text x="400" y="376" text-anchor="end" class="s-acc" font-weight="700">T2</text>
+<text x="40" y="396" class="s-ink mono" font-size="12">Authentication to device failed. · 401</text>
+<rect x="28" y="414" width="412" height="52" class="s-soft"/>
+<text x="40" y="434" class="s-ink" font-weight="700">Permission · privilege (authZ)</text><text x="400" y="434" text-anchor="end" class="s-acc" font-weight="700">T2</text>
+<text x="40" y="454" class="s-ink mono" font-size="12">% Invalid input ... (no exception) · 403</text>
+<rect x="28" y="472" width="412" height="64" class="s-soft"/>
+<text x="40" y="492" class="s-ink" font-weight="700">Effect · control plane and data plane</text><text x="400" y="492" text-anchor="end" class="s-acc" font-weight="700">T4</text>
+<text x="40" y="512" class="s-ink mono" font-size="12">204 No Content, then BGP down</text>
+<text x="40" y="528" class="s-muted" font-size="12">only a read-after-write shows it</text>
+</g>
+</svg>
+<figcaption>Shaded rows are today's tasks. The bottom row is the one no exception reports.</figcaption>
+</figure>
+</section>
+
+<section id="concepts">
+<h2>Concepts to exam depth</h2>
+<h3>L1 · Diagnose by layer, then prove it with one check</h3>
+<p>Each layer fails its own way, and the library often reports it one layer up. Name the layer, then run one check that would come out differently if you were wrong. Fix after that.</p>
+
+<h3>L2 · The mechanics behind each task</h3>
+<ul class="tight">
+<li><b>Ch 7 bridge.</b> <code>ConnectHandler(**params)</code> opens SSH; the <code>cisco_ios</code> driver sends <code>terminal width 511</code> and <code>terminal length 0</code> and learns the prompt. <code>send_command()</code> reads until that prompt. <code>send_config_set()</code> wraps config mode. A <code>with</code> block disconnects.</li>
+<li><b>Two ways to decide output has ended.</b> <code>send_command</code> is pattern-based: it waits for the prompt for up to <code>read_timeout=10.0</code> s, then raises <code>ReadTimeout</code>. <code>send_command_timing</code> is silence-based: it returns once no data has arrived for <code>last_read=2.0</code> s (<code>read_timeout=120.0</code>). <a href="https://ktbyers.github.io/netmiko/docs/netmiko/base_connection.html#netmiko.base_connection.BaseConnection.send_command_timing" target="_blank" rel="noopener">Netmiko API docs</a><span class="b v">✅</span></li>
+<li><b>Bytes don't vanish.</b> Anything arriving after a read returns lands in the next command's output.</li>
+<li><b>vty lines are the session budget.</b> Each SSH connection uses a vty line, so the vty count caps sessions. <a href="https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html" target="_blank" rel="noopener">Configure SSH on Routers</a><span class="b v">✅</span> An idle session keeps its line until closed or timed out.</li>
+<li><b>Privilege decides which commands exist.</b> IOS XE RESTCONF admits AAA users with privilege 15. <a href="https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/m_1718_prog_restconf.pdf" target="_blank" rel="noopener">RESTCONF Protocol, 17.18 (PDF)</a><span class="b v">✅</span> At privilege 1, <code>show running-config</code> is invalid input <span class="warn">[mock; ⚠ confirm on router1]</span>.</li>
+<li><b>RESTCONF writes.</b> PUT creates (201) or replaces (204) the target. Plain PATCH merges the body in and can't delete children. <a href="https://www.rfc-editor.org/rfc/rfc8040.html#section-4.5" target="_blank" rel="noopener">RFC 8040 §4.5</a><span class="b v">✅</span> <a href="https://www.rfc-editor.org/rfc/rfc8040.html#section-4.6.1" target="_blank" rel="noopener">§4.6.1</a><span class="b v">✅</span></li>
+</ul>
+
+<h3>L3 · What each layer looks like from Python</h3>
+<p class="note">Every message ran in this session (Netmiko 4.6.0, paramiko 5.0.0, requests 2.33.1). [mock] rows depend on the mock device.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Layer</th><th>What Python shows</th><th>First check</th></tr></thead>
+<tbody>
+<tr><td class="rh" data-l="Layer">Reach</td><td data-l="Shows"><code>NetmikoTimeoutException</code>: <code>TCP connection to device failed.</code> (port closed: 0.0 s)</td><td data-l="Check">IP, port, ACL, is SSH on</td></tr>
+<tr><td class="rh" data-l="Layer">Session</td><td data-l="Shows"><code>NetmikoTimeoutException</code>: <code>A paramiko SSHException occurred during connection creation: Error reading SSH protocol banner</code> [mock: vty lines full]</td><td data-l="Check"><code>ss -tnp</code> on the client, <code>show users</code> on the device</td></tr>
+<tr><td class="rh" data-l="Layer">Identity</td><td data-l="Shows"><code>NetmikoAuthenticationException</code>: <code>Authentication to device failed.</code> · HTTP 401</td><td data-l="Check">Same device, another account</td></tr>
+<tr><td class="rh" data-l="Layer">Permission</td><td data-l="Shows">No exception. Output <code>% Invalid input detected at '^' marker.</code> [mock]. <code>enable()</code> with a bad secret: <code>ValueError: Failed to enter enable mode...</code> · HTTP 403</td><td data-l="Check"><code>find_prompt()</code>, <code>check_enable_mode()</code></td></tr>
+<tr><td class="rh" data-l="Layer">Read</td><td data-l="Shows"><code>ReadTimeout</code>: <code>Pattern not detected: 'edge\\-sw1\\#' in output.</code>, or short output with no error</td><td data-l="Check">Time the command by hand, raise <code>last_read</code> once</td></tr>
+<tr><td class="rh" data-l="Layer">Effect</td><td data-l="Shows"><code>204</code>, exit 0, and something else changed</td><td data-l="Check">GET before and after, diff</td></tr>
+</tbody></table></div>
+<p>Two exam details. <code>read_timeout=0</code> means "no limit" for <code>send_command_timing</code> but makes <code>send_command</code> raise at once (0.12 s here). On HTTP, 401 is missing or bad credentials; 403 is an authenticated request refused. <a href="https://www.rfc-editor.org/rfc/rfc9110.html#status.403" target="_blank" rel="noopener">RFC 9110 §15.5.4</a><span class="b v">✅</span></p>
+</section>
+
+<section id="setup">
+<h2>Lab setup</h2>
+<div class="checks">
+<label><input type="checkbox"> <span><code>git pull</code>, then <code>cd daily/labs/2026-12-31_1.5</code>. Read the README.</span></label>
+<label><input type="checkbox"> <span>Venv with <code>pip install -r requirements.txt</code> (exam pins: netmiko 4.6.0, paramiko 5.0.0, requests 2.33.1).</span></label>
+<label><input type="checkbox"> <span><code>export LAB_USER=svc-backup LAB_PASS=Lab-Backup-1 LAB_SECRET=Lab-Enable-1</code></span></label>
+<label><input type="checkbox"> <span>Terminal 1: <code>python mock_ios.py</code> (edge-sw1 to edge-sw6 on ports 2201–2206). Terminal 2, for T4: <code>python mock_restconf.py</code> (port 8080). Restart a mock to reset it.</span></label>
+</div>
+<p class="note"><b>Lab context.</b> Mocks make the failures repeatable. The README has an optional replay on router1 (Cat8000V 17.16): a privilege-1 user, two SSH vty lines, Loopback100 over RESTCONF. Never touch Gi1. Starters read targets and credentials from the environment.</p>
+</section>
+
+<section id="tasks">
+<h2>Tasks</h2>
+
+<article class="task" id="t1">
+<span class="tb">14 min</span>
+<h3>T1 · Long-running task: the TAC bundle</h3>
+<h4>Symptom</h4>
+<p>TAC wants a bundle from edge-sw1. v1 of <code>tac_bundle.py</code> crashed; a teammate switched to <code>send_command_timing()</code> and it "works now". TAC says the show tech is 65 bytes and "show version" looks like part of a show tech.</p>
+<h4>Given evidence</h4>
+<pre><code>$ python tac_bundle_v1.py edge-sw1          # v1: conn.send_command(cmd)
+netmiko.exceptions.ReadTimeout:
+Pattern not detected: 'edge\\-sw1\\#' in output.
+
+Things you might try to fix this:
+1. Explicitly set your pattern using the expect_string argument.
+2. Increase the read_timeout to a larger value.
+
+$ python tac_bundle.py edge-sw1             # v2, the starter
+show tech-support            65 bytes   2.2 s  -&gt; bundle/edge-sw1/show_tech-support.txt
+show version               1192 bytes   2.9 s  -&gt; bundle/edge-sw1/show_version.txt
+show ip interface brief     633 bytes   4.0 s  -&gt; bundle/edge-sw1/show_ip_interface_brief.txt
+$ grep -n "^------------------" bundle/edge-sw1/*.txt
+bundle/edge-sw1/show_ip_interface_brief.txt:2:------------------ show ip interface brief ------------------
+bundle/edge-sw1/show_ip_interface_brief.txt:11:------------------ show processes cpu sorted ------------------
+bundle/edge-sw1/show_tech-support.txt:2:------------------ show clock ------------------
+bundle/edge-sw1/show_version.txt:2:------------------ show version ------------------
+bundle/edge-sw1/show_version.txt:11:------------------ show running-config ------------------</code></pre>
+<h4>Docs</h4>
+<p><a href="https://ktbyers.github.io/netmiko/docs/netmiko/base_connection.html#netmiko.base_connection.BaseConnection.send_command" target="_blank" rel="noopener">send_command</a><span class="b v">✅</span> and <a href="https://ktbyers.github.io/netmiko/docs/netmiko/base_connection.html#netmiko.base_connection.BaseConnection.send_command_timing" target="_blank" rel="noopener">send_command_timing</a><span class="b v">✅</span> in the Netmiko API docs.</p>
+<h4>Diagnostic verification</h4>
+<p>Test the hypothesis without fixing anything: a longer silence window.</p>
+<pre><code>with ConnectHandler(**params(dev)) as c:
+    for lr in (2.0, 6.0):
+        out = c.send_command_timing("show tech-support", last_read=lr)
+        print(f"last_read={lr}: {len(out)} bytes, {out.count('------------------ show')} sections")
+        c.send_command_timing("", last_read=12.0)   # drain before the next try
+# last_read=2.0: 65 bytes, 1 sections
+# last_read=6.0: 3184 bytes, 6 sections</code></pre>
+<details><summary>Hint</summary><p>How does each version decide the device has finished? Where do bytes go that arrive after the method returns?</p></details>
+<details><summary>Solution</summary>
+<p><b>Root cause.</b> show tech pauses between sections (3–4 s on the mock). v1's pattern read needed ~11 s to see the prompt and hit the 10 s default <code>read_timeout</code>. v2's timing read returned at the first 2 s of silence. The rest arrived later and was read as the next command's output, so each file holds the previous command's tail and the real show version is never read. <code>send_command_timing</code> defaults to <code>cmd_verify=False</code>, so nothing re-syncs on the echo.</p>
+<figure class="fig">
+<svg viewBox="0 0 440 300" role="img" aria-label="Timeline from 0 to 12 seconds. The device sends show tech sections at 0, 3, 7 and 11 seconds, with the prompt at 11. The timing read returns at 2.2 seconds with only the first section; show version then captures the 3 second section and show ip interface brief the 7 second section. The v1 pattern read gives up at 10 seconds with ReadTimeout. The fixed pattern read with read_timeout 300 ends at 11.1 seconds when the prompt arrives.">
+<text x="0" y="16" class="s-muted" font-size="13" font-weight="700">device sends (show tech sections, then prompt)</text>
+<rect x="40" y="26" width="10" height="26" class="s-ink"/><rect x="130" y="26" width="10" height="26" class="s-ink"/><rect x="250" y="26" width="10" height="26" class="s-ink"/><rect x="370" y="26" width="10" height="26" class="s-acc"/>
+<line x1="52" y1="39" x2="128" y2="39" class="s-dash"/><line x1="142" y1="39" x2="248" y2="39" class="s-dash"/><line x1="262" y1="39" x2="368" y2="39" class="s-dash"/>
+<text x="384" y="44" class="s-ink" font-size="12">#</text>
+<text x="0" y="78" class="s-muted" font-size="13" font-weight="700">v2: send_command_timing (2 s silence)</text>
+<rect x="40" y="86" width="66" height="26" class="s-soft"/><text x="73" y="104" text-anchor="middle" class="s-ink" font-size="11">tech</text>
+<rect x="106" y="86" width="87" height="26" class="s-soft"/><text x="149" y="104" text-anchor="middle" class="s-ink" font-size="11">"version"</text>
+<rect x="193" y="86" width="120" height="26" class="s-soft"/><text x="253" y="104" text-anchor="middle" class="s-ink" font-size="11">"ip brief"</text>
+<text x="318" y="104" class="s-muted" font-size="11">no error</text>
+<text x="0" y="140" class="s-muted" font-size="13" font-weight="700">v1: send_command, read_timeout 10</text>
+<rect x="40" y="148" width="300" height="26" class="s-panel"/><text x="332" y="166" text-anchor="end" class="s-acc" font-size="13" font-weight="700">ReadTimeout ✕</text>
+<text x="0" y="202" class="s-muted" font-size="13" font-weight="700">fix: send_command, read_timeout 300</text>
+<rect x="40" y="210" width="333" height="26" class="s-panel"/><text x="378" y="228" class="s-ink" font-size="13" font-weight="700">✓ 11.1 s</text>
+<line x1="40" y1="262" x2="400" y2="262" class="s-mline"/>
+<g font-size="11" class="s-muted"><text x="40" y="280" text-anchor="middle">0</text><text x="100" y="280" text-anchor="middle">2</text><text x="160" y="280" text-anchor="middle">4</text><text x="220" y="280" text-anchor="middle">6</text><text x="280" y="280" text-anchor="middle">8</text><text x="340" y="280" text-anchor="middle">10</text><text x="400" y="280" text-anchor="middle">12 s</text></g>
+<g class="s-mline"><line x1="40" y1="258" x2="40" y2="266"/><line x1="100" y1="258" x2="100" y2="266"/><line x1="160" y1="258" x2="160" y2="266"/><line x1="220" y1="258" x2="220" y2="266"/><line x1="280" y1="258" x2="280" y2="266"/><line x1="340" y1="258" x2="340" y2="266"/><line x1="400" y1="258" x2="400" y2="266"/></g>
+</svg>
+<figcaption>Measured on the mock. The quoted labels are what landed in each file, not what was asked for.</figcaption>
+</figure>
+<p><b>Fix.</b> Pattern-based reads everywhere, with a budget per slow command:</p>
+<pre class="diff" data-file="tac_bundle.py"><code>--- a/tac_bundle.py
++++ b/tac_bundle.py
+<span class="hunk">@@ -13,6 +13,8 @@</span>
+ from labcommon import load_inventory, params
+ 
+ COMMANDS = ["show tech-support", "show version", "show ip interface brief"]
+<span class="add">+# Pattern-based reads wait for the prompt; give slow commands a bigger budget.</span>
+<span class="add">+READ_TIMEOUT = {"show tech-support": 300}</span>
+ 
+ 
+ def main() -&gt; None:
+<span class="hunk">@@ -28,7 +30,7 @@</span>
+     with ConnectHandler(**params(dev)) as conn:
+         for cmd in COMMANDS:
+             start = time.monotonic()
+<span class="del">-            text = conn.send_command_timing(cmd)</span>
+<span class="add">+            text = conn.send_command(cmd, read_timeout=READ_TIMEOUT.get(cmd, 20))</span>
+             path = out / (cmd.replace(" ", "_") + ".txt")
+             path.write_text(text)
+             print(f"{cmd:&lt;24} {len(text):&gt;6} bytes {time.monotonic() - start:5.1f} s  -&gt; {path}")</code></pre>
+<p><b>Verification.</b></p>
+<pre><code>show tech-support          3183 bytes  11.1 s  -&gt; bundle/edge-sw1/show_tech-support.txt
+show version                278 bytes   0.1 s  -&gt; bundle/edge-sw1/show_version.txt
+show ip interface brief     455 bytes   0.1 s  -&gt; bundle/edge-sw1/show_ip_interface_brief.txt
+$ grep -c "^------------------" bundle/edge-sw1/show_tech-support.txt
+6
+$ head -1 bundle/edge-sw1/show_version.txt
+Cisco IOS XE Software, Version 17.18.1 [mock]</code></pre>
+<p class="why">Use the timing method only when there's no reliable end marker, and then set <code>last_read</code> on purpose.</p>
+</details>
+</article>
+
+<article class="task" id="t2">
+<span class="tb">12 min</span>
+<h3>T2 · authN or authZ: the nightly backup</h3>
+<h4>Symptom</h4>
+<p>Monday's change review: edge-sw3's config "shrank to two lines", edge-sw5 has no backup since Thursday. Cron shows exit 0 nightly. edge-sw3 was rebuilt from the branch template last week.</p>
+<h4>Given evidence</h4>
+<pre><code>$ python backup_configs.py; echo "exit=$?"
+OK    edge-sw1    799 bytes -&gt; backups/edge-sw1.cfg
+OK    edge-sw2    799 bytes -&gt; backups/edge-sw2.cfg
+OK    edge-sw3     56 bytes -&gt; backups/edge-sw3.cfg
+OK    edge-sw4    799 bytes -&gt; backups/edge-sw4.cfg
+FAIL  edge-sw5  NetmikoAuthenticationException: Authentication to device failed.
+OK    edge-sw6    799 bytes -&gt; backups/edge-sw6.cfg
+exit=0
+$ ls -l backups/            # size, name
+799 edge-sw1.cfg
+799 edge-sw2.cfg
+56 edge-sw3.cfg
+799 edge-sw4.cfg
+799 edge-sw6.cfg
+$ cat backups/edge-sw3.cfg
+              ^
+% Invalid input detected at '^' marker.</code></pre>
+<h4>Docs</h4>
+<p><a href="https://ktbyers.github.io/netmiko/docs/netmiko/base_connection.html" target="_blank" rel="noopener">Netmiko base_connection</a><span class="b v">✅</span> (<code>find_prompt</code>, <code>check_enable_mode</code>, <code>enable</code>). <a href="https://www.rfc-editor.org/rfc/rfc9110.html#status.401" target="_blank" rel="noopener">RFC 9110 401</a><span class="b v">✅</span> for the same split on HTTP.</p>
+<h4>Diagnostic verification</h4>
+<pre><code>from netmiko import ConnectHandler
+from netmiko.exceptions import NetmikoAuthenticationException
+from labcommon import load_inventory, params
+
+inv = {d["name"]: d for d in load_inventory()}
+for name in ("edge-sw1", "edge-sw3"):
+    with ConnectHandler(**params(inv[name])) as c:
+        print(name, repr(c.find_prompt()), "enable mode:", c.check_enable_mode())
+for user, pw in (("svc-backup", "Lab-Backup-1"), ("netops", "Lab-Ops-1")):
+    try:
+        with ConnectHandler(**params(inv["edge-sw5"], username=user, password=pw)) as c:
+            print("edge-sw5", user, "-&gt;", repr(c.find_prompt()))
+    except NetmikoAuthenticationException:
+        print("edge-sw5", user, "-&gt; NetmikoAuthenticationException")
+# output
+edge-sw1 'edge-sw1#' enable mode: True
+edge-sw3 'edge-sw3&gt;' enable mode: False
+edge-sw5 svc-backup -&gt; NetmikoAuthenticationException
+edge-sw5 netops -&gt; 'edge-sw5#'</code></pre>
+<details><summary>Hint</summary><p>Two devices, two layers. One never got a session. The other got one, was told no, and the script didn't listen.</p></details>
+<details><summary>Solution</summary>
+<p><b>Root cause.</b> edge-sw5 is <b>authN</b>: the password was rotated and the job wasn't told. Netmiko raised; the script printed FAIL and still exited 0. edge-sw3 is <b>authZ</b>: the rebuild gave svc-backup privilege 1, so the session lands at <code>edge-sw3&gt;</code> and the command is rejected. Netmiko returns the rejection as ordinary output, so a 56-byte "backup" was saved.</p>
+<p><b>Fix.</b> Tell the layers apart, refuse output that isn't a config, and fail the job:</p>
+<pre class="diff" data-file="backup_configs.py"><code>--- a/backup_configs.py
++++ b/backup_configs.py
+<span class="hunk">@@ -5,16 +5,31 @@</span>
+ and the change-review job diffs today's files against yesterday's.
+ """
+ import argparse
+<span class="add">+import os</span>
+<span class="add">+import sys</span>
+ from pathlib import Path
+ 
+ from netmiko import ConnectHandler
+<span class="add">+from netmiko.exceptions import NetmikoAuthenticationException</span>
+ 
+ from labcommon import load_inventory, params
+ 
+ 
+<span class="add">+class NotAuthorized(Exception):</span>
+<span class="add">+    """Logged in, but the device refused the command (privilege / command authz)."""</span>
+<span class="add">+</span>
+<span class="add">+</span>
+ def backup(dev: dict, out: Path) -&gt; str:
+<span class="del">-    with ConnectHandler(**params(dev)) as conn:</span>
+<span class="add">+    with ConnectHandler(**params(dev, secret=os.environ.get("LAB_SECRET", ""))) as conn:</span>
+<span class="add">+        if not conn.check_enable_mode():          # '&gt;' prompt: privilege below 15</span>
+<span class="add">+            try:</span>
+<span class="add">+                conn.enable()</span>
+<span class="add">+            except ValueError as exc:</span>
+<span class="add">+                raise NotAuthorized(f"prompt {conn.find_prompt()!r}, enable failed") from exc</span>
+         config = conn.send_command("show running-config")
+<span class="add">+    lines = config.strip().splitlines()</span>
+<span class="add">+    if not lines or lines[-1] != "end" or any(l.startswith("%") for l in lines[:3]):</span>
+<span class="add">+        raise NotAuthorized(f"not a config: {lines[-1] if lines else 'empty output'!r}")</span>
+     path = out / f"{dev['name']}.cfg"
+     path.write_text(config)
+     return f"OK    {dev['name']:&lt;9} {len(config):&gt;5} bytes -&gt; {path}"
+<span class="hunk">@@ -27,11 +42,20 @@</span>
+     out = Path(args.out)
+     out.mkdir(exist_ok=True)
+ 
+<span class="add">+    failed = 0</span>
+     for dev in load_inventory():
+         try:
+             print(backup(dev, out))
+<span class="add">+        except NetmikoAuthenticationException:</span>
+<span class="add">+            failed += 1</span>
+<span class="add">+            print(f"AUTHN {dev['name']:&lt;9} login rejected: check the account / password rotation")</span>
+<span class="add">+        except NotAuthorized as exc:</span>
+<span class="add">+            failed += 1</span>
+<span class="add">+            print(f"AUTHZ {dev['name']:&lt;9} {exc}")</span>
+         except Exception as exc:  # keep going, one bad device must not stop the run
+<span class="add">+            failed += 1</span>
+             print(f"FAIL  {dev['name']:&lt;9} {type(exc).__name__}: {str(exc).splitlines()[0]}")
+<span class="add">+    sys.exit(1 if failed else 0)</span>
+ 
+ 
+ if __name__ == "__main__":</code></pre>
+<p><b>Verification.</b></p>
+<pre><code>$ unset LAB_SECRET; python backup_configs.py; echo "exit=$?"
+OK    edge-sw1    799 bytes -&gt; backups/edge-sw1.cfg
+OK    edge-sw2    799 bytes -&gt; backups/edge-sw2.cfg
+AUTHZ edge-sw3  prompt 'edge-sw3&gt;', enable failed
+OK    edge-sw4    799 bytes -&gt; backups/edge-sw4.cfg
+AUTHN edge-sw5  login rejected: check the account / password rotation
+OK    edge-sw6    799 bytes -&gt; backups/edge-sw6.cfg
+exit=1
+$ export LAB_SECRET=Lab-Enable-1; python backup_configs.py; echo "exit=$?"
+OK    edge-sw1    799 bytes -&gt; backups/edge-sw1.cfg
+OK    edge-sw2    799 bytes -&gt; backups/edge-sw2.cfg
+OK    edge-sw3    798 bytes -&gt; backups/edge-sw3.cfg
+OK    edge-sw4    799 bytes -&gt; backups/edge-sw4.cfg
+AUTHN edge-sw5  login rejected: check the account / password rotation
+OK    edge-sw6    799 bytes -&gt; backups/edge-sw6.cfg
+exit=1</code></pre>
+<p class="why">The script now fails loudly. The real fixes are elsewhere: privilege 15 for svc-backup on edge-sw3 (better than an enable secret in cron), and the rotated edge-sw5 password from your secret store (WB Ch 14).</p>
+</details>
+</article>
+
+<article class="task" id="t3">
+<span class="tb">18 min</span>
+<h3>T3 · Connection limits: the wallboard poller</h3>
+<h4>Symptom</h4>
+<p><code>port_watch.py</code> runs as a service. After a restart the wallboard fills once, then goes blank, and engineers can't SSH to edge-sw1 or edge-sw2 either. Restarting "fixes it" for one refresh.</p>
+<h4>Given evidence</h4>
+<pre><code>$ python port_watch.py --interval 10 --cycles 3 2&gt;/dev/null
+cycle 1  edge-sw1 4/4  edge-sw2 4/4
+cycle 2  edge-sw1 1/4  edge-sw2 1/4
+  edge-sw1 'show version': NetmikoTimeoutException: A paramiko SSHException occurred during connection creation: Error reading SSH protocol banner[Errno 104] Conn
+  edge-sw2 'show version': NetmikoTimeoutException: A paramiko SSHException occurred during connection creation: Error reading SSH protocol banner
+  edge-sw1 'show ip interface brief': NetmikoTimeoutException: A paramiko SSHException occurred during connection creation: Error reading SSH protocol banner[Errno 104] Conn
+  ... 3 more
+cycle 3  edge-sw1 0/4  edge-sw2 0/4
+  edge-sw1 'show version': NetmikoTimeoutException: A paramiko SSHException occurred during connection creation: Error reading SSH protocol banner[Errno 104] Conn
+  edge-sw1 'show ip interface brief': NetmikoTimeoutException: A paramiko SSHException occurred during connection creation: Error reading SSH protocol banner
+  ... 6 more
+
+# stderr: 320 lines of paramiko tracebacks, ending in
+paramiko.ssh_exception.SSHException: Error reading SSH protocol banner
+
+# mock device log
+[mock] 11:22:26 edge-sw1: all 5 vty lines busy, closed TCP from 127.0.0.1:36624 before SSH banner
+[mock] 11:22:26 edge-sw1: all 5 vty lines busy, closed TCP from 127.0.0.1:36636 before SSH banner</code></pre>
+<h4>Docs</h4>
+<p><a href="https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html" target="_blank" rel="noopener">Configure SSH on Routers</a><span class="b v">✅</span> (vty limit, <code>show ssh</code>). <a href="https://docs.python.org/3.13/library/concurrent.futures.html#concurrent.futures.ThreadPoolExecutor" target="_blank" rel="noopener">ThreadPoolExecutor</a><span class="b v">✅</span>.</p>
+<h4>Diagnostic verification</h4>
+<p>Four seconds after cycle 1, while the poller sleeps, count what it holds; then look from the device with a spare account:</p>
+<pre><code>$ ss -tnp state established '( dport = :2201 or dport = :2202 )'
+Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                           
+0      0          127.0.0.1:43386    127.0.0.1:2202 users:(("python",pid=4680,fd=8)) 
+0      0          127.0.0.1:43396    127.0.0.1:2202 users:(("python",pid=4680,fd=7)) 
+0      0          127.0.0.1:43412    127.0.0.1:2202 users:(("python",pid=4680,fd=9)) 
+0      0          127.0.0.1:43424    127.0.0.1:2202 users:(("python",pid=4680,fd=10))
+0      0          127.0.0.1:58750    127.0.0.1:2201 users:(("python",pid=4680,fd=4)) 
+0      0          127.0.0.1:58766    127.0.0.1:2201 users:(("python",pid=4680,fd=3)) 
+0      0          127.0.0.1:58778    127.0.0.1:2201 users:(("python",pid=4680,fd=5)) 
+0      0          127.0.0.1:58780    127.0.0.1:2201 users:(("python",pid=4680,fd=6)) 
+
+edge-sw1# show users
+    Line       User       Host(s)              Idle       Location
+  866 vty 0    svc-backup idle                 00:00:04 127.0.0.1
+  867 vty 1    svc-backup idle                 00:00:04 127.0.0.1
+  868 vty 2    svc-backup idle                 00:00:04 127.0.0.1
+  869 vty 3    svc-backup idle                 00:00:04 127.0.0.1
+* 870 vty 4    netops     idle                 00:00:00 127.0.0.1
+
+  Interface    User               Mode         Idle     Peer Address</code></pre>
+<details><summary>Hint</summary><p>Count the sessions each cycle opens per device. Then find the line of code that closes them.</p></details>
+<details><summary>Solution</summary>
+<p><b>Root cause.</b> <code>run()</code> opens a session per command and never closes it. Dropping the reference doesn't close it: the sessions stayed open until the process exited, all under one PID. Four per device per cycle against five vty lines: cycle 2 gets one line, cycle 3 none, and people lose theirs too. The mock drops TCP before the banner when lines are full; Netmiko calls that <code>NetmikoTimeoutException</code>, though nothing timed out. Even without the leak, a thread per command means four parallel sessions per device.</p>
+<p><b>Fix.</b> One session per device per cycle, closed by <code>with</code>; parallel across devices, serial within one; back off when the device drops you:</p>
+<pre class="diff" data-file="port_watch.py"><code>--- a/port_watch.py
++++ b/port_watch.py
+<span class="hunk">@@ -8,7 +8,8 @@</span>
+ import time
+ from concurrent.futures import ThreadPoolExecutor, as_completed
+ 
+<span class="del">-from netmiko import ConnectHandler</span>
+<span class="add">+from netmiko import BaseConnection, ConnectHandler</span>
+<span class="add">+from netmiko.exceptions import NetmikoTimeoutException</span>
+ 
+ from labcommon import load_inventory, params
+ 
+<span class="hunk">@@ -16,21 +17,35 @@</span>
+ COMMANDS = ["show ip interface brief", "show interfaces description", "show version", "show clock"]
+ 
+ 
+<span class="del">-def run(dev: dict, cmd: str) -&gt; str:</span>
+<span class="del">-    conn = ConnectHandler(**params(dev))</span>
+<span class="del">-    return conn.send_command(cmd)</span>
+<span class="add">+def connect(dev: dict, attempts: int = 3) -&gt; BaseConnection:</span>
+<span class="add">+    """Back off and retry when the device drops us (vty lines busy, SSH limits)."""</span>
+<span class="add">+    for i in range(attempts):</span>
+<span class="add">+        try:</span>
+<span class="add">+            return ConnectHandler(**params(dev))</span>
+<span class="add">+        except NetmikoTimeoutException:</span>
+<span class="add">+            if i == attempts - 1:</span>
+<span class="add">+                raise</span>
+<span class="add">+            time.sleep(2**i)</span>
+<span class="add">+</span>
+<span class="add">+</span>
+<span class="add">+def poll(dev: dict) -&gt; int:</span>
+<span class="add">+    """One session per device per cycle: open, run every command in turn, close."""</span>
+<span class="add">+    with connect(dev) as conn:</span>
+<span class="add">+        for cmd in COMMANDS:</span>
+<span class="add">+            conn.send_command(cmd)</span>
+<span class="add">+    return len(COMMANDS)</span>
+ 
+ 
+ def cycle(n: int, devices: list[dict]) -&gt; None:
+     ok = {d["name"]: 0 for d in devices}
+     errors = []
+<span class="del">-    with ThreadPoolExecutor(max_workers=8) as pool:</span>
+<span class="del">-        futures = {pool.submit(run, d, c): (d["name"], c) for d in devices for c in COMMANDS}</span>
+<span class="add">+    # Parallel across devices, serial within a device: one vty per device at most.</span>
+<span class="add">+    with ThreadPoolExecutor(max_workers=min(len(devices), 8)) as pool:</span>
+<span class="add">+        futures = {pool.submit(poll, d): (d["name"], "all commands") for d in devices}</span>
+         for fut in as_completed(futures):
+             name, cmd = futures[fut]
+             try:
+<span class="del">-                fut.result()</span>
+<span class="del">-                ok[name] += 1</span>
+<span class="add">+                ok[name] = fut.result()</span>
+             except Exception as exc:
+                 msg = " ".join(line.strip() for line in str(exc).splitlines() if line.strip())
+                 errors.append(f"  {name} '{cmd}': {type(exc).__name__}: {msg[:110]}")</code></pre>
+<p><b>Verification</b> (fresh mock):</p>
+<pre><code>$ python port_watch.py --interval 3 --cycles 4
+cycle 1  edge-sw1 4/4  edge-sw2 4/4
+cycle 2  edge-sw1 4/4  edge-sw2 4/4
+cycle 3  edge-sw1 4/4  edge-sw2 4/4
+cycle 4  edge-sw1 4/4  edge-sw2 4/4
+# stderr: 0 lines. Mock log: every open is "(1/5 in use)" and closes at the end of its cycle.
+# ss between cycles: 0 sessions.</code></pre>
+<p class="why">Seen in testing: with the old process still holding lines, the fix's retries absorbed the drops. On a real box also check <code>show ssh</code> and the vty exec timeout <span class="warn">⚠ how IOS XE refuses a connection when lines are full is unverified; test it on router1 (README)</span>.</p>
+</details>
+</article>
+
+<article class="task" id="t4">
+<span class="tb">14 min</span>
+<h3>T4 · Control-plane and data-plane impact: one description change</h3>
+<h4>Symptom</h4>
+<p>CHG-1042 ran <code>set_descriptions.py</code> against router1 (the RESTCONF mock): three 204s, exit 0. Minutes later BGP to router2 is down (it peers from Loopback0), users behind switch1 lost their gateway (Gi2), and security says spare port Gi4 is up. A teammate says "just change <code>put</code> to <code>patch</code>".</p>
+<h4>Given evidence</h4>
+<pre><code>$ python set_descriptions.py
+GigabitEthernet2   204  description set
+GigabitEthernet4   204  description set
+Loopback0          204  description set
+exit=0
+
+# last night's backup (interfaces_backup.json), two entries
+{"ietf-interfaces:interface": {"name": "Loopback0", "description": "router-id", "type": "iana-if-type:softwareLoopback", "enabled": true, "ietf-ip:ipv4": {"address": [{"ip": "10.255.0.1", "netmask": "255.255.255.255"}]}}}
+{"ietf-interfaces:interface": {"name": "GigabitEthernet4", "description": "spare", "type": "iana-if-type:ethernetCsmacd", "enabled": false}}</code></pre>
+<h4>Docs</h4>
+<p><a href="https://www.rfc-editor.org/rfc/rfc8040.html#section-4.5" target="_blank" rel="noopener">RFC 8040 §4.5 PUT</a><span class="b v">✅</span>, <a href="https://www.rfc-editor.org/rfc/rfc8040.html#section-4.6.1" target="_blank" rel="noopener">§4.6.1 plain patch</a><span class="b v">✅</span>, and the methods table in <a href="https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/m_1718_prog_restconf.pdf" target="_blank" rel="noopener">RESTCONF Protocol (17.18 PDF)</a><span class="b v">✅</span>.</p>
+<h4>Diagnostic verification</h4>
+<pre><code>$ curl -s -u admin:Lab-Rest-1 http://127.0.0.1:8080/restconf/data/ietf-interfaces:interfaces/interface=Loopback0
+{
+  "ietf-interfaces:interface": {
+    "name": "Loopback0",
+    "description": "router-id / BGP update-source [CHG-1042]",
+    "type": "iana-if-type:softwareLoopback",
+    "enabled": true
+  }
+}
+# Then test the teammate's idea on a fresh mock: s.put -> s.patch, same payload
+Loopback0 enabled True ipv4 {'address': [{'ip': '10.255.0.1', 'netmask': '255.255.255.255'}]}
+GigabitEthernet4 enabled True ipv4 None</code></pre>
+<details><summary>Hint</summary><p>Lay the body you send next to the entry the device had. What does each method do with the parts you left out, and with the parts you put in?</p></details>
+<details><summary>Solution</summary>
+<p><b>Root cause, two parts.</b> (1) PUT replaces the whole entry. The body has name, description, type and enabled, so <code>ietf-ip:ipv4</code> is deleted on Gi2 and Loopback0: forwarding behind Gi2 breaks (data plane) and BGP loses its source address (control plane). (2) The template sends <code>"enabled": true</code>, so Gi4 comes up. PATCH fixes (1), not (2): a merge writes every leaf you send. 204 only says the edit was accepted.</p>
+<p><b>Fix.</b> Repair first: PUT the three complete entries from <code>interfaces_backup.json</code> back (a correct PUT: the body is the whole entry). Then send only the leaf the job owns, and check the result:</p>
+<pre class="diff" data-file="set_descriptions.py"><code>--- a/set_descriptions.py
++++ b/set_descriptions.py
+<span class="hunk">@@ -15,13 +15,17 @@</span>
+ BASE = os.environ.get("RESTCONF_URL", "http://127.0.0.1:8080")
+ URL = BASE + "/restconf/data/ietf-interfaces:interfaces/interface={}"
+ HEADERS = {"Content-Type": "application/yang-data+json", "Accept": "application/yang-data+json"}
+<span class="del">-TYPES = {"GigabitEthernet": "iana-if-type:ethernetCsmacd", "Loopback": "iana-if-type:softwareLoopback"}</span>
+ 
+ 
+ def payload(name: str, description: str) -&gt; dict:
+<span class="del">-    kind = next(v for k, v in TYPES.items() if name.startswith(k))</span>
+<span class="del">-    return {"ietf-interfaces:interface": {</span>
+<span class="del">-        "name": name, "description": description, "type": kind, "enabled": True}}</span>
+<span class="add">+    # Only the key and the one leaf this job owns. PATCH merges it into the entry.</span>
+<span class="add">+    return {"ietf-interfaces:interface": {"name": name, "description": description}}</span>
+<span class="add">+</span>
+<span class="add">+</span>
+<span class="add">+def snapshot(s: requests.Session, url: str) -&gt; dict:</span>
+<span class="add">+    r = s.get(url, timeout=10)</span>
+<span class="add">+    r.raise_for_status()</span>
+<span class="add">+    return r.json()["ietf-interfaces:interface"]</span>
+ 
+ 
+ def main() -&gt; None:
+<span class="hunk">@@ -37,9 +41,17 @@</span>
+     with open(args.csv, newline="") as fh:
+         for row in csv.DictReader(fh):
+             name = row["interface"]
+<span class="del">-            r = s.put(URL.format(quote(name, safe="")), json=payload(name, row["description"]), timeout=10)</span>
+<span class="add">+            url = URL.format(quote(name, safe=""))</span>
+<span class="add">+            before = snapshot(s, url)</span>
+<span class="add">+            r = s.patch(url, json=payload(name, row["description"]), timeout=10)</span>
+             r.raise_for_status()
+<span class="del">-            print(f"{name:&lt;18} {r.status_code}  description set")</span>
+<span class="add">+            after = snapshot(s, url)</span>
+<span class="add">+            changed = sorted(k for k in before.keys() | after.keys()</span>
+<span class="add">+                             if k != "description" and before.get(k) != after.get(k))</span>
+<span class="add">+            if changed:  # put the pre-image back and stop before the next interface</span>
+<span class="add">+                s.put(url, json={"ietf-interfaces:interface": before}, timeout=10).raise_for_status()</span>
+<span class="add">+                raise SystemExit(f"{name}: unexpected change to {changed}; rolled back, stopping")</span>
+<span class="add">+            print(f"{name:&lt;18} {r.status_code}  description set, nothing else changed")</span>
+ 
+ 
+ if __name__ == "__main__":</code></pre>
+<p><b>Verification</b> (damage, restore from the backup, run the fix):</p>
+<pre><code>$ python set_descriptions.py; echo "exit=$?"
+GigabitEthernet2   204  description set, nothing else changed
+GigabitEthernet4   204  description set, nothing else changed
+Loopback0          204  description set, nothing else changed
+exit=0
+# compare with the backup, every key except description
+GigabitEthernet1   other changes: none
+GigabitEthernet2   other changes: none
+GigabitEthernet3   other changes: none
+GigabitEthernet4   other changes: none
+Loopback0          other changes: none
+# guard test: the same fix but sending "enabled": True as well
+GigabitEthernet2   204  description set, nothing else changed
+GigabitEthernet4: unexpected change to ['enabled']; rolled back, stopping
+exit=1                                   # Gi4 enabled is False again</code></pre>
+<p class="why">A PUT on the leaf (<code>.../interface=Loopback0/description</code>, body <code>{"ietf-interfaces:description": "..."}</code>) is the other safe form. The guard still leaves a short window before rollback. <span class="warn">⚠ IOS XE 17.18 status codes and the PATCH-without-type behaviour are from RFC 8040 and the mock; replay on router1 Loopback100.</span></p>
+</details>
+</article>
+
+<article class="task" id="stretch">
+<span class="tb">15 min · no solution</span>
+<h3>Stretch · A backup job that can tell you why</h3>
+<p>Make <code>backup_configs.py</code> fit for 200 devices: at most 10 in parallel, one session per device, a time budget per device, and one JSON line per device with <code>status</code> in <code>ok</code>, <code>tcp</code>, <code>session</code>, <code>authn</code>, <code>authz</code>, <code>timeout</code>. Prove every label against <code>mock_ios.py --vty 2</code> while the T3 starter leaks lines, plus one closed port. A per-device <code>BoundedSemaphore</code> stops two jobs in one process overrunning a box. <a href="https://docs.python.org/3.13/library/threading.html#threading.BoundedSemaphore" target="_blank" rel="noopener">threading docs</a><span class="b v">✅</span></p>
+</article>
+</section>
+
+<section id="speed">
+<h2>Speed notes</h2>
+<ul class="tight">
+<li><code>python -m pydoc netmiko.BaseConnection.send_command_timing</code> prints the signature and defaults (<code>last_read: float = 2.0</code>, <code>read_timeout: float = 120.0</code>).</li>
+<li><code>python -m pydoc netmiko.exceptions</code> shows the class tree. <code>NetmikoTimeoutException</code> subclasses paramiko's <code>SSHException</code>; <code>ReadTimeout</code> doesn't.</li>
+<li>Find a message in the source: <code>grep -n "Pattern not detected" $(python -c "import netmiko,os;print(os.path.dirname(netmiko.__file__))")/base_connection.py</code></li>
+<li><code>ConnectHandler(..., session_log="s.log")</code> writes the raw channel: the fastest way to spot a <code>&gt;</code> prompt or a shifted read.</li>
+<li><code>ss -tnp state established '( dport = :22 )'</code> counts your own SSH sessions and the PID holding them.</li>
+<li>RESTCONF: <code>curl -s -i</code> shows the status line; a GET before and after is the diff test.</li>
+</ul>
+</section>
+
+<section id="recall">
+<h2>Recall check</h2>
+<div class="q"><p class="tag">1.5 · long-running</p><p><code>send_command("show tech-support", read_timeout=0)</code> "so it never times out": what happens?</p>
+<details><summary>Answer</summary><p><code>ReadTimeout</code> at once (0.12 s on the mock). Only <code>send_command_timing</code> treats 0 as no limit. Use <code>read_timeout=300</code>.</p></details></div>
+<div class="q"><p class="tag">1.5 · authN/authZ</p><p>Name the layer: <code>NetmikoAuthenticationException</code>; "OK 56 bytes" of <code>% Invalid input detected</code>; <code>ValueError: Failed to enter enable mode...</code>. Which would Scrapli's IOS XE driver flag?</p>
+<details><summary>Answer</summary><p>authN; authZ (privilege 1, no exception); authZ escalation (bad or missing secret). Scrapli marks the second failed: <code>% Invalid input detected</code> is one of four strings in its IOS XE <code>failed_when_contains</code> (scrapli 2026.2.20 source). Other denial texts aren't.</p></details></div>
+<div class="q"><p class="tag">1.5 · connection limits</p><p>A poller works one cycle after each restart, then fails with <code>Error reading SSH protocol banner</code>. Pattern, and one proof from each end?</p>
+<details><summary>Answer</summary><p>Leaked sessions fill the vty lines; a restart frees them. <code>ss -tnp</code> shows them under one PID; <code>show users</code> shows idle lines owned by the service account.</p></details></div>
+<div class="q"><p class="tag">1.5 · data-plane impact</p><p>You PATCH <code>{"name": "GigabitEthernet4", "description": "spare", "enabled": true}</code> to a shut port. What changes?</p>
+<details><summary>Answer</summary><p>Description and <code>enabled</code>: the port comes up. Plain patch merges every leaf sent (RFC 8040 §4.6.1). Send the key and your leaf only, then read back.</p></details></div>
+<div class="q"><p class="tag">Spaced · gap 3.1-fmc, 10 Dec · 3.1, 1.5</p><p>Which FMC 10.0 limits call for T3's fix in an FMC drift job, and what does the fix look like there?</p>
+<details><summary>Answer</summary><p>300 GET/min and 10 concurrent connections per source IP; writes one at a time (429 otherwise). Bigger pages (<code>limit=1000</code>), ≤10 workers, serial or bulk writes. <span class="warn">⚠ from the 10 Dec lab; the FMC guide returned 403 to this run.</span> Search: Secure Firewall Management Center REST API Quick Start Guide, Version 10.0, "Connecting with a Client".</p></details></div>
+<div class="q"><p class="tag">Spaced · gap 3.1-splunk, 24 Dec · 3.1, 1.5</p><p>T1 read before the device had finished. What's the Splunk search-job version of that bug, and the right "done" signal?</p>
+<details><summary>Answer</summary><p>GET results right after the 201: 10.2.11 answered 204, empty body (24 Dec lab). Poll <code>dispatchState</code> until DONE or FAILED, with a time limit, then page the v2 results. <a href="https://help.splunk.com/en/splunk-enterprise/leverage-rest-apis/rest-api-reference/10.2/search-endpoints/search-endpoint-descriptions" target="_blank" rel="noopener">Search endpoint descriptions, 10.2</a><span class="b v">✅</span></p></details></div>
+</section>
+
+<section id="deeper" class="links">
+<h2>Go deeper</h2>
+<h3>Cisco</h3>
+<ul>
+<li><a href="https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html" target="_blank" rel="noopener">Configure SSH on Routers</a><span class="b v">✅</span> vty limit, <code>show ssh</code> (updated 30 Jul 2026).</li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/m_1718_prog_restconf.pdf" target="_blank" rel="noopener">RESTCONF Protocol, Programmability Configuration Guide 17.18 (PDF)</a><span class="b v">✅</span> methods table, privilege 15. Release from the URL; its examples show 17.10.</li>
+</ul>
+<h3>Standards</h3>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8040.html#section-4.5" target="_blank" rel="noopener">RFC 8040 RESTCONF, §4.5 PUT</a><span class="b v">✅</span> and §4.6 PATCH.</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9110.html#status.401" target="_blank" rel="noopener">RFC 9110 HTTP Semantics, 401 and 403</a><span class="b v">✅</span></li>
+</ul>
+<h3>Third-party</h3>
+<ul>
+<li><a href="https://ktbyers.github.io/netmiko/docs/netmiko/base_connection.html" target="_blank" rel="noopener">netmiko.base_connection API documentation</a><span class="b v">✅</span> (no version on the page; signatures match 4.6.0).</li>
+<li><a href="https://github.com/ktbyers/netmiko" target="_blank" rel="noopener">ktbyers/netmiko on GitHub</a><span class="b v">✅</span></li>
+<li><a href="https://docs.paramiko.org/en/3.4/api/client.html" target="_blank" rel="noopener">Paramiko Client docs</a><span class="b v">✅</span> connect timeouts. Docs 3.4; exam pin 5.0.0.</li>
+<li><a href="https://docs.python.org/3.13/library/concurrent.futures.html#concurrent.futures.ThreadPoolExecutor" target="_blank" rel="noopener">concurrent.futures, Python 3.13</a><span class="b v">✅</span></li>
+</ul>
+</section>
+
+<footer id="audit">
+<p><b>Links:</b> 25 ✅ · 0 🔎 · 0 removed (14 unique URLs, 10 pages, all fetched this run). The FMC 10.0 guide returned 403, so it stays plain text.</p>
+<p><b>⚠ Unverified, test in lab:</b> how IOS XE refuses SSH when all vty lines are busy (the mock closes TCP before the banner); privilege-1 CLI output on 17.18; show tech timing on a Cat8000V; IOS XE RESTCONF status codes and PATCH without <code>type</code>; FMC limits (from 10 Dec). Container Python 3.13.18, pin 3.13.9.</p>
+<p><b>Next:</b> Fri 1 Jan recall quiz and pace check. Tue 5 Jan gap lab: 2.4.d MCP custom metadata (<code>_meta</code>), on fastmcp 3.2.4.</p>
+<p class="note">Mocks: <code>mock_ios.py</code> and <code>mock_restconf.py</code> are not Cisco software. Outputs on this page were captured from them in this session.</p>
+</footer>
+</div>
+</body>
+</html>

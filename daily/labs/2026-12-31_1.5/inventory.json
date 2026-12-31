@@ -1,0 +1,41 @@
+{
+  "_note": "targets for the lab scripts; credentials come from LAB_USER / LAB_PASS / LAB_SECRET",
+  "devices": [
+    {
+      "name": "edge-sw1",
+      "host": "127.0.0.1",
+      "port": 2201,
+      "device_type": "cisco_ios"
+    },
+    {
+      "name": "edge-sw2",
+      "host": "127.0.0.1",
+      "port": 2202,
+      "device_type": "cisco_ios"
+    },
+    {
+      "name": "edge-sw3",
+      "host": "127.0.0.1",
+      "port": 2203,
+      "device_type": "cisco_ios"
+    },
+    {
+      "name": "edge-sw4",
+      "host": "127.0.0.1",
+      "port": 2204,
+      "device_type": "cisco_ios"
+    },
+    {
+      "name": "edge-sw5",
+      "host": "127.0.0.1",
+      "port": 2205,
+      "device_type": "cisco_ios"
+    },
+    {
+      "name": "edge-sw6",
+      "host": "127.0.0.1",
+      "port": 2206,
+      "device_type": "cisco_ios"
+    }
+  ]
+}
