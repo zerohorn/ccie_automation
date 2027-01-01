@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recall Quiz Jan 1</title>
+<meta name="claude:search" content="A Friday recall quiz for CCIE Automation v1.2 lab prep: a pace check against the study plan with bars comparing the needed weekly rate to the actual one, and twelve exam-style questions with collapsed answers on Flask-RESTX validation and marshalling, curl content types, Click ranges and testing, Typer sub-apps, GraphQL enums, requests TLS settings, Splunk search jobs and MCP middleware order. Reads like an answer booklet with a checkpoint sheet on top.">
+<style>
+:root{--bg:#e7e4df;--panel:#ffffff;--ink:#141210;--muted:#57524b;--rule:#c9c4bc;--accent:#c8371e;--code:#f4f2ee;--ok:#1f6f43;--warn:#8a5a00;--news:#1f5f8a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--news:#7cc0f0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171513;--panel:#22201d;--ink:#f1ede7;--muted:#b3aca2;--rule:#3d3934;--accent:#ff6a4d;--code:#1c1a18;--ok:#6fd39a;--warn:#f2c14e;--news:#7cc0f0;color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--ink);color:var(--bg)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:9px;font-size:14px}
+nav.toc a{color:var(--bg);text-decoration:none;font-weight:600}
+nav.toc a:hover,nav.toc a:focus-visible{text-decoration:underline}
+header{padding-block:28px 8px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+h2{font-size:24px;line-height:1.15;margin:36px 0 12px;font-weight:800;scroll-margin-top:56px}
+h3{margin:0 0 10px;font-size:16px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 18px}
+.meta div{padding:8px 10px 8px 0;font-size:14px}
+.meta b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.verdict{background:var(--panel);border-left:6px solid var(--accent);padding:14px 16px;margin:0 0 14px}
+.verdict strong{font-size:20px}
+.news{background:var(--panel);border-left:6px solid var(--news);padding:14px 16px;margin:14px 0}
+.news strong{font-size:18px;color:var(--news)}
+.pace{background:var(--panel);border:1px solid var(--rule);padding:14px 16px 8px;margin:0 0 14px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--rule);font-size:14px}
+.row:first-of-type{border-top:0}
+.row .lbl b{display:block;font-size:15px}
+.row .lbl span{color:var(--muted)}
+.bar{height:18px;background:var(--rule);position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--muted)}
+.row.now .bar i{background:var(--ink)}
+.row.actual{border-top:2px solid var(--ink)}
+.row.actual .bar i{background:var(--accent)}
+.row.actual .val{color:var(--accent)}
+.val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px;margin:4px 0 6px}
+.steps div{border-top:4px solid var(--ink);padding:6px 0 0;font-size:14px}
+.steps div:last-child{border-top-color:var(--accent)}
+.steps b{display:block;font-size:15px}
+.steps span{color:var(--muted)}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+ul.tight{margin:10px 0 0;padding-left:20px}
+ul.tight li{margin:4px 0}
+.q{background:var(--panel);border:1px solid var(--rule);padding:14px 16px;margin:0 0 14px}
+.q .tag{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 6px}
+.q .tag span{color:var(--accent)}
+.q p{margin:6px 0}
+pre{background:var(--code);border:1px solid var(--rule);padding:10px 12px;overflow-x:auto;font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal;font-size:inherit}
+details{margin-top:10px;border-top:1px dashed var(--rule);padding-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:28px}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.why{color:var(--muted);font-size:15px}
+a{color:var(--accent)}
+.b{display:inline-block;font-size:12px;font-weight:700;padding:0 5px;margin-left:4px;border:1px solid currentColor;border-radius:3px;white-space:nowrap;vertical-align:1px}
+.b.v{color:var(--ok)}
+.warn{color:var(--warn);font-weight:600}
+.checks{background:var(--panel);border:1px solid var(--rule);padding:6px 16px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--rule);font-size:15px;min-height:44px}
+.checks label:first-child{border-top:0}
+.checks input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+footer{margin:36px 0 0;padding-block:16px 40px;border-top:2px solid var(--ink);font-size:14px}
+footer p{margin:6px 0}
+@media (max-width:600px){.row{grid-template-columns:minmax(0,1fr) 4.2em}.row .bar{grid-column:1 / -1;grid-row:2}}
+</style>
+
+</head>
+<body>
+<nav class="toc" aria-label="Contents"><div class="wrap"><a href="#pace">Pace</a><a href="#ch2">Ch 2</a><a href="#ch1">Ch 1</a><a href="#gap">Gap labs</a><a href="#pass2">Pass 2 check</a><a href="#audit">Links and flags</a></div></nav>
+
+<div class="wrap">
+<header>
+<h1>Recall Quiz, Friday 1 January 2027</h1>
+<div class="meta">
+<div><b>Scope</b>WB Ch 1, Ch 2 (14 done items); gap labs 3.1-splunk, 2.4.c</div>
+<div><b>Time box</b>10 minutes</div>
+<div><b>Tested on</b>v1.2 exam pins, Splunk 10.2.11</div>
+</div>
+</header>
+
+<h2 id="pace">Pace check</h2>
+<div class="verdict">
+<strong>Behind about 4 weeks. Third Friday past the move rule.</strong>
+<p>Tracker 14/129, unchanged since Dec 3; last commit Dec 18. Jan 3 needs 20 items in 2 days: gone. You're 18.7 items below the plan line, 4.1 weeks at 4.5/week.</p>
+<p><b>The rate is the problem, not the date.</b> At your 0.5 a week the first pass ends in 2031, after the 2029-08-07 deadline.</p>
+</div>
+<div class="pace">
+<h3>Workbook items per week</h3>
+<div class="row"><div class="lbl"><b>Original block</b><span>Dec 3 → Jan 3</span></div><div class="bar"><i style="width:90%"></i></div><div class="val">4.5</div></div>
+<div class="row now"><div class="lbl"><b>Aug–Oct 2027 sitting</b><span>115 items by Jun 27</span></div><div class="bar"><i style="width:92%"></i></div><div class="val">4.6</div></div>
+<div class="row"><div class="lbl"><b>Jan–May 2028 sitting</b><span>115 items by Dec 31</span></div><div class="bar"><i style="width:44%"></i></div><div class="val">2.2</div></div>
+<div class="row actual"><div class="lbl"><b>You, last 4 weeks</b><span>Task 2.3, Video 2b</span></div><div class="bar"><i style="width:10%"></i></div><div class="val">0.5</div></div>
+<div class="row actual"><div class="lbl"><b>You, last 2 weeks</b><span>no commits</span></div><div class="bar"><i style="width:0%"></i></div><div class="val">0</div></div>
+</div>
+<div class="pace">
+<h3>Decide this weekend, in <code>study-plan.md</code></h3>
+<ul class="tight">
+<li><b>Aug–Oct 2027</b> (the rule): only with the plan's 10–12 h every week, from now.</li>
+<li><b>Jan–May 2028:</b> about half that, still before the AI module (tentatively June 2028).</li>
+<li>Either way, finish Ch 2 this weekend: log Video 2b (notes committed Dec 18), Task 2.4, Quiz 2.</li>
+<li>Eight gap-lab pages, none run. Pause Tue/Thu until you log 4+ items a week (your call; routine unchanged).</li>
+</ul>
+</div>
+
+<h2 id="ch2">Chapter 2: REST API servers</h2>
+
+<div class="q">
+<p class="tag"><span>Q1</span> · Task 2.3 · 2.1, 5.1.a</p>
+<p><code>Api(validate=True)</code>. What's in each 400?</p>
+<pre><code>dev = api.model("Device", {
+    "hostname": fields.String(required=True),
+    "device_type": fields.String(enum=["switch", "router", "firewall"]),
+    "vlan": fields.Integer(min=1, max=4094),
+})
+POST {"hostname": "sw1", "vlan": 0, "device_type": "Router"}
+POST {"hostname": "sw1", "vlan": "10"}</code></pre>
+<details><summary>Answer</summary>
+<p>1: both errors in one reply, keyed by field: <code>"'Router' is not one of ['switch', 'router', 'firewall']"</code> and <code>"0 is less than the minimum of 1"</code>. 2: <code>"'10' is not of type 'integer'"</code>. Schema validation doesn't coerce; reqparse <code>type=int</code> would (ran).</p>
+<p class="why"><a href="https://flask-restx.readthedocs.io/en/latest/swagger.html#documenting-the-fields" target="_blank" rel="noopener">Documenting the fields (enum, min, max)</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<div class="q">
+<p class="tag"><span>Q2</span> · Task 2.3 · 2.1, your <code>network_inventory.py</code></p>
+<p><code>GET /network/inventory?device_type=Router</code> against your <code>search_parser</code>. What comes back, and what's the one-argument fix?</p>
+<details><summary>Answer</summary>
+<p>400 <code>{"errors": {"device_type": "The value 'Router' is not a valid choice for 'device_type'."}, "message": "Input payload validation failed"}</code>. <code>case_sensitive=False</code>: the handler gets <code>"router"</code> and returns R1, R2. <code>add_parser</code> has the same bug.</p>
+<p class="why"><a href="https://flask-restx.readthedocs.io/en/latest/api.html#flask_restx.reqparse.Argument" target="_blank" rel="noopener">reqparse.Argument (case_sensitive)</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<div class="q">
+<p class="tag"><span>Q3</span> · Task 2.3 · 2.1</p>
+<p>What does <code>GET</code> return for r1? Fix both fields. Then what do <code>X-Fields: {hostname}</code> and <code>X-Fields: {hostname</code> do?</p>
+<pre><code>site = api.model("Site", {"name": fields.String})
+out = api.model("DeviceOut", {"hostname": fields.String,
+    "mgmt_ip": fields.String, "site": fields.Nested(site)})
+DB = {"r1": {"hostname": "r1", "mgmt_address": "192.0.2.1", "site": None}}
+# @ns.marshal_with(out) on get()</code></pre>
+<details><summary>Answer</summary>
+<p><code>{"hostname": "r1", "mgmt_ip": null, "site": {"name": null}}</code>. The fixes are <code>fields.String(attribute="mgmt_address")</code> and <code>fields.Nested(site, allow_null=True)</code>, which give <code>"site": null</code>. <code>X-Fields</code> is a field mask: <code>{"hostname": "r1"}</code> only; the unclosed one gets 400 <code>"Mask parse error: Missing closing bracket"</code>.</p>
+<p class="why"><a href="https://flask-restx.readthedocs.io/en/latest/marshalling.html#renaming-attributes" target="_blank" rel="noopener">Renaming attributes</a><span class="b v">✅</span> · <a href="https://flask-restx.readthedocs.io/en/latest/marshalling.html#nested-field" target="_blank" rel="noopener">Nested field</a><span class="b v">✅</span> · <a href="https://flask-restx.readthedocs.io/en/latest/mask.html" target="_blank" rel="noopener">Fields masks</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<div class="q">
+<p class="tag"><span>Q4</span> · Task 2.2 · 2.1</p>
+<p>The handler returns <code>api.payload, 201</code>. What does this return, and what are two curl fixes?</p>
+<pre><code>curl -X POST -d '{"hostname":"r1"}' http://127.0.0.1:5000/api/v1/items</code></pre>
+<details><summary>Answer</summary>
+<p>415 <code>{"message": "Did not attempt to load JSON data because the request Content-Type was not 'application/json'."}</code>. <code>-d</code> sends <code>application/x-www-form-urlencoded</code>. Add <code>-H "Content-Type: application/json"</code>, or use <code>--json</code> (also sets <code>Accept</code>). Ran on curl 8.5, the workstation's version.</p>
+<p class="why"><a href="https://www.rfc-editor.org/rfc/rfc9110.html#status.415" target="_blank" rel="noopener">RFC 9110 §15.5.16 415</a><span class="b v">✅</span> · offline: <code>python -m pydoc flask.Request.get_json</code></p>
+</details>
+</div>
+
+<div class="q">
+<p class="tag"><span>Q5</span> · Video 2a / Task 2.1 · 2.1</p>
+<p>After you split out <code>devices_ns.py</code>, <code>/api/v1/devices/r1</code> and <code>/api/v1/inventory/devices/r1</code> both return HTML 404s, and Swagger shows only <code>default</code>. Why? After the fix, which URL works?</p>
+<pre><code># devices_ns.py
+ns = Namespace("devices", path="/inventory/devices")
+# app.py
+from devices_ns import ns
+api = Api(app, prefix="/api/v1")</code></pre>
+<details><summary>Answer</summary>
+<p>Importing a namespace doesn't register it. Add <code>api.add_namespace(ns)</code>. Then <code>/api/v1/inventory/devices/r1</code> returns 200. <code>/api/v1/devices/r1</code> stays 404 because <code>path=</code> overrides the name.</p>
+<p class="why"><a href="https://flask-restx.readthedocs.io/en/latest/scaling.html#multiple-namespaces" target="_blank" rel="noopener">Multiple namespaces</a><span class="b v">✅</span> · <a href="https://flask-restx.readthedocs.io/en/latest/api.html#flask_restx.Api.add_namespace" target="_blank" rel="noopener">Api.add_namespace</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<h2 id="ch1">Chapter 1: CLI applications</h2>
+
+<div class="q">
+<p class="tag"><span>Q6</span> · Task 1.3 · 2.2</p>
+<p>What do <code>add --vlan 5000</code> and <code>add --vlan 10 --mtu 9999</code> give? When is <code>clamp</code> the wrong choice?</p>
+<pre><code>@click.option("--vlan", type=click.IntRange(1, 4094), required=True)
+@click.option("--mtu", type=click.IntRange(1500, 9216, clamp=True), default=1500)</code></pre>
+<details><summary>Answer</summary>
+<p>Exit 2, <code>Error: Invalid value for '--vlan': 5000 is not in the range 1&lt;=x&lt;=4094.</code> Then exit 0 with MTU 9216, silently. Clamp is wrong wherever a silent change hurts more than an error: most device config.</p>
+<p class="why"><a href="https://click.palletsprojects.com/en/stable/parameter-types/#int-and-float-ranges" target="_blank" rel="noopener">Int and float ranges</a><span class="b v">✅</span> (docs 8.6.x; ran 8.3.3)</p>
+</details>
+</div>
+
+<div class="q">
+<p class="tag"><span>Q7</span> · Task 1.1 / Quiz 1 · 2.2</p>
+<p>The command also runs <code>click.echo("WARN: dry run", err=True)</code>. Why does this fail on Click 8.3.3, and what do you assert on?</p>
+<pre><code>res = CliRunner().invoke(add, ["--vlan", "10"])
+assert res.output == "vlan 10 mtu 1500\n"</code></pre>
+<details><summary>Answer</summary>
+<p><code>output</code> is what the terminal shows, both streams: <code>'WARN: dry run\nvlan 10 mtu 1500\n'</code>. Assert on <code>res.stdout</code>. <code>CliRunner(mix_stderr=False)</code> is a TypeError since 8.2.0.</p>
+<p class="why"><a href="https://click.palletsprojects.com/en/stable/changes/#version-8-2-0" target="_blank" rel="noopener">Click changes, 8.2.0</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<div class="q">
+<p class="tag"><span>Q8</span> · Task 1.5 · 2.2</p>
+<p>What do <code>inv.py vlan add 10</code> and <code>inv.py add 10</code> do?</p>
+<pre><code>app, vlan_app = typer.Typer(), typer.Typer()
+@vlan_app.command()
+def add(vlan_id: int): ...
+app.add_typer(vlan_app)</code></pre>
+<details><summary>Answer</summary>
+<p>Exit 2, <code>No such command 'vlan'.</code>; the second works. Unnamed, the sub-app's commands merge into the top level. Use <code>add_typer(vlan_app, name="vlan")</code>.</p>
+<p class="why"><a href="https://typer.tiangolo.com/tutorial/subcommands/name-and-help/#name-and-help-in-appadd_typer" target="_blank" rel="noopener">SubCommand name and help</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<div class="q">
+<p class="tag"><span>Q9</span> · Video 1b / Tasks 1.6–1.7 · 2.3.b</p>
+<p><code>status: Status</code> is an enum. What do these return?</p>
+<pre><code>{ devices(status: "ACTIVE") { name } }
+query ($s: Status) { devices(status: $s) { name } }   vars {"s": "ACTIVE"}
+query ($s: String) { devices(status: $s) { name } }   vars {"s": "ACTIVE"}</code></pre>
+<details><summary>Answer</summary>
+<p>1: <code>Enum 'Status' cannot represent non-enum value: "ACTIVE". Did you mean the enum value 'ACTIVE'?</code> Literals are bare: <code>ACTIVE</code>. 2: works; a JSON string is valid enum input in variables. 3: <code>Variable '$s' of type 'String' used in position expecting type 'Status'.</code></p>
+<p class="why"><a href="https://spec.graphql.org/draft/#sec-Enums.Input-Coercion" target="_blank" rel="noopener">Spec: Enum input coercion</a><span class="b v">✅</span> · <a href="https://graphql.org/learn/schema/#enum-types" target="_blank" rel="noopener">Enum types</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<div class="q">
+<p class="tag"><span>Q10</span> · Task 1.2 · 2.3.a, 5.2</p>
+<p>This works on your laptop. On a host that sets <code>REQUESTS_CA_BUNDLE</code> it raises <code>SSLError ... CERTIFICATE_VERIFY_FAILED ... self-signed certificate</code>. Why, and what are two fixes?</p>
+<pre><code>s = requests.Session(); s.verify = False
+s.get(f"https://{host}:8443/api/v1/devices", timeout=10)</code></pre>
+<details><summary>Answer</summary>
+<p>With <code>trust_env</code> on (default), the env bundle fills the per-request <code>verify</code>, which beats <code>Session.verify</code> (False or a path). Pass <code>verify=</code> per request (ideally the lab CA), or <code>s.trust_env = False</code> (also drops proxy vars). Ran on requests 2.33.1.</p>
+<p class="why"><a href="https://docs.python-requests.org/en/latest/user/advanced/#ssl-cert-verification" target="_blank" rel="noopener">SSL cert verification</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<h2 id="gap">Gap labs</h2>
+
+<div class="q">
+<p class="tag"><span>Q11</span> · Gap 3.1-splunk (Dec 24) · 3.1, 1.5</p>
+<p>What happens? After you fix that, what's the next error?</p>
+<pre><code>r = s.post(f"{B}/services/search/jobs", json={
+    "search": "index=netops LOGIN_FAILED | stats count by host",
+    "output_mode": "json"})
+sid = r.json()["sid"]</code></pre>
+<details><summary>Answer</summary>
+<p>200, not 201: an XML feed titled "jobs", the job listing. splunkd reads form fields and ignores the JSON body, so <code>r.json()</code> raises <code>JSONDecodeError</code>. With <code>data=</code>: 400 <code>Unknown search command 'index'.</code> REST SPL needs a leading command; <code>"search index=netops ..."</code> gives 201 and a sid. Ran on 10.2.11.</p>
+<p class="why"><a href="https://help.splunk.com/en/splunk-enterprise/leverage-rest-apis/rest-api-reference/10.2/search-endpoints/search-endpoint-descriptions" target="_blank" rel="noopener">Search endpoint descriptions 10.2</a><span class="b v">✅</span> · <a href="https://help.splunk.com/en/splunk-enterprise/leverage-rest-apis/rest-api-tutorials/10.2/rest-api-tutorials/creating-searches-using-the-rest-api" target="_blank" rel="noopener">Creating searches using the REST API</a><span class="b v">✅</span></p>
+</details>
+</div>
+
+<div class="q">
+<p class="tag"><span>Q12</span> · Gap 2.4.c (Dec 29) · 2.4.c, 2.4.a, 5.x</p>
+<p>The <code>noc-view</code> token (read scope only) calls <code>delete_vlan</code> over HTTP. What does the client see, and what lands in <code>audit.jsonl</code>? Same server over stdio?</p>
+<pre><code>mcp = FastMCP("netchange", auth=verifier, middleware=[
+    AuthMiddleware(auth=require_scopes("netchange:write")),
+    AuditMiddleware()])</code></pre>
+<details><summary>Answer</summary>
+<p>HTTP: empty <code>tools/list</code>; isError <code>Authorization failed for tool 'delete_vlan': insufficient permissions</code>; no audit record. First listed is outermost, so the denial fires before audit runs. List <code>AuditMiddleware</code> first and it logs <code>AuthorizationError</code>. stdio: AuthMiddleware skips all checks, so whoever launches it can delete. Ran on fastmcp 3.2.4.</p>
+<p class="why"><a href="https://gofastmcp.com/docs/v3/servers/middleware#execution-order" target="_blank" rel="noopener">Middleware execution order</a><span class="b v">✅</span> · <a href="https://gofastmcp.com/docs/v3/servers/authorization" target="_blank" rel="noopener">Authorization</a><span class="b v">✅</span> (v3 docs, nav 3.4.4; pin 3.2.4)</p>
+</details>
+</div>
+
+<h2 id="pass2">Pass 2 self-check</h2>
+<div class="checks">
+<label><input type="checkbox" id="p2-23">Task 2.3: Q1–Q3, model validation vs reqparse, marshalling</label>
+<label><input type="checkbox" id="p2-2122">Tasks 2.1–2.2: Q4–Q5, content types, namespaces</label>
+<label><input type="checkbox" id="p2-1113">Tasks 1.1, 1.3: Q6–Q7, if CliRunner output surprised you</label>
+<label><input type="checkbox" id="p2-15">Task 1.5: Q8, sub-apps</label>
+<label><input type="checkbox" id="p2-log">Log Done dates and Video 2b</label>
+</div>
+
+<footer id="audit">
+<p><b>Links:</b> 18 ✅ · 0 🔎 · 0 removed</p>
+<p class="warn">⚠ Unverified: Python 3.13.18, not pinned 3.13.9; Q9 on graphql-core 3.3.2 (not in the exam file); Q10 depends on the workstation's env; Q12 stdio in real hosts.</p>
+<p>Package list: article text as of Dec 23; attachment panel didn't render. Pins unchanged.</p>
+<p><b>Next:</b> Tue Jan 5, gap lab 2.4.d MCP <code>_meta</code>, unless paused.</p>
+</footer>
+</div>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
